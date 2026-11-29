@@ -58,13 +58,14 @@ struct CourseGraph: View {
         return uqGradeCutoffs.last { shown >= $0.cutoff }?.grade ?? 1
     }
 
-    /// Red for a fail, amber for a bare pass, ink for a 5, green for a 6 or 7.
-    private var gradeColor: Color {
+    /// Chip fill behind the grade: pink for a fail, amber for a bare pass, plain for a 5, mint for a 6 or 7.
+    /// The grade text itself stays ink, so it keeps its contrast on every fill and in dark mode.
+    private var gradeTint: Color {
         switch projectedGrade {
-        case ...3: Color.errorText
-        case 4: Color.courseAmber
-        case 5: Color.textPrimary
-        default: Color.greenDeep
+        case ...3: Color.tintPink
+        case 4: Color.tintAmber
+        case 5: Color.cardSurface
+        default: Color.tintMint
         }
     }
 
@@ -94,39 +95,47 @@ struct CourseGraph: View {
 
     var body: some View {
 
-        VStack(alignment: .leading, spacing: 12) {
-
-            Text("Projected grade")
-                .font(.fredoka(.title3, .bold))
-                .foregroundStyle(Color.textPrimary)
+        PlainCard {
+            CardSectionHeader(
+                title: "Projected grade",
+                subtitle: hasMarks ? Text("If you keep this pace") : nil
+            )
 
             if hasMarks {
-                PlainCard {
-                    Text("If you keep this pace")
-                        .font(.system(.subheadline, design: .monospaced).weight(.medium))
-                        .textCase(.uppercase)
+                // The percentage counts up from the chart floor on entrance and rolls when marks change.
+                let shownPercent = Int((hasAppeared ? projectedFinal : yLowerBound).rounded())
+                HStack(alignment: .firstTextBaseline, spacing: Layout.spaceS) {
+                    Text("Grade \(projectedGrade)")
+                        .font(.fredoka(.title2, .bold))
                         .foregroundStyle(Color.textPrimary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                        .background(gradeTint, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Color.inkBorder, lineWidth: Layout.borderWidth))
+                        .contentTransition(.numericText(value: Double(projectedGrade)))
 
-                    // The percentage counts up from the chart floor on entrance and rolls when marks change.
-                    let shownPercent = Int((hasAppeared ? projectedFinal : yLowerBound).rounded())
-                    Text("\(Text("Grade \(projectedGrade)").foregroundStyle(gradeColor)) · about \(shownPercent)%")
-                        .font(.fredoka(.title, .bold))
+                    Text("about \(shownPercent, format: .percent)")
+                        .font(.fredoka(.title2, .semibold))
+                        .monospacedDigit()
                         .foregroundStyle(Color.textPrimary)
                         .contentTransition(.numericText(value: Double(shownPercent)))
-                        .animation(updateAnimation, value: projectedGrade)
-
-                    chart
-
-                    Text("\(markedCount) of \(chartPoints.count) assessments marked. Solid line is your results so far; dashed line assumes you keep your current average.")
-                        .font(.fredoka(.subheadline))
-                        .foregroundStyle(Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .animation(updateAnimation, value: projectedGrade)
+                .accessibilityElement(children: .combine)
+
+                chart
+
+                legend
             } else {
-                PlainCard {
+                HStack(alignment: .top, spacing: Layout.spaceM) {
+                    Image(systemName: "chart.line.uptrend.xyaxis")
+                        .font(.title2)
+                        .foregroundStyle(Color.textSecondary)
+                        .accessibilityHidden(true)
                     Text("No marks yet. Add a mark to see your projected grade.")
                         .font(.fredoka(.subheadline))
                         .foregroundStyle(Color.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -137,6 +146,39 @@ struct CourseGraph: View {
         }
         // Marks added or edited elsewhere: animate the chart into its new shape.
         .animation(updateAnimation, value: chartPoints.map(\.value))
+    }
+
+    /// A key for the two lines plus how many assessments are marked, replacing a long explanatory sentence.
+    private var legend: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Layout.spaceL) { legendItems }
+            VStack(alignment: .leading, spacing: Layout.spaceXS) { legendItems }
+        }
+        .font(.fredoka(.caption, .medium))
+        .foregroundStyle(Color.textSecondary)
+    }
+
+    @ViewBuilder
+    private var legendItems: some View {
+        legendLine(dashed: false, label: "Your marks")
+        if chartPoints.contains(where: { !$0.isMarked }) {
+            legendLine(dashed: true, label: "Projection")
+        }
+        Text("\(markedCount) of \(chartPoints.count) marked")
+            .monospacedDigit()
+    }
+
+    private func legendLine(dashed: Bool, label: LocalizedStringKey) -> some View {
+        HStack(spacing: 6) {
+            Path { path in
+                path.move(to: CGPoint(x: 0, y: 1.5))
+                path.addLine(to: CGPoint(x: 18, y: 1.5))
+            }
+            .stroke(Color.textPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: dashed ? [4, 3] : []))
+            .frame(width: 18, height: 3)
+            .accessibilityHidden(true)
+            Text(label)
+        }
     }
 
     private var chart: some View {
@@ -155,7 +197,7 @@ struct CourseGraph: View {
                 LineMark(x: .value("Assessment", Double(p.index)), y: .value("Percent", plotted(p)),
                          series: .value("Type", "Marked"))
                     .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
-                    .foregroundStyle(Color.inkBorder)
+                    .foregroundStyle(Color.textPrimary)
             }
 
             if projected.isEmpty == false {
@@ -163,7 +205,7 @@ struct CourseGraph: View {
                     LineMark(x: .value("Assessment", Double(p.index)), y: .value("Percent", plotted(p)),
                              series: .value("Type", "Projected"))
                         .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, dash: [8, 6]))
-                        .foregroundStyle(Color.inkBorder)
+                        .foregroundStyle(Color.textPrimary)
                 }
             }
 
@@ -175,7 +217,7 @@ struct CourseGraph: View {
                     }
                     .annotation(position: .top, alignment: .trailing, spacing: 10) {
                         if isFinal {
-                            Text("≈ \(Int(p.value.rounded()))%")
+                            Text("≈ \(Int(p.value.rounded()), format: .percent)")
                                 .font(.system(.footnote, design: .monospaced).weight(.bold))
                                 .foregroundStyle(Color.textPrimary)
                                 .padding(.horizontal, 10)
@@ -243,16 +285,16 @@ struct CourseGraph: View {
         if isFinal {
             Circle()
                 .fill(Color.brandMint)
-                .overlay(Circle().strokeBorder(Color.inkBorder, lineWidth: 3))
+                .overlay(Circle().strokeBorder(Color.textPrimary, lineWidth: 3))
                 .frame(width: 22, height: 22)
         } else if isMarked {
             Circle()
-                .fill(Color.inkBorder)
+                .fill(Color.textPrimary)
                 .frame(width: 16, height: 16)
         } else {
             Circle()
                 .fill(Color.cardSurface)
-                .overlay(Circle().strokeBorder(Color.inkBorder, lineWidth: 3))
+                .overlay(Circle().strokeBorder(Color.textPrimary, lineWidth: 3))
                 .frame(width: 16, height: 16)
         }
     }

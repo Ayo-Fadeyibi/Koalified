@@ -23,6 +23,8 @@ struct AssessmentCardStub: View {
     var onEdit: () -> Void
     var onAddMark: () -> Void
     var onDelete: () -> Void
+    /// Pass/fail work gets a result rather than a mark.
+    var isPassFail = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -31,7 +33,7 @@ struct AssessmentCardStub: View {
 
             HStack(spacing: 8) {
                 TicketButton(title: "Edit", ink: onCourse, action: onEdit)
-                TicketButton(title: "Add mark", ink: onCourse, action: onAddMark)
+                TicketButton(title: isPassFail ? "Add result" : "Add mark", ink: onCourse, action: onAddMark)
                 TicketButton(title: "Delete", ink: onCourse, action: onDelete)
             }
         }

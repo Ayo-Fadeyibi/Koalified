@@ -80,7 +80,7 @@ struct StudentCard: View {
         VStack(spacing: 0) {
             HStack {
                 Text("Koalified.")
-                    .font(.fredoka(.title, .bold))
+                    .font(.fredoka(.title2, .bold))
                     .foregroundStyle(Color.mintFill)
 
                 Spacer()
@@ -88,45 +88,46 @@ struct StudentCard: View {
                 // Labelled as the student's own profile, not a "student card", so it isn't mistaken for an
                 // official ID. Matches the back's heading.
                 Text("STUDENT PROFILE")
-                    .font(.fredoka(.subheadline, .semibold))
+                    .font(.fredoka(.footnote, .semibold))
                     .foregroundStyle(Color.textPrimary)
             }
-            .padding()
+            .padding(.horizontal)
+            .padding(.vertical, 10)
             .background(Color.tintAmber)
 
             Rectangle()
                 .fill(Color.inkBorder)
                 .frame(height: Layout.borderWidth)
 
-            VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-                HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .center, spacing: 12) {
                     Image("user")
                         .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.greenDeep)
-                        .padding(16)
-                        .frame(width: 110, height: 130)
+                        .padding(12)
+                        .frame(width: 80, height: 96)
                         .background(Color.tintMint, in: RoundedRectangle(cornerRadius: Layout.radiusSmall))
                         .overlay(
                             RoundedRectangle(cornerRadius: Layout.radiusSmall)
                                 .strokeBorder(Color.inkBorder, lineWidth: Layout.borderWidth)
                         )
 
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text("STUDENT NAME")
                             .font(.fredoka(.caption, .semibold))
                             .foregroundStyle(Color.onMint.opacity(0.75))
 
                         Text(name)
-                            .font(.fredoka(.title2, .bold))
+                            .font(.fredoka(.title3, .bold))
                             .foregroundStyle(Color.greenDeep)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                             .fixedSize(horizontal: false, vertical: true)
 
                         Text(university)
-                            .font(.fredoka(.subheadline))
+                            .font(.fredoka(.footnote))
                             .foregroundStyle(Color.onMint.opacity(0.75))
                             .padding(.bottom, 4)
 
@@ -136,7 +137,7 @@ struct StudentCard: View {
 
                         HStack(spacing: 6) {
                             Text(displayedStudentNumber)
-                                .font(.fredoka(.headline, .semibold))
+                                .font(.fredoka(.subheadline, .semibold))
                                 .foregroundStyle(Color.onMint)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)
@@ -184,20 +185,20 @@ struct StudentCard: View {
     // MARK: - Back
 
     private var back: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("Koalified.")
-                    .font(.fredoka(.title, .bold))
+                    .font(.fredoka(.title2, .bold))
                     .foregroundStyle(.white)
 
                 Spacer()
 
                 Text("STUDENT PROFILE")
-                    .font(.fredoka(.subheadline, .semibold))
+                    .font(.fredoka(.footnote, .semibold))
                     .foregroundStyle(Color.tintMint)
             }
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("ACADEMIC DETAILS")
                     .font(.fredoka(.caption, .semibold))
                     .tracking(1.5)
@@ -219,7 +220,7 @@ struct StudentCard: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            .padding()
+            .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.cardSurface, in: RoundedRectangle(cornerRadius: Layout.radiusCard))
             .overlay(
@@ -231,11 +232,11 @@ struct StudentCard: View {
 
             // The disclaimer is the most important line here, so it's larger and solid white to stay
             // readable over the stripes.
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Not an official university identification card.")
-                    .font(.fredoka(.subheadline, .semibold))
+                    .font(.fredoka(.footnote, .semibold))
                 Text("Made for students, by students.")
-                    .font(.fredoka(.footnote, .medium))
+                    .font(.fredoka(.caption, .medium))
             }
             .foregroundStyle(.white)
         }
@@ -252,11 +253,11 @@ struct StudentCard: View {
     private func detail(_ label: LocalizedStringKey, _ value: String, lineLimit: Int = 1) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
-                .font(.fredoka(.subheadline))
+                .font(.fredoka(.caption))
                 .foregroundStyle(Color.textPrimary.opacity(0.7))
 
             Text(value)
-                .font(.fredoka(.title3, .bold))
+                .font(.fredoka(.headline, .bold))
                 .foregroundStyle(Color.textPrimary)
                 .lineLimit(lineLimit)
                 .minimumScaleFactor(0.7)

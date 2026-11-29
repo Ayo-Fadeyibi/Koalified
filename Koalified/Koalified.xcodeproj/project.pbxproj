@@ -71,16 +71,30 @@
 				Models/ClassSession.swift,
 				Models/Course.swift,
 				Models/CourseColour.swift,
+				Models/DegreePlan.swift,
+				Models/Report.swift,
 				Models/UserDetails.swift,
 				"Resources/Font/Fredoka-Bold.ttf",
 				"Resources/Font/Fredoka-Medium.ttf",
 				"Resources/Font/Fredoka-Regular.ttf",
 				"Resources/Font/Fredoka-SemiBold.ttf",
 				Resources/SharedColors.xcassets,
+				Screens/Courses/Components/SemesterSection.swift,
 				Screens/Today/Components/ImportantDates/Milestone.swift,
 				Screens/Today/Components/NextClass/Logic.swift,
 			);
 			target = BB79C9DF308E0138007F3C21 /* KoalifiedWidgetExtension */;
+		};
+		BBC0FFEE30A0000100A1B2C3 /* Exceptions for "KoalifiedWidget" folder in "Koalified" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				Info.plist,
+				InfoPlist.xcstrings,
+				KoalifiedWidgetBundle.swift,
+				Localizable.xcstrings,
+			);
+			target = 000000000000000100000000 /* Koalified */;
 		};
 		BBF1B0A7309564FB0018FAFF /* Exceptions for "Koalified" folder in "Koalified" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -104,6 +118,7 @@
 		BB79C9E6308E0138007F3C21 /* KoalifiedWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+				BBC0FFEE30A0000100A1B2C3 /* Exceptions for "KoalifiedWidget" folder in "Koalified" target */,
 				BB79C9F1308E013B007F3C21 /* Exceptions for "KoalifiedWidget" folder in "KoalifiedWidgetExtension" target */,
 			);
 			path = KoalifiedWidget;
@@ -189,6 +204,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				000000000000000000000010 /* Koalified */,
+				BB79C9E6308E0138007F3C21 /* KoalifiedWidget */,
 			);
 			name = Koalified;
 			productName = MyApp;
@@ -485,6 +501,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Koalified/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Koalified;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -511,7 +529,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -526,6 +544,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Koalified/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Koalified;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -552,7 +572,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

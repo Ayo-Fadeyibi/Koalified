@@ -22,6 +22,16 @@ enum Layout {
     static let screenPadding: CGFloat = 16
     static let sectionSpacing: CGFloat = 12
 
+    // Spacing scale (4-pt grid). Prefer these over one-off numbers.
+    static let spaceXS: CGFloat = 4     // label to its value
+    static let spaceS: CGFloat = 8      // inside a row
+    static let spaceM: CGFloat = 12     // between rows and groups
+    static let spaceL: CGFloat = 16     // card padding
+    static let spaceXL: CGFloat = 24    // between cards
+
+    /// Smallest comfortable tap area (Apple HIG).
+    static let minTapTarget: CGFloat = 44
+
     // Floating add button
     static let fabSize: CGFloat = 56
 }

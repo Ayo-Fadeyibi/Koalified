@@ -20,20 +20,22 @@ import SwiftData
                 // Solid backdrop so the window colour never shows through mid cross-fade.
                 Color.screenBackground.ignoresSafeArea()
 
-                // First run: splash, then RootView shows the onboarding flow (language, import).
-                if hasOnboarded || !showSplash {
+                // Every launch opens on the splash. On the first run RootView then shows the
+                // onboarding flow (language, import); after that it goes straight to the tabs.
+                if !showSplash {
                     RootView()
                         .modelContainer(AppStore.container)
-                        // Re-sync notifications and widget data whenever the app becomes active.
-                        .onChange(of: scenePhase) { _, phase in
-                            if phase == .active {
-                                AppSync.dataChanged(in: AppStore.container.mainContext)
-                            }
-                        }
                         .transition(.opacity)
                 } else {
                     SplashView { showSplash = false }
                         .transition(.opacity)
+                }
+            }
+            // Re-sync notifications and widget data whenever the app becomes active. On the container
+            // so it still catches the launch, when RootView doesn't exist yet behind the splash.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active {
+                    AppSync.dataChanged(in: AppStore.container.mainContext)
                 }
             }
             // On the container, not RootView, so the splash and onboarding follow the chosen theme too.

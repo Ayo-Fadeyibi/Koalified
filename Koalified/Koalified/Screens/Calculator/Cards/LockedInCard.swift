@@ -11,9 +11,10 @@ struct LockedInCard: View {
     /// Called when the user taps "Edit recorded marks".
     let onEdit: () -> Void
 
-    /// Assessments that already have a mark, oldest due date first.
+    /// Assessments that already have a mark or pass/fail result, oldest due date first.
+    /// Pass/fail results are listed but bank no points.
     private var marked: [AssessmentItem] {
-        course.assessments.filter { $0.mark != nil }.sorted { $0.dueDate < $1.dueDate }
+        course.assessments.filter(\.hasResult).sorted { $0.dueDate < $1.dueDate }
     }
 
     private func format(_ value: Double) -> String {
@@ -32,9 +33,10 @@ struct LockedInCard: View {
             } else {
                 ForEach(marked) { item in
                     HStack {
-                        Text(verbatim: "\(item.title) · \(format(item.weight))%")
+                        Text(verbatim: item.isPassFail ? "\(item.title) · \(item.weightLabel)" : "\(item.title) · \(format(item.weight))%")
                         Spacer()
-                        Text(verbatim: "\(Int((item.mark ?? 0).rounded()))%")
+                        Text(verbatim: item.resultLabel ?? "")
+                            .foregroundStyle(item.passed == false ? Color.redFill : Color.textPrimary)
                     }
                     .font(.fredoka(.body))
                     .foregroundStyle(Color.textPrimary)

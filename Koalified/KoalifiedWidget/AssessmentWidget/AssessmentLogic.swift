@@ -15,7 +15,7 @@ func loadAssessmentItems() -> [AssessmentItem] {
 }
 
 func makeAssessmentSnapshot(from assessment: AssessmentItem) -> AssessmentSnapshot {
-    AssessmentSnapshot(courseCode: assessment.course?.courseCode ?? "----", dueDate: assessment.dueDate, title: assessment.title, weight: assessment.weight)
+    AssessmentSnapshot(courseCode: assessment.course?.courseCode ?? "----", dueDate: assessment.dueDate, title: assessment.title, weight: assessment.weight, isPassFail: assessment.isPassFail)
 }
 
 func findUpcomingAssessments(from assessments: [AssessmentItem], now: Date = .now) -> [AssessmentItem] {

@@ -10,7 +10,16 @@ import SwiftUI
 
 struct ImportantDatesWidgetView: View {
     let entry: ImportantDatesEntry
-    @Environment(\.widgetFamily) private var family
+    /// The size to draw, for the app's widget guide: `widgetFamily` can't be set outside a real widget.
+    /// Nil inside a widget, which uses the size the person picked.
+    let familyOverride: WidgetFamily?
+    @Environment(\.widgetFamily) private var widgetFamily
+    private var family: WidgetFamily { familyOverride ?? widgetFamily }
+
+    init(entry: ImportantDatesEntry, family: WidgetFamily? = nil) {
+        self.entry = entry
+        self.familyOverride = family
+    }
 
     var body: some View {
         switch family {

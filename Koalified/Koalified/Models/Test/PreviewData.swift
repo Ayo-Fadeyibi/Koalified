@@ -16,7 +16,7 @@ enum PreviewData {
 
     private static func makeContainer(withClashes: Bool) -> ModelContainer {
         let container = try! ModelContainer(
-            for: Course.self, ClassSession.self, AssessmentItem.self,
+            for: Course.self, ClassSession.self, AssessmentItem.self, Report.self, DegreePlan.self, PlannedCourse.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         let context = container.mainContext
@@ -71,6 +71,41 @@ enum PreviewData {
             clashing.forEach { context.insert($0) }
         }
 
+        context.insert(sampleReport)
+
+        let plan = DegreePlan()
+        context.insert(plan)
+        for code in ["COMP3506", "CSSE3200"] {
+            let course = PlannedCourse(courseCode: code, term: .S1, year: 2027)
+            context.insert(course)
+            course.plan = plan
+        }
+
         return container
+    }
+
+    /// A studies report with four completed semesters, for the degree plan previews.
+    private static var sampleReport: Report {
+        func mark(_ code: String, _ title: String, _ grade: UQGrade) -> CourseMark {
+            CourseMark(courseCode: code, courseTitle: title, unit: 2, grade: grade, rawGrade: grade.rawValue)
+        }
+        func semester(_ term: Term, _ year: Int, _ gpa: Double, _ courses: [CourseMark]) -> SemesterData {
+            SemesterData(programName: "Bachelor of Engineering (Honours)", plan: "Software Engineering",
+                         semester: term, year: year, courseDetail: courses, gpa: gpa, unitTotal: courses.count * 2)
+        }
+        return Report(programName: "Bachelor of Engineering (Honours)", cgpa: 5.68, semesters: [
+            semester(.S1, 2024, 5.0, [mark("CSSE1001", "Intro to Software Engineering", .five),
+                                      mark("MATH1051", "Calculus & Linear Algebra I", .four),
+                                      mark("ENGG1100", "Professional Engineering", .six)]),
+            semester(.S2, 2024, 5.33, [mark("CSSE2002", "Programming in the Large", .five),
+                                       mark("MATH1052", "Multivariate Calculus", .five),
+                                       mark("DECO1400", "Intro to Web Design", .six)]),
+            semester(.S1, 2025, 6.0, [mark("CSSE2310", "Computer Systems Principles", .six),
+                                      mark("STAT2201", "Analysis of Engineering Data", .seven),
+                                      mark("MATH1061", "Discrete Mathematics", .five)]),
+            semester(.S2, 2025, 6.33, [mark("CSSE2010", "Intro to Computer Systems", .six),
+                                       mark("COMP3506", "Algorithms and Data Structures", .six),
+                                       mark("INFS1200", "Intro to Information Systems", .seven)]),
+        ])
     }
 }

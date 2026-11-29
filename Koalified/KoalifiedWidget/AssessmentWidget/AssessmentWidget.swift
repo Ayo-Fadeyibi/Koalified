@@ -35,7 +35,16 @@ private struct AssessmentPill<Content: View>: View {
 
 struct AssessmentWidgetView: View {
     let entry: AssessmentEntry
-    @Environment(\.widgetFamily) private var family
+    /// The size to draw, for the app's widget guide: `widgetFamily` can't be set outside a real widget.
+    /// Nil inside a widget, which uses the size the person picked.
+    let familyOverride: WidgetFamily?
+    @Environment(\.widgetFamily) private var widgetFamily
+    private var family: WidgetFamily { familyOverride ?? widgetFamily }
+
+    init(entry: AssessmentEntry, family: WidgetFamily? = nil) {
+        self.entry = entry
+        self.familyOverride = family
+    }
 
     /// Rows listed under the hero card in the large widget.
     private let maxLargeRows = 3
@@ -159,10 +168,11 @@ struct AssessmentWidgetView: View {
     // MARK: - Framed Weight Tile + Title & Due Date
     private func heroRow(for next: AssessmentSnapshot) -> some View {
         HStack(alignment: .center, spacing: 12) {
-            Text(verbatim: weightText(next.weight))
+            Text(verbatim: weightText(for: next))
                 .font(fredoka(26, .bold))
                 .foregroundStyle(Color.textPrimary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.5) // "Pass/fail" is wider than a percentage
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -230,7 +240,7 @@ struct AssessmentWidgetView: View {
 
             Spacer(minLength: 4)
 
-            Text(verbatim: weightText(assessment.weight))
+            Text(verbatim: weightText(for: assessment))
                 .font(fredoka(11, .bold))
                 .foregroundStyle(Color.textPrimary)
                 .padding(.horizontal, 10)
@@ -250,7 +260,9 @@ struct AssessmentWidgetView: View {
                 .offset(x: 2.5, y: 2.5)
         )
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(assessment.courseCode) \(assessment.title), worth \(weightText(assessment.weight)), due \(due)")
+        .accessibilityLabel(assessment.isPassFail
+            ? "\(assessment.courseCode) \(assessment.title), pass/fail, due \(due)"
+            : "\(assessment.courseCode) \(assessment.title), worth \(weightText(for: assessment)), due \(due)")
     }
 
     // MARK: - Empty State
@@ -294,8 +306,11 @@ struct AssessmentWidgetView: View {
     }
 
     /// "15%" or "7.5%"
-    private func weightText(_ weight: Double) -> String {
-        "\(weight.formatted(.number.precision(.fractionLength(0...1))))%"
+    /// "25%", or "Pass/fail" for work that isn't weighted.
+    private func weightText(for assessment: AssessmentSnapshot) -> String {
+        assessment.isPassFail
+            ? String(localized: "Pass/fail")
+            : "\(assessment.weight.formatted(.number.precision(.fractionLength(0...1))))%"
     }
 
     /// "Fri 4 Dec, 11:59 pm"

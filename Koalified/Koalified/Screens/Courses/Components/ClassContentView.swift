@@ -9,11 +9,12 @@
 import SwiftUI
 import SwiftData
 
-/// The body of the course detail screen when the course has assessments: a summary card,
-/// the marked and upcoming assessment lists, and buttons to add an assessment or open the calculator.
+/// The classes card on the course detail screen: one row per weekly class (repeats collapsed),
+/// with its type, day, time and room, and a button to add another.
 struct ClassContentView: View {
     let course: Course
-    
+
+    /// One session per distinct weekly slot, in start order. Repeats across weeks are dropped.
     private var classes: [ClassSession] {
         var seen = Set<String>()
         return course.sessions
@@ -24,104 +25,48 @@ struct ClassContentView: View {
                 return seen.insert(key).inserted
             }
     }
-    
-    /// Called when the user taps "Add an assessment".
+
+    /// Called when the user taps "Add a class".
     let onAdd: () -> Void
 
-    
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var openAssessment: Bool
+    @State private var isOpen: Bool
 
     /// - Parameter startsOpen: Whether the card begins expanded (handy for previews).
     init(course: Course, startsOpen: Bool = true, onAdd: @escaping () -> Void) {
         self.course = course
         self.onAdd = onAdd
-        _openAssessment = State(initialValue: startsOpen)
-    }
-
-    private var toggleAnimation: Animation {
-        reduceMotion ? .easeInOut(duration: 0.2) : .snappy(duration: 0.35)
+        _isOpen = State(initialValue: startsOpen)
     }
 
     var body: some View {
+        let classes = classes
         PlainCard {
-            // The whole header row is the tap target, not just the chevron.
-            Button {
-                withAnimation(toggleAnimation) { openAssessment.toggle() }
-            } label: {
-                HStack {
-                    Text("Classes")
-                        .font(.fredoka(.title3, .bold))
-                        .foregroundStyle(Color.textPrimary)
+            CardSectionHeader(
+                title: "Classes",
+                subtitle: classes.isEmpty ? nil : Text("^[\(classes.count) class](inflect: true) a week"),
+                isExpanded: $isOpen
+            )
 
-                    Spacer()
-
-                    // Points down when closed ("tap to open") and turns to point up when open.
-                    Image(systemName: "chevron.down")
-                        .fontWeight(.bold)
-                        .foregroundStyle(Color.textPrimary)
-                        .rotationEffect(.degrees(openAssessment ? 180 : 0))
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityValue(openAssessment ? Text("Expanded") : Text("Collapsed"))
-            .accessibilityHint(openAssessment ? Text("Hides your clases") : Text("Shows your classes"))
-
-            if openAssessment {
+            if isOpen {
                 // No inner ScrollView: the course screen already scrolls, so the card just grows to fit.
-                VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                VStack(alignment: .leading, spacing: Layout.spaceL) {
                     if classes.isEmpty {
-                        Text("No Classes yet.")
-                            .font(.fredoka(.subheadline))
-                            .foregroundStyle(Color.textSecondary)
-                    }
-
-                    if !classes.isEmpty {
-                        section("\(classes.count) Classes per week") {
+                        emptyState
+                    } else {
+                        VStack(spacing: 0) {
                             ForEach(classes) { session in
-                                VStack(alignment: .leading, spacing: 8) {
-                                    HStack(spacing: 12) {
-                                        Text(session.type.rawValue)
-                                            .font(.fredoka(.body, .semibold))
-                                            .foregroundStyle(Color.textPrimary)
-                                            .frame(minWidth: 44)
-                                            .padding(.vertical, 8)
-                                            .padding(.horizontal, 6)
-                                            // Mint fill clipped to the same rounded shape as the border.
-                                            .background(Color.tintMint, in: RoundedRectangle(cornerRadius: Layout.radiusSmall))
-                                            .overlay(
-                                                RoundedRectangle(cornerRadius: Layout.radiusSmall)
-                                                    .strokeBorder(Color.inkBorder, lineWidth: 2)
-                                            )
-
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text("\(session.start, format: .dateTime.weekday(.abbreviated)) \(session.start, format: .dateTime.hour().minute())")
-                                                .font(.fredoka(.subheadline, .bold))
-                                                .foregroundStyle(Color.textPrimary)
-
-                                            if let location = session.locationText {
-                                                Text(location)
-                                                    .secondaryTextStyling()
-                                            }
-                                        }
-
-                                        Spacer(minLength: 0)
-                                    }
-
-                                    // Horizontal rule between rows, not after the last one.
-                                    if session.id != classes.last?.id {
-                                        Divider()
-                                    }
+                                ClassRow(session: session, course: course)
+                                // Hairline between rows, not after the last one.
+                                if session.id != classes.last?.id {
+                                    Divider()
                                 }
                             }
                         }
                     }
 
-
                     PrimaryButton(title: "Add a class") { onAdd() }
                 }
-                .padding(.top, 4)
                 .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }
         }
@@ -129,16 +74,75 @@ struct ClassContentView: View {
         .clipShape(RoundedRectangle(cornerRadius: Layout.radiusCard))
     }
 
-    /// A small grey section title with its list underneath.
-    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.fredoka(.subheadline, .semibold))
+    private var emptyState: some View {
+        HStack(alignment: .top, spacing: Layout.spaceM) {
+            Image(systemName: "calendar.badge.plus")
+                .font(.title2)
                 .foregroundStyle(Color.textSecondary)
-            content()
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("No classes yet.")
+                    .font(.fredoka(.subheadline, .semibold))
+                    .foregroundStyle(Color.textPrimary)
+                Text("Import your timetable or add classes by hand.")
+                    .font(.fredoka(.footnote))
+                    .foregroundStyle(Color.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One weekly class: a type badge in the course's colour, then the day and time, then the room.
+private struct ClassRow: View {
+    let session: ClassSession
+    let course: Course
+
+    @ScaledMetric(relativeTo: .subheadline) private var badgeWidth: CGFloat = 52
+
+    private var timeRange: String {
+        guard session.end > session.start else {
+            return session.start.formatted(.dateTime.hour().minute())
+        }
+        return (session.start..<session.end).formatted(.interval.hour().minute())
     }
 
+    var body: some View {
+        HStack(alignment: .center, spacing: Layout.spaceM) {
+            Text(verbatim: session.type.rawValue)
+                .font(.fredoka(.subheadline, .bold))
+                .foregroundStyle(course.color.onColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(width: badgeWidth)
+                .padding(.vertical, Layout.spaceS)
+                .background(course.color.color, in: RoundedRectangle(cornerRadius: Layout.radiusSmall))
+                .overlay(
+                    RoundedRectangle(cornerRadius: Layout.radiusSmall)
+                        .strokeBorder(Color.inkBorder, lineWidth: 1.5)
+                )
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(session.start, format: .dateTime.weekday(.abbreviated)) · \(timeRange)")
+                    .font(.fredoka(.subheadline, .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.textPrimary)
+
+                if let location = session.locationText {
+                    Text(location)
+                        .font(.fredoka(.caption))
+                        .foregroundStyle(Color.textSecondary)
+                        .lineLimit(1)
+                }
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, Layout.spaceS)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(Text(session.type.label)), \(session.start, format: .dateTime.weekday(.wide)) \(timeRange)\(session.locationText.map { ", \($0)" } ?? "")"))
+    }
 }
 
 #Preview {
@@ -152,7 +156,7 @@ struct ClassContentView: View {
 }
 
 #Preview("Empty") {
-    // A course with no assessments, in the empty container.
+    // A course with no classes, in the empty container.
     let course = Course(courseCode: "COMP3506", title: "Algorithms & Data Structures",
                         term: .S2, year: 2026, color: .violet)
     EmptyPreviewData.container.mainContext.insert(course)
@@ -161,4 +165,3 @@ struct ClassContentView: View {
         .modelContainer(EmptyPreviewData.container)
         .mainContainerStyling()
 }
-   

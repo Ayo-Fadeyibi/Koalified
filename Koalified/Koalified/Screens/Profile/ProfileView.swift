@@ -36,6 +36,7 @@ struct ProfileView: View {
                     OnboardingComicView()
                 case .addWidget:
                     WidgetGuideView()
+                        .mainContainerStyling()
                 case .privacySecurity:
                     PrivacySecurity()
                 case .about:

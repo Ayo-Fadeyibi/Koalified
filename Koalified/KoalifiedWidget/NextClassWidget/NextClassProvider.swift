@@ -4,7 +4,7 @@ import SwiftData
 
 struct NextClassProvider: TimelineProvider{
     
-    private var sampleEntry: NextClassEntry = NextClassEntry(date: .now, next: ClassSnapshot(courseCode: "COMP3400", typeLabel: "Tutorial", start: .now.addingTimeInterval(20 * 60), end: .now.addingTimeInterval(80 * 60), room: "18-026", building: "Advanced Engineering"))
+    var sampleEntry: NextClassEntry = NextClassEntry(date: .now, next: ClassSnapshot(courseCode: "COMP3400", typeLabel: "Tutorial", start: .now.addingTimeInterval(20 * 60), end: .now.addingTimeInterval(80 * 60), room: "18-026", building: "Advanced Engineering"))
     
     func placeholder(in context: Context) -> NextClassEntry {
         return sampleEntry

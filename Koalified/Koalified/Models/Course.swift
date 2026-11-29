@@ -66,6 +66,16 @@ final class Course {
             return total + item.weight * mark / 100
         }
     }
+
+    /// Percent of the final grade not yet given to an assessment, never below 0.
+    /// Pass the assessment being edited as `excluding` so its current weight counts as free.
+    func unassignedWeight(excluding item: AssessmentItem? = nil) -> Double {
+        let assigned = assessments
+            .filter { $0 !== item }
+            .reduce(0) { $0 + $1.weight }
+        // Rounded to hundredths so weights like 33.33 + 33.33 + 33.34 add up to exactly 100.
+        return max(((100 - assigned) * 100).rounded() / 100, 0)
+    }
 }
 
 extension PersistentModel {

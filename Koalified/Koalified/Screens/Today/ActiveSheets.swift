@@ -44,7 +44,9 @@ private struct AddMenuSheets: ViewModifier {
                     Text("Add deadline")
 
                 case .addWidget:
-                    Text("Add widget")
+                    WidgetGuideView(onDone: { activeSheet = nil })
+                        .padding()
+                        .sheetBorder()
                 }
             }
             .PopUp(isPresented: $showAddedPopup, message: "Class added", image: "circle-check", colour: .accent)

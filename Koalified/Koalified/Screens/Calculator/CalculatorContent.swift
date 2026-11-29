@@ -38,8 +38,12 @@ struct CalculatorContent: View {
                             .appearAnimation(order: 0)
                         RequiredMarkCard(course: course, targetGrade: selectedGrade)
                             .appearAnimation(order: 1)
-                        LockedInCard(course: course) { editingCourse = course }
+                        // Keyed by course so switching courses starts the sliders fresh
+                        WhatIfCard(course: course)
+                            .id(key(for: course))
                             .appearAnimation(order: 2)
+                        LockedInCard(course: course) { editingCourse = course }
+                            .appearAnimation(order: 3)
                     }
 
                     // Lets the last card scroll clear of the tab bar

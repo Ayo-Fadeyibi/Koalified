@@ -44,7 +44,9 @@ struct UpcomingAssessments: View {
                             hurdlePercent: item.hurdlePercent,
                             openCard: false,
                             isDone: item.isDone,
-                            isMarked: item.mark != nil,
+                            isMarked: item.hasResult,
+                            isPassFail: item.isPassFail,
+                            passed: item.passed,
                             compact: true
                         )
                     }

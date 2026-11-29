@@ -11,7 +11,7 @@ import SwiftData
 
 struct ImportantDatesProvider: TimelineProvider{
     
-    private var sampleEntry: ImportantDatesEntry {
+    var sampleEntry: ImportantDatesEntry {
         ImportantDatesEntry(date: .now, milestones: upcomingMilestones(from: Milestone.all, now: .now))
     }
 

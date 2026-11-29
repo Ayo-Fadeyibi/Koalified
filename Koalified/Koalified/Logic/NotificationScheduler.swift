@@ -54,7 +54,9 @@ enum NotificationScheduler {
                     id: "due-\(course.courseCode)-\(item.title)-\(item.dueDate.timeIntervalSince1970)",
                     fireDate: fire,
                     title: "\(item.title) is due tomorrow",
-                    body: "\(course.courseCode) · \(item.weight.formatted(.number.precision(.fractionLength(0...1))))% of your grade"
+                    body: item.isPassFail
+                        ? "\(course.courseCode) · pass/fail"
+                        : "\(course.courseCode) · \(item.weight.formatted(.number.precision(.fractionLength(0...1))))% of your grade"
                 ))
             }
         }

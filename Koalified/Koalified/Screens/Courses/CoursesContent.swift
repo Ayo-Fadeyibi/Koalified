@@ -13,6 +13,7 @@ struct CoursesContent: View {
 
     // Animated so added or deleted courses ease in and out of the list
     @Query(animation: .snappy) private var courses: [Course]
+    @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
 
     /// The semester picked in the dropdown; nil until `selectNewestSemester` runs.
     @State private var selectedSemester: SemesterChoice?
@@ -62,8 +63,11 @@ struct CoursesContent: View {
                     }
                 }.scrollIndicators(.hidden)
             } else {
-                Text("Degree plan")
-                    .foregroundStyle(Color.textPrimary)
+                if let report = reports.first {
+                    DegreePlanSummaryView(report: report, path: $path)
+                } else {
+                    DegreePlanView()
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

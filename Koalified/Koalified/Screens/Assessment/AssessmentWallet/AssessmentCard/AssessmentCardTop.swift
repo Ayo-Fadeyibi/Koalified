@@ -26,6 +26,10 @@ struct AssessmentCardTop: View {
     let isDone: Bool
     /// A mark has been recorded, so it was handed in; never shown as overdue or due soon.
     var isMarked = false
+    /// Graded as pass or fail: no weight bar, and the badge shows the result.
+    var isPassFail = false
+    /// The pass/fail result, or nil until it's recorded.
+    var passed: Bool? = nil
     /// The stub is attached below this piece.
     let showsStub: Bool
 
@@ -65,7 +69,7 @@ struct AssessmentCardTop: View {
             // --- DONE ACTIONS (once the stub is gone) ---
             if openCard && isDone {
                 HStack(spacing: 8) {
-                    TicketButton(title: "Add mark", ink: onCourse, action: onAddMark)
+                    TicketButton(title: isPassFail ? "Add result" : "Add mark", ink: onCourse, action: onAddMark)
                     TicketButton(title: "Undo", ink: onCourse, action: onUndo)
                 }
                 .transition(.opacity) // Fade in place so it never slides over the content above
@@ -117,6 +121,8 @@ struct AssessmentCardTop: View {
     /// The badge on the ticket. Red is kept for this alone (course colours never use it), so an urgent
     /// ticket stands out from the rest of the stack.
     private var status: (label: LocalizedStringKey, isUrgent: Bool) {
+        // A failed pass/fail result is the one thing worth flagging once it's handed in.
+        if isPassFail, let passed { return passed ? ("Passed", false) : ("Failed", true) }
         if isDone { return ("Done", false) }
         if isMarked { return ("Marked", false) }
         if days < 0 { return ("Overdue", true) }
@@ -159,7 +165,7 @@ struct AssessmentCardTop: View {
             Text(dueDate.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
             Text(dueDate.formatted(.dateTime.hour().minute()))
             if hasHurdle {
-                Text("Hurdle \(hurdlePercent ?? 0)%")
+                Text("Hurdle \(hurdlePercent ?? 0, format: .percent)")
                     .fontWeight(.bold)
             }
         }
@@ -170,7 +176,19 @@ struct AssessmentCardTop: View {
     }
 
     // --- WEIGHT BAR ---
+    // Pass/fail work has no weight, so there's no bar to fill, just a note that it doesn't count.
+    @ViewBuilder
     private var weightBar: some View {
+        if isPassFail {
+            Text("Pass/fail · doesn't count towards your grade")
+                .font(.fredoka(.footnote, .medium))
+                .opacity(0.8)
+        } else {
+            weightProgress
+        }
+    }
+
+    private var weightProgress: some View {
         VStack(alignment: .leading, spacing: compact ? 6 : 8) {
             Capsule()
                 .fill(onCourse.opacity(0.25))
@@ -184,7 +202,7 @@ struct AssessmentCardTop: View {
                 }
                 .accessibilityHidden(true)
 
-            Text("\(weight, format: .number.precision(.fractionLength(0...1)))% of final grade")
+            Text("\(weight / 100, format: .percent.precision(.fractionLength(0...1))) of final grade")
                 .font(.fredoka(.footnote, .medium))
                 .opacity(0.8)
         }

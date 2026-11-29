@@ -26,6 +26,10 @@ struct AssessmentCard: View {
     var isDone: Bool = false
     /// A mark has been recorded; the badge reads "Marked" instead of warning that it's overdue.
     var isMarked = false
+    /// Graded as pass or fail, so there's no weight to show and the result is Pass or Fail.
+    var isPassFail = false
+    /// The pass/fail result, or nil until it's recorded.
+    var passed: Bool? = nil
     /// A smaller card for lists outside the wallet; see `AssessmentCardTop.compact`.
     var compact = false
 
@@ -64,6 +68,8 @@ struct AssessmentCard: View {
                 isTorn: isTorn,
                 isDone: stubGone,
                 isMarked: isMarked,
+                isPassFail: isPassFail,
+                passed: passed,
                 showsStub: showsStub,
                 onAddMark: onView,
                 onUndo: undoDone,
@@ -81,7 +87,8 @@ struct AssessmentCard: View {
                     onDone: markAsDone,
                     onEdit: onEdit,
                     onAddMark: onView,
-                    onDelete: onDelete
+                    onDelete: onDelete,
+                    isPassFail: isPassFail
                 )
                 .rotationEffect(.degrees(stubFallen && !reduceMotion ? 12 : 0), anchor: .topLeading)
                 .offset(y: stubFallen && !reduceMotion ? 90 : 0)
@@ -167,5 +174,10 @@ struct AssessmentCard: View {
 
 #Preview {
     AssessmentCard(courseCode: "CSSE3200", courseColor: CourseColor.teal.color, assessmentTitle: "Quiz 1", weight: 10, dueDate: .now.addingTimeInterval(3 * 86_400), hasHurdle: true, hurdlePercent: 20, openCard: true)
+        .mainContainerStyling()
+}
+
+#Preview("Pass/fail") {
+    AssessmentCard(courseCode: "CHEM1100", courseColor: CourseColor.violet.color, assessmentTitle: "Lab safety induction", weight: 0, dueDate: .now.addingTimeInterval(5 * 86_400), hasHurdle: false, hurdlePercent: nil, openCard: true, isPassFail: true)
         .mainContainerStyling()
 }

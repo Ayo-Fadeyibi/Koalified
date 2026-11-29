@@ -120,10 +120,10 @@ func daysLabel(_ days: Int) -> String {
     }
 }
 
-/// The soonest unmarked assessment that isn't due yet.
+/// The soonest assessment without a mark or result that isn't due yet.
 func nextAssessment(from assessments: [AssessmentItem], now: Date = .now) -> AssessmentItem? {
     assessments
-        .filter { $0.mark == nil && $0.dueDate >= now }
+        .filter { !$0.hasResult && $0.dueDate >= now }
         .min { $0.dueDate < $1.dueDate }
 }
 

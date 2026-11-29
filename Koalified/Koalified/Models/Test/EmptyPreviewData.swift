@@ -13,7 +13,7 @@ import Foundation
 enum EmptyPreviewData {
     static let container: ModelContainer = {
         let container = try! ModelContainer(
-            for: Course.self, ClassSession.self, AssessmentItem.self,
+            for: Course.self, ClassSession.self, AssessmentItem.self, Report.self, DegreePlan.self, PlannedCourse.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         let context = container.mainContext

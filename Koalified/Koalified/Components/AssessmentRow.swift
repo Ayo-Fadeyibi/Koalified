@@ -48,7 +48,13 @@ var body: some View {
             Text(item.title)
                 .font(.fredoka(.subheadline, .semibold))
                 .foregroundStyle(Color.textPrimary)
-            Text("\(Int(item.weight))% of course · due \(item.dueDate.formatted(.dateTime.day().month(.abbreviated)))")
+            Group {
+                if item.isPassFail {
+                    Text("Pass/fail · due \(item.dueDate.formatted(.dateTime.day().month(.abbreviated)))")
+                } else {
+                    Text("\(Int(item.weight), format: .percent) of course · due \(item.dueDate.formatted(.dateTime.day().month(.abbreviated)))")
+                }
+            }
                 .font(.fredoka(.caption))
                 .foregroundStyle(Color.textSecondary)
         }

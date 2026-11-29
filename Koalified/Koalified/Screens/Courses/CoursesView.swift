@@ -11,6 +11,17 @@ import SwiftData
 
 enum CoursesDestination: Hashable {
     case assessmentWallet
+    // Degree plan
+    case importReport
+    case mySINet
+    case reportFound
+    case reviewReport
+    case gpaAnalytics
+    case boostGPA
+    case setGoal
+    case semesterTracker
+    case whatIf
+    case roadmap
 }
 
 struct CoursesView: View {
@@ -23,6 +34,8 @@ struct CoursesView: View {
     @State private var showImport = false
 
     @State var path = NavigationPath()
+    /// Shared by the report import screens (Import report → mySI-net → Report found → Review results).
+    @State private var importReport = ImportReport()
     
     var body: some View{
         NavigationStack (path: $path){
@@ -55,10 +68,32 @@ struct CoursesView: View {
                     switch destination {
                     case .assessmentWallet:
                         WalletView()
+                    case .importReport:
+                        ImportReportView(path: $path)
+                    case .mySINet:
+                        MySINetView(path: $path)
+                    case .reportFound:
+                        ReportFoundView(path: $path)
+                    case .reviewReport:
+                        // Saving goes back to Courses, where the Degree plan segment now shows the report.
+                        ReviewResultsView(onSaved: { path = NavigationPath() })
+                    case .gpaAnalytics:
+                        GPAAnalyticsView(path: $path)
+                    case .boostGPA:
+                        BoostGPAView(path: $path)
+                    case .setGoal:
+                        SetGoalView(path: $path)
+                    case .semesterTracker:
+                        SemesterTrackerView(path: $path)
+                    case .whatIf:
+                        WhatIfPlannerView()
+                    case .roadmap:
+                        DegreeRoadmapView()
                     }
                 }
 
         }
+        .environment(importReport)
     }
     
 }

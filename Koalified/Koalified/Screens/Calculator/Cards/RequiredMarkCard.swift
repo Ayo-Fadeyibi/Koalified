@@ -11,9 +11,14 @@ struct RequiredMarkCard: View {
     let course: Course
     let targetGrade: Int
 
-    /// Assessments with no mark yet, soonest first.
+    /// Graded assessments with no mark yet, soonest first.
     private var remaining: [AssessmentItem] {
-        course.assessments.filter { $0.mark == nil }.sorted { $0.dueDate < $1.dueDate }
+        course.assessments.filter { !$0.isPassFail && $0.mark == nil }.sorted { $0.dueDate < $1.dueDate }
+    }
+
+    /// Pass/fail assessments with no result yet. They don't change the average needed, but still have to be passed.
+    private var passFailLeft: [AssessmentItem] {
+        course.assessments.filter { $0.isPassFail && $0.passed == nil }.sorted { $0.dueDate < $1.dueDate }
     }
 
     var body: some View {
@@ -57,12 +62,20 @@ struct RequiredMarkCard: View {
                 CardDivider()
 
                 if remaining.isEmpty {
-                    row(title: Text("Everything left · \(remainingWeight)%"), value: "need \(needed)%")
+                    row(title: Text("Everything left · \(remainingWeight, format: .percent)"), value: "need \(needed)%")
                 } else {
                     ForEach(remaining) { item in
-                        row(title: Text(verbatim: "\(item.title) · \(item.weight.formatted(.number.precision(.fractionLength(0...2))))%"),
+                        row(title: Text(verbatim: "\(item.title) · \(item.weightLabel)"),
                             value: "need \(needed)%")
                     }
+                }
+            }
+
+            if !passFailLeft.isEmpty {
+                CardDivider()
+                ForEach(passFailLeft) { item in
+                    row(title: Text(verbatim: "\(item.title) · \(item.weightLabel)"),
+                        value: String(localized: "need a pass"))
                 }
             }
 

@@ -13,4 +13,6 @@ struct AssessmentSnapshot: Equatable {
     let dueDate: Date
     let title: String
     let weight: Double
+    /// Graded as pass or fail, so it shows "Pass/fail" instead of a weight.
+    var isPassFail = false
 }

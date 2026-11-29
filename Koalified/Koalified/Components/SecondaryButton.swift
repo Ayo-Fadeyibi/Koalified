@@ -23,8 +23,8 @@ struct SecondaryButton: View {
 
                 Spacer()
                 
-                Text(">")
-                    .font(.fredoka(.body))
+                Image(systemName: "chevron.right")
+                    .font(.fredoka(.body, .bold))
                     .foregroundStyle(Color.textPrimary)
             }.frame(maxWidth: .infinity)
                 .padding(20)

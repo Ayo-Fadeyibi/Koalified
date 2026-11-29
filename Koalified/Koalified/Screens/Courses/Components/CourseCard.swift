@@ -23,11 +23,11 @@ struct CourseCard: View {
     /// back to front: the one due soonest sits at the front.
     private var papers: [FolderPaper] {
         let byDue = course.assessments.sorted { $0.dueDate < $1.dueDate }
-        let unmarked = byDue.filter { $0.mark == nil }
+        let unmarked = byDue.filter { !$0.hasResult }
         let shown = unmarked.isEmpty ? Array(byDue.suffix(maxPapers)) : Array(unmarked.prefix(maxPapers))
         return shown.enumerated().map { index, item in
             FolderPaper(title: item.title,
-                        kind: "\(item.weight.formatted(.number.precision(.fractionLength(0...1))))%",
+                        kind: item.weightLabel,
                         color: paperColors[index % paperColors.count])
         }
         .reversed()

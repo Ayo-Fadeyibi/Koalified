@@ -18,7 +18,7 @@ import SwiftData
 
 struct TodayScheduleProvider: TimelineProvider{
     
-    private var sampleEntry: TodayScheduleEntry{
+    var sampleEntry: TodayScheduleEntry{
         TodayScheduleEntry(date: .now, classes: [ClassSnapshot(courseCode: "COMP3400", typeLabel: "Tutorial", start: .now.addingTimeInterval(20 * 60), end: .now.addingTimeInterval(80 * 60), room: "18-026", building: "Advanced Engineering"), ClassSnapshot(courseCode: "COMP3506", typeLabel: "Lecture", start: .now.addingTimeInterval(40 * 60), end: .now.addingTimeInterval(50 * 60), room: "72-322", building: "Andrew Liveris")])
     }
     

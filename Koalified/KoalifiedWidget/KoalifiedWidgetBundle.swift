@@ -12,7 +12,7 @@ import SwiftUI
 @main
 struct KoalifiedWidgetBundle: WidgetBundle {
     var body: some Widget {
-        KoalifiedWidget()
+        CoursesWidget()
         NextClassWidget()
         ImportantDatesWidget()
         TodayScheduleWidget()

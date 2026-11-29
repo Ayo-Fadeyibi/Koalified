@@ -25,8 +25,13 @@ final class AssessmentItem {
     var hurdlePercent: Int?
     /// Marked as done in the wallet (the ticket's stub has been ripped off).
     var isDone: Bool = false
+    /// Graded as pass or fail instead of a mark. These have a `weight` of 0, so they never count
+    /// towards the grade, and use `passed` instead of `mark`.
+    var isPassFail: Bool = false
+    /// The result of a pass/fail assessment, or nil until it's known.
+    var passed: Bool?
 
-    init(title: String, weight: Double, dueDate: Date, mark: Double? = nil, course: Course? = nil, hurdle: Bool? = nil, hurdlePercent: Int? = nil, isDone: Bool = false) {
+    init(title: String, weight: Double, dueDate: Date, mark: Double? = nil, course: Course? = nil, hurdle: Bool? = nil, hurdlePercent: Int? = nil, isDone: Bool = false, isPassFail: Bool = false) {
         self.title = title
         self.weight = weight
         self.dueDate = dueDate
@@ -35,5 +40,24 @@ final class AssessmentItem {
         self.hurdle = hurdle
         self.hurdlePercent = hurdlePercent
         self.isDone = isDone
+        self.isPassFail = isPassFail
+    }
+
+    /// A mark, or a pass/fail result, has been recorded.
+    var hasResult: Bool { isPassFail ? passed != nil : mark != nil }
+
+    /// "25%", or "Pass/fail" for work that isn't weighted.
+    var weightLabel: String {
+        isPassFail
+            ? String(localized: "Pass/fail")
+            : "\(weight.formatted(.number.precision(.fractionLength(0...2))))%"
+    }
+
+    /// "85%", "Pass" or "Fail", or nil while there's no result.
+    var resultLabel: String? {
+        if isPassFail {
+            return passed.map { $0 ? String(localized: "Pass") : String(localized: "Fail") }
+        }
+        return mark.map { ($0 / 100).formatted(.percent.precision(.fractionLength(0))) }
     }
 }
