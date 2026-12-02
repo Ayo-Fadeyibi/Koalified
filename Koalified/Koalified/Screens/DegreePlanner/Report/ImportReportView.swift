@@ -14,6 +14,8 @@ struct ImportReportView: View {
     @Binding var path: NavigationPath
 
     @State private var showPicker = false
+    /// True while a picked file is being read.
+    @State private var isReading = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -27,11 +29,14 @@ struct ImportReportView: View {
                         .appearAnimation(order: 0)
 
                     howItWorksCard.appearAnimation(order: 1)
-                    passwordCard.appearAnimation(order: 2)
+                    
                     SecondaryButton(title: "Sign in to mySI-net") {
                         path.append(CoursesDestination.mySINet)
                     }
-                    .appearAnimation(order: 3)
+                    .appearAnimation(order: 2)
+                    
+                    //passwordCard.appearAnimation(order: 3)
+                    
 
                     manualOptions.appearAnimation(order: 4)
                 }
@@ -42,10 +47,17 @@ struct ImportReportView: View {
         .mainContainerStyling()
         .fileImporter(isPresented: $showPicker,
                       allowedContentTypes: [.pdf, .text]) { picked in
-            if case .success(let url) = picked, report.loadReport(url) == .ready {
-                path.append(CoursesDestination.reviewReport)
+            guard case .success(let url) = picked else { return }
+            Task {
+                isReading = true
+                let outcome = await report.loadReport(url)
+                isReading = false
+                if outcome == .ready {
+                    path.append(CoursesDestination.reviewReport)
+                }
             }
         }
+        .loadingOverlay(isPresented: isReading, message: "Reading your report…")
     }
 
     // MARK: - How it works

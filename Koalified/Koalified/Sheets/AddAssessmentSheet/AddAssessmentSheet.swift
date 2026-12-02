@@ -147,14 +147,17 @@ struct AddAssessmentSheet: View {
             colour: Color.mintFill,
             feedback: .success
         )
+        .sensoryFeedback(.impact(weight: .medium), trigger: openImportSheet) { _, isShown in isShown }
         .sheet(isPresented: $openImportSheet) {
             ImportLinkSheet()
                 .sheetBorder()
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: openAddCourseSheet) { _, isShown in isShown }
         .sheet(isPresented: $openAddCourseSheet) {
             AddCourseSheet(onSaved: {showCourseAdded = true})
                 .sheetBorder()
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: openCourseProfile) { _, isShown in isShown }
         .sheet(isPresented: $openCourseProfile) {
             if let selectedCourse {
                 AssessmentSheet(

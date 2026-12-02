@@ -26,7 +26,7 @@ struct ClassForm: View {
                         options: [nil] + currentSemesterCourses.map { Optional($0) },
                         selection: $course
                     ) { course in
-                        course?.courseCode ?? (currentSemesterCourses.isEmpty ? "No current courses" : "Choose a course")
+                        course?.courseCode ?? (currentSemesterCourses.isEmpty ? "No courses" : "Choose a course")
                     }
                     .disabled(currentSemesterCourses.isEmpty)
                 }
@@ -94,7 +94,7 @@ struct ClassForm: View {
                 Spacer()
 
 
-                PrimaryButton(title: "Add Class", action: onSave)
+                PlainPrimaryButton(title: "Add Class", action: onSave)
 
             }
 

@@ -43,6 +43,7 @@ struct FoundAssessmentsView: View {
                 .disabled(included.isEmpty)
                 .opacity(included.isEmpty ? 0.5 : 1)
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: editing != nil) { _, isShown in isShown }
         .sheet(item: $editing) { target in
             if let index = drafts.firstIndex(where: { $0.id == target.id }) {
                 DraftEditSheet(

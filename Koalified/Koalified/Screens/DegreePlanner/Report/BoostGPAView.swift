@@ -41,10 +41,6 @@ struct BoostGPAView: View {
                     message: "Use the Calculator to see what each mark needs to hit your target.",
                     tag: "Quick win")
                 .appearAnimation(order: 3)
-
-            SecondaryButton(title: "Try the what-if planner") {
-                path.append(CoursesDestination.whatIf)
-            }
         }
     }
 

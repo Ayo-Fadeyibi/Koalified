@@ -109,7 +109,7 @@ struct EditClassSheet: View {
                 Spacer()
                 
                 
-                PrimaryButton(title: "Save") { save() }
+                PlainPrimaryButton(title: "Save") { save() }
                     .disabled(!canSave)
                     .opacity(canSave ? 1 : 0.5)
                 

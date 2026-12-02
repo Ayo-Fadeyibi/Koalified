@@ -33,6 +33,7 @@ struct WalletEmptyView: View {
         }
         .padding(.top, Layout.screenPadding)
         .mainContainerStyling()
+            .sensoryFeedback(.impact(weight: .medium), trigger: openAssessmentSheet) { _, isShown in isShown }
             .sheet(isPresented: $openAssessmentSheet) {
                 AddAssessmentSheet(onAdded: {onAdded = true}).sheetBorder()
             }

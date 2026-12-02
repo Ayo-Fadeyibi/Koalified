@@ -7,7 +7,8 @@ import SwiftUI
 import SwiftData
 import Charts
 
-/// Your GPA: cumulative GPA, GPA by semester against the target, degree progress, and best and lowest courses.
+/// Your GPA: cumulative GPA, GPA by semester against the target, each semester's courses as a GPA ring,
+/// degree progress, and best and lowest courses.
 struct GPAAnalyticsView: View {
     @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
     private let degree = DegreeSettings()
@@ -21,12 +22,8 @@ struct GPAAnalyticsView: View {
             if let report = reports.first {
                 summaryCard(report).appearAnimation(order: 0)
                 chartCard(report).appearAnimation(order: 1)
-                bestAndLowest(report).appearAnimation(order: 2)
-
-                SecondaryButton(title: "See ways to lift your GPA") {
-                    path.append(CoursesDestination.boostGPA)
-                }
-                .appearAnimation(order: 3)
+                SemesterGPARingCard(semesters: report.semesters.completed).appearAnimation(order: 2)
+                bestAndLowest(report).appearAnimation(order: 3)
             }
         }
     }

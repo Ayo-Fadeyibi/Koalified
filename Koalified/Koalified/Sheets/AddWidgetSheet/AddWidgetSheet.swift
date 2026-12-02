@@ -31,7 +31,7 @@ struct AddWidgetSheet: View {
                 .font(.fredoka(.caption))
                 .foregroundStyle(Color.textSecondary)
             
-            PrimaryButton(title: "Widget settings"){
+            PlainPrimaryButton(title: "Widget settings"){
                 onSettings()
             }
         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

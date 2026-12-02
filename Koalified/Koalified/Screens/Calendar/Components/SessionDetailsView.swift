@@ -120,6 +120,7 @@ struct SessionDetailsView: View {
             }
             Button("Cancel", role: .cancel) { }
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: showEditCourse) { _, isShown in isShown }
         .sheet(isPresented: $showEditCourse) {
             EditClassSheet(selectedSession: session){showUpdatedMessage = true}
                 .sheetBorder()

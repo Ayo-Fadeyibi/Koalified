@@ -146,10 +146,12 @@ struct WalletContent: View {
                 .disabled(presented != nil)
             }
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: isAdding) { _, isShown in isShown }
         .sheet(isPresented: $isAdding) {
             AddAssessmentSheet(onAdded: {})
                 .sheetBorder()
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: editing != nil) { _, isShown in isShown }
         .sheet(item: $editing) { item in
             AddAssessmentSheet(onAdded: {}, assessment: item)
                 .sheetBorder()

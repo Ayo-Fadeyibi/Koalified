@@ -70,7 +70,7 @@ struct AddCourseSheet: View {
             
             Spacer()
             
-            PrimaryButton(title: course == nil ? "Add course" : "Save") { save() }
+            PlainPrimaryButton(title: course == nil ? "Add course" : "Save") { save() }
             
             
         }.padding(.top)

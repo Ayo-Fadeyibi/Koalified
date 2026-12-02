@@ -113,7 +113,7 @@ struct ReportFoundView: View {
         isDone = false
         progress = 0
         withAnimation(.easeOut(duration: 0.4)) { progress = 0.6 }
-        let outcome = report.loadReport(file)
+        let outcome = await report.loadReport(file)
         guard outcome == .ready else {
             withAnimation { progress = 0 }
             return

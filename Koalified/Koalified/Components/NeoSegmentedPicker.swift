@@ -42,6 +42,7 @@ struct NeoSegmentedPicker: View {
         }
         .padding(4)
         .background(Color.cardSurface)
+        .sensoryFeedback(.selection, trigger: selection)
         .overlay(
             RoundedRectangle(cornerRadius: Layout.radiusSmall - 4)
                 .stroke(Color.inkBorder, lineWidth: 2)

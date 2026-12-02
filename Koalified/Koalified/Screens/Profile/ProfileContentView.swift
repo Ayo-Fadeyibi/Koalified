@@ -59,7 +59,7 @@ struct ProfileContentView: View {
                         Text("UQ timetable link · Imported today")
                             .secondaryTextStyling()
                         
-                        PrimaryButton(title: "Import again"){showImport = true}
+                        PlainPrimaryButton(title: "Import again"){showImport = true}
                             .sensoryFeedback(.impact(weight: .light), trigger: showImport) { _, newValue in
                                 newValue 
                             }

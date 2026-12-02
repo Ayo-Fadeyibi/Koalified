@@ -10,6 +10,8 @@ import SwiftUI
 struct GradeBreakdown: View {
     
     let course: Course?
+    /// Shows an Edit button in the header when set, e.g. to open the course and change its marks.
+    var onEdit: (() -> Void)? = nil
     
     private func assessments() -> [AssessmentItem] {
         course?.assessments ?? []
@@ -20,53 +22,64 @@ struct GradeBreakdown: View {
     var body: some View {
         
         VStack(alignment: .leading, spacing: 16) {
-            Text("Grade Breakdown")
-                .font(.fredoka(.body, .bold))
-                .foregroundStyle(Color.textPrimary)
-
-            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 12) {
-                GridRow {
-                    Text("Assessment")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Text("Weight")
-                        .gridColumnAlignment(.trailing)
-                    Text("Grade")
-                        .gridColumnAlignment(.trailing)
+            PlainCard {
+                HStack {
+                    Text("Grade Breakdown")
+                        .font(.fredoka(.body, .bold))
+                        .foregroundStyle(Color.textPrimary)
+                    Spacer()
+                    if let onEdit {
+                        PlainPillButton(title: "Edit", systemImage: "square.and.pencil", bgColor: Color.mintFill,
+                                        horizontalPadding: 10, verticalPadding: 4, action: onEdit)
+                            .accessibilityLabel("Edit recorded marks")
+                    }
                 }
-                .font(.fredoka(.caption, .medium))
-                .foregroundStyle(Color.textSecondary)
 
-                Rectangle()
-                    .fill(Color.inkBorder)
-                    .frame(height: 1)
-                    .gridCellUnsizedAxes(.horizontal)
+                Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 12) {
+                    GridRow {
+                        Text("Assessment")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text("Weight")
+                            .gridColumnAlignment(.trailing)
+                        Text("Grade")
+                            .gridColumnAlignment(.trailing)
+                    }
+                    .font(.fredoka(.caption, .medium))
+                    .foregroundStyle(Color.textSecondary)
 
-                ForEach(assessments()) { assessment in
-                    GridRow(alignment: .top) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(assessment.title)
-                                .foregroundStyle(Color.textPrimary)
-                            if let score = assessment.markScore, let outOf = assessment.markOutOf {
-                                Text("\(score, format: .number) / \(outOf, format: .number)")
-                                    .font(.fredoka(.caption, .medium))
+                    Rectangle()
+                        .fill(Color.inkBorder)
+                        .frame(height: 1)
+                        .gridCellUnsizedAxes(.horizontal)
+
+                    ForEach(assessments()) { assessment in
+                        GridRow(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(assessment.title)
+                                    .foregroundStyle(Color.textPrimary)
+                                if let score = assessment.markScore, let outOf = assessment.markOutOf {
+                                    Text("\(score, format: .number) / \(outOf, format: .number)")
+                                        .font(.fredoka(.caption, .medium))
+                                        .foregroundStyle(Color.textSecondary)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+
+                            Text(assessment.weightLabel)
+                                .foregroundStyle(Color.textSecondary)
+
+                            if let assessmentMark = assessment.mark {
+                                Text(assessmentMark / 100, format: .percent.precision(.fractionLength(0...2)))
+                                    .foregroundStyle(Color.textPrimary)
+                            } else {
+                                Text("—")
                                     .foregroundStyle(Color.textSecondary)
                             }
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                        Text(assessment.weightLabel)
-                            .foregroundStyle(Color.textSecondary)
-
-                        if let assessmentMark = assessment.mark {
-                            Text(assessmentMark / 100, format: .percent.precision(.fractionLength(0...2)))
-                                .foregroundStyle(Color.textPrimary)
-                        } else {
-                            Text("—")
-                                .foregroundStyle(Color.textSecondary)
-                        }
+                        .font(.fredoka(.subheadline, .medium))
                     }
-                    .font(.fredoka(.subheadline, .medium))
                 }
+
             }
         }
         .containerStyling()

@@ -95,6 +95,7 @@ struct ImportTimetableView: View {
         }
         .padding(.top, 24)
         .padding(.bottom, Layout.screenPadding)
+        .sensoryFeedback(.impact(weight: .medium), trigger: showWebView) { _, isShown in isShown }
         .sheet(isPresented: $showWebView) {
             ImportSheet(
                 onLink: { found in

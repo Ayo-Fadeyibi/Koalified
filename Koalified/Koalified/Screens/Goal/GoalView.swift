@@ -54,7 +54,6 @@ struct GoalView: View {
                 .appearAnimation(order: 0)
 
             NeoSegmentedPicker(options: goalTypes, selection: $goalType)
-                .sensoryFeedback(.selection, trigger: goalType)
                 .appearAnimation(order: 1)
 
             Group {
@@ -72,10 +71,17 @@ struct GoalView: View {
                 if goalType == "Course" { saveCourseGoals() } else {
                     saveSemesterGoal()
                 }
-                path.append(CoursesDestination.semesterTracker)
+                path.append(CoursesDestination.goalCreated(goalType == "Course" ? .course : .semester))
             }
             .disabled(!canStartTracking)
             .opacity(canStartTracking ? 1 : 0.5)
+            // Coming back to add a second goal: start on the kind that hasn't been set.
+            .onAppear {
+                if semesterGoal.goal(for: currentSemesterCourses) != nil,
+                   !currentSemesterCourses.contains(where: { $0.goal != nil }) {
+                    goalType = "Course"
+                }
+            }
 
         }
     }
@@ -129,7 +135,6 @@ struct GoalView: View {
                 options: targetGPA.map { $0.formatted(.number.precision(.fractionLength(1))) },
                 selection: $selectedGPA
             )
-            .sensoryFeedback(.impact(weight: .light), trigger: selectedGPA)
         }
     }
 

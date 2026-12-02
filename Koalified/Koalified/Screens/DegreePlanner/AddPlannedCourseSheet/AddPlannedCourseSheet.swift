@@ -67,7 +67,7 @@ struct AddPlannedCourseSheet: View {
 
             Spacer(minLength: 0)
 
-            PrimaryButton(title: "Add to plan", action: add)
+            PlainPrimaryButton(title: "Add to plan", action: add)
                 .padding(.bottom, 16)
         }
         .padding(.top, 24)

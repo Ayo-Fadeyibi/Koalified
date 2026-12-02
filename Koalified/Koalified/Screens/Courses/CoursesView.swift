@@ -16,9 +16,12 @@ enum CoursesDestination: Hashable {
     case mySINet
     case reportFound
     case reviewReport
+    case reportSaved
     case gpaAnalytics
     case boostGPA
     case setGoal
+    case goalCreated(GoalKind)
+    case goalContent(GoalKind)
     case semesterTracker
     case whatIf
     case roadmap
@@ -56,6 +59,7 @@ struct CoursesView: View {
                 .ignoresSafeArea(edges: courses.isEmpty ? [] : .bottom)
                 .background(Color.screenBackground)
                 .sheet(isPresented: $showAddCourse) { AddCourseSheet(onSaved: { showAdded = true }).sheetBorder() }
+                .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
                 .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
                 .PopUp(isPresented: $showAdded, message: "Course added successfully", image: "circle-check", colour: Color.mintFill)
                 .toolbar(.hidden, for: .navigationBar)
@@ -75,14 +79,28 @@ struct CoursesView: View {
                     case .reportFound:
                         ReportFoundView(path: $path)
                     case .reviewReport:
-                        // Saving goes back to Courses, where the Degree plan segment now shows the report.
-                        ReviewResultsView(onSaved: { path = NavigationPath() })
+                        ReviewResultsView(onSaved: { path.append(CoursesDestination.reportSaved) })
+                    case .reportSaved:
+                        // Tapping goes back to Courses, where the Degree plan segment now shows the report.
+                        CelebrationView(title: "Results imported successfully") {
+                            path = NavigationPath()
+                        }
+                        .toolbar(.hidden, for: .navigationBar)
                     case .gpaAnalytics:
                         GPAAnalyticsView(path: $path)
                     case .boostGPA:
                         BoostGPAView(path: $path)
                     case .setGoal:
                         GoalView(path: $path)
+                    case .goalCreated(let kind):
+                        // Clears the goal form off the stack too, so going back from the goal map lands on the degree plan.
+                        CelebrationView(title: "Goal created successfully") {
+                            path = NavigationPath()
+                            path.append(CoursesDestination.goalContent(kind))
+                        }
+                        .toolbar(.hidden, for: .navigationBar)
+                    case .goalContent(let kind):
+                        GoalContent(kind: kind, path: $path)
                     case .semesterTracker:
                         SemesterTrackerView(path: $path)
                     case .whatIf:

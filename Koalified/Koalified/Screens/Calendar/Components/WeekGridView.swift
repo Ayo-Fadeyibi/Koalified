@@ -111,6 +111,7 @@ struct WeekGridView: View {
             .scrollIndicators(.hidden)
         }
         // Wrapped in a stack so the details view's "Edit" toolbar button shows.
+        .sensoryFeedback(.impact(weight: .medium), trigger: selectedSession != nil) { _, isShown in isShown }
         .sheet(item: $selectedSession) { session in
             NavigationStack {
                 SessionDetailsView(session: session)

@@ -13,15 +13,29 @@ import SwiftData
 /// Add `private let degree = DegreeSettings()` to a view; SwiftUI keeps it up to date like `@Query`.
 struct DegreeSettings: DynamicProperty {
     @Query private var plans: [DegreePlan]
+    @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
     @Environment(\.modelContext) private var context
 
     var targetGPA: Double { plans.first?.targetGPA ?? DegreePlan.defaultTargetGPA }
-    var totalUnits: Int { plans.first?.totalUnits ?? DegreePlan.defaultTotalUnits }
+    /// The saved degree size, else the size of the program in the latest report (for reports saved
+    /// before a size was ever set), else the default.
+    var totalUnits: Int {
+        plans.first?.totalUnits
+            ?? reports.first.flatMap { UQProgramPreset.totalUnits(forProgram: $0.programName) }
+            ?? DegreePlan.defaultTotalUnits
+    }
     var plannedMarks: [String: Double] { plans.first?.plannedMarks ?? [:] }
     var plannedCourses: [PlannedCourse] { plans.first?.plannedCourses ?? [] }
 
-    /// The plan to change, created if there isn't one yet.
-    var plan: DegreePlan { context.degreePlan() }
+    /// The plan to change, created if there isn't one yet. A new plan starts at `totalUnits`, so it
+    /// keeps the imported program's size instead of dropping back to the default.
+    var plan: DegreePlan {
+        let isNew = plans.isEmpty
+        let units = totalUnits
+        let plan = context.degreePlan()
+        if isNew { plan.totalUnits = units }
+        return plan
+    }
 }
 
 /// One point on the GPA by semester chart.

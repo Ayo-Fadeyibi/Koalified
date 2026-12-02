@@ -4,9 +4,11 @@
 //
 
 import SwiftUI
+import SwiftData
 
-/// "To reach a 6" card: the average needed on everything still to be marked, listed per assessment,
-/// with a warning when the target (or the grade above it) can no longer be reached.
+/// "To reach a 6" card: the points needed from each assessment still to be marked, and pass/fail work
+/// that still has to be passed. The average needed, and whether the grade is locked in or out of reach,
+/// are on `GradeTargetsCard`, so this card hides itself when the target is already settled.
 struct RequiredMarkCard: View {
     let course: Course
     let targetGrade: Int
@@ -16,92 +18,105 @@ struct RequiredMarkCard: View {
         course.assessments.filter { !$0.isPassFail && $0.mark == nil }.sorted { $0.dueDate < $1.dueDate }
     }
 
-    /// Pass/fail assessments with no result yet. They don't change the average needed, but still have to be passed.
+    /// Pass/fail assessments with no result yet. They don't change the points needed, but still have to be passed.
     private var passFailLeft: [AssessmentItem] {
         course.assessments.filter { $0.isPassFail && $0.passed == nil }.sorted { $0.dueDate < $1.dueDate }
     }
 
     var body: some View {
-        let rows = MarkCalculator.gradeDetailsRows(items: course.assessments)
-        let target = rows.first { $0.grade == targetGrade }
-        let remainingWeight = MarkCalculator.remainingWeight(course.assessments)
-        let needed = Int((target?.requiredPercent ?? 0).rounded(.up))
-        let achieved = target?.achieved ?? false
-        let obtainable = target?.obtainable ?? false
-        // Mirrors the design: also warn when the next grade up is already out of reach.
-        let nextOutOfReach = rows.first { $0.grade == targetGrade + 1 }.map { !$0.obtainable } ?? false
+        let target = MarkCalculator.gradeDetailsRows(items: course.assessments).first { $0.grade == targetGrade }
 
-        PlainCard {
-            CardHeading("TO REACH A \(targetGrade)")
-
-            // Headline
-            HStack(alignment: .lastTextBaseline, spacing: 10) {
-                if achieved {
-                    Text("Secured")
-                        .font(.fredoka(.largeTitle, .bold))
-                        .foregroundStyle(Color.accent)
-                    Text("a \(targetGrade) is already banked")
-                        .secondaryTextStyling()
-                } else if obtainable {
-                    Text(verbatim: "\(needed)%")
-                        .font(.fredoka(.largeTitle, .bold))
-                        .foregroundStyle(Color.accent)
-                    Text("average on what's left")
-                        .secondaryTextStyling()
-                } else {
-                    Text(verbatim: "–")
-                        .font(.fredoka(.largeTitle, .bold))
-                        .foregroundStyle(Color.textSecondary)
-                    Text("can't be reached")
-                        .secondaryTextStyling()
-                }
-            }
-
-            // What's still to come, each needing the same average
-            if obtainable && !achieved {
-                CardDivider()
-
-                if remaining.isEmpty {
-                    row(title: Text("Everything left · \(remainingWeight, format: .percent)"), value: "need \(needed)%")
-                } else {
-                    ForEach(remaining) { item in
-                        row(title: Text(verbatim: "\(item.title) · \(item.weightLabel)"),
-                            value: "need \(needed)%")
-                    }
-                }
-            }
-
-            if !passFailLeft.isEmpty {
-                CardDivider()
-                ForEach(passFailLeft) { item in
-                    row(title: Text(verbatim: "\(item.title) · \(item.weightLabel)"),
-                        value: String(localized: "need a pass"))
-                }
-            }
-
-            if !obtainable || (!achieved && nextOutOfReach && targetGrade < 7) {
-                CardDivider()
-                Text("A \(obtainable ? targetGrade + 1 : targetGrade) is out of reach this semester.")
-                    .font(.fredoka(.subheadline))
-                    .foregroundStyle(Color.errorText)
-            }
+        if let target, target.obtainable, !target.achieved {
+            card(needed: target.requiredPercent)
         }
     }
 
-    private func row(title: Text, value: String) -> some View {
-        HStack {
-            title
-                .font(.fredoka(.body))
-                .foregroundStyle(Color.textPrimary)
-            Spacer()
-            Text(verbatim: value)
-                .font(.fredoka(.body, .bold))
-                .foregroundStyle(Color.textPrimary)
+    private func card(needed: Double) -> some View {
+        let remainingWeight = Double(MarkCalculator.remainingWeight(course.assessments))
+        // Weight no assessment has claimed yet (the course adds up to less than 100%).
+        let unassigned = remainingWeight - remaining.reduce(0) { $0 + $1.weight }
+
+        return PlainCard {
+            HStack(alignment: .firstTextBaseline) {
+                CardHeading("TO REACH A \(targetGrade)")
+            }
+
+            Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
+                ForEach(remaining) { item in
+                    GridRow {
+                        titleAndDate(item.title, date: item.dueDate)
+                        weight(item.weightLabel)
+                        pointsLabel(needed * item.weight / 100, of: item.weight)
+                    }
+                }
+
+                if unassigned > 0.5 {
+                    GridRow {
+                        titleAndDate(String(localized: "Not yet assigned"), date: nil)
+                        weight("\(Int(unassigned.rounded()))%")
+                        pointsLabel(needed * unassigned / 100, of: unassigned)
+                    }
+                }
+
+                ForEach(passFailLeft) { item in
+                    GridRow {
+                        titleAndDate(item.title, date: item.dueDate)
+                        weight(String(localized: "P/F"))
+                        Text("Pass")
+                            .gridColumnAlignment(.trailing)
+                    }
+                }
+            }
+            .font(.fredoka(.body, .semibold))
+            .foregroundStyle(Color.textPrimary)
+        }
+    }
+
+    // MARK: - Cells
+
+    private func titleAndDate(_ title: String, date: Date?) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.fredoka(.body, .medium))
+                .lineLimit(1)
+            if let date {
+                Text(date, format: .dateTime.day().month(.abbreviated))
+                    .font(.fredoka(.caption))
+                    .foregroundStyle(Color.textSecondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func weight(_ label: String) -> some View {
+        Text(verbatim: label)
+            .font(.fredoka(.subheadline))
+            .foregroundStyle(Color.textSecondary)
+            .gridColumnAlignment(.trailing)
+    }
+
+    /// "31.4 / 40", the points to score out of the points available; `unit` adds "pts".
+    private func pointsLabel(_ points: Double, of available: Double, unit: Bool = false) -> some View {
+        let format: (Double) -> String = { $0.formatted(.number.precision(.fractionLength(0...1))) }
+        return Text(unit ? "\(format(points)) / \(format(available)) pts" : "\(format(points)) / \(format(available))")
+            .monospacedDigit()
+            .gridColumnAlignment(.trailing)
+    }
+}
+
+// Shows the card for the first sample course (CSSE1001, which has marked and unmarked work).
+private struct RequiredMarkCardPreview: View {
+    @Query(sort: \Course.courseCode) private var courses: [Course]
+
+    var body: some View {
+        if let course = courses.first {
+            RequiredMarkCard(course: course, targetGrade: 6)
+                .padding()
         }
     }
 }
 
 #Preview {
-    RequiredMarkCard(course: Course(courseCode: "CSSE1001", term: .S2, year: 2026, color: .teal), targetGrade: 6)
-        .padding()
+    RequiredMarkCardPreview()
+        .modelContainer(PreviewData.container)
 }

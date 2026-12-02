@@ -37,17 +37,19 @@ struct WhatIfPlannerView: View {
                 DegreeInfoCard(title: "No courses this semester",
                                message: "Add your courses to try out results here.")
             }
+            
+            if let projectedGPA {
+                projectedCard(projectedGPA).appearAnimation(order: current.count + 1)
+            }
 
             ForEach(Array(current.enumerated()), id: \.element.id) { index, course in
                 courseSlider(course).appearAnimation(order: index + 1)
             }
 
-            if let projectedGPA {
-                projectedCard(projectedGPA).appearAnimation(order: current.count + 1)
-            }
+            
         } footer: {
             if !current.isEmpty {
-                PrimaryButton(title: "Save as my plan", action: savePlan)
+                PlainPrimaryButton(title: "Save as my plan", action: savePlan)
             }
         }
         .onAppear {

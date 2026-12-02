@@ -38,14 +38,9 @@ final class ImportReport {
     // MARK: - Loading
 
     /// Reads the picked file and says which screen comes next.
-    func loadReport(_ url: URL) -> ImportReportLoadOutcome {
+    func loadReport(_ url: URL) async -> ImportReportLoadOutcome {
         errorMessage = nil
-        // Files from the picker need security-scoped access; the mySI-net download sits in the app's
-        // own temporary folder and has none, so only stop access if it was actually started.
-        let isScoped = url.startAccessingSecurityScopedResource()
-        defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
-        
-        guard let text = extractText(from: url) ?? (try? String(contentsOf: url, encoding: .utf8)) else {
+        guard let text = await Self.readText(from: url) else {
             errorMessage = "Couldn't read that file."
             return .failed
         }
@@ -54,8 +49,19 @@ final class ImportReport {
 
     // MARK: - Reading text
 
+    /// Reads the file's text off the main thread, since pulling text out of a long PDF can take a moment.
+    @concurrent
+    private nonisolated static func readText(from url: URL) async -> String? {
+        // Files from the picker need security-scoped access; the mySI-net download sits in the app's
+        // own temporary folder and has none, so only stop access if it was actually started.
+        let isScoped = url.startAccessingSecurityScopedResource()
+        defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
+
+        return extractText(from: url) ?? (try? String(contentsOf: url, encoding: .utf8))
+    }
+
     /// Pulls the text out of a PDF file, or `nil` if it has none (e.g. a scanned image).
-    private func extractText(from url: URL) -> String? {
+    private nonisolated static func extractText(from url: URL) -> String? {
         guard let document = PDFDocument(url: url) else { return nil }
         var text = ""
         for index in 0..<document.pageCount {

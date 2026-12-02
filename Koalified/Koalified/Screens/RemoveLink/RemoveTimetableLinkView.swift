@@ -49,6 +49,7 @@ struct RemoveTimetableLinkView: View {
         } message: {
             Text("Your classes and marks stay. You can import your timetable again at any time.")
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
         .sheet(isPresented: $showImport, onDismiss: { savedLink = TimetableLinkStore.load() }) {
             ImportLinkSheet().sheetBorder()
         }

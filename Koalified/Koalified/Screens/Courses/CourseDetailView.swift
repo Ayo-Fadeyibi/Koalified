@@ -78,10 +78,12 @@ struct CourseDetailView: View {
                 .sheetBorder()
 
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: editingAssessment != nil) { _, isShown in isShown }
         .sheet(item: $editingAssessment) { item in
             AddAssessmentSheet(onAdded: { onEditedAssessment = true }, currentCourse: course, assessment: item)
                 .sheetBorder()
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: showAddClass) { _, isShown in isShown }
         .sheet(isPresented: $showAddClass) {
             AddClassSheet(onAdded: {onAddedAClass = true})
                 .sheetBorder()
@@ -138,6 +140,7 @@ struct CourseDetailView: View {
         } message: {
             Text("This also deletes its \(course.sessions.count) classes and \(course.assessments.count) assessments, including any marks you've entered. This can't be undone.")
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: showEditCourse) { _, isShown in isShown }
         .sheet(isPresented: $showEditCourse) {
             AddCourseSheet(course: course, onSaved: {onEditCourse = true})
                 .sheetBorder()

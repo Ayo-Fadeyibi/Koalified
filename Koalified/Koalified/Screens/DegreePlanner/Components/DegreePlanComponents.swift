@@ -17,7 +17,7 @@ struct DegreeSectionLabel: View {
 
     var body: some View {
         Text(title)
-            .font(.fredoka(.caption, .semibold))
+            .font(.fredoka(.subheadline, .bold))
             .textCase(.uppercase)
             .kerning(0.5)
             .foregroundStyle(Color.textPrimary)
@@ -171,7 +171,8 @@ struct TotalUnitsMenu: View {
         Menu {
             Picker("Units in your degree",
                    selection: Binding(get: { degree.totalUnits }, set: { degree.plan.totalUnits = $0 })) {
-                ForEach(DegreePlan.unitChoices, id: \.self) { units in
+                // Includes the current size, which may come from a program preset (e.g. 80) that isn't a standard choice.
+                ForEach(Set(DegreePlan.unitChoices + [degree.totalUnits]).sorted(), id: \.self) { units in
                     Text("\(units) units").tag(units)
                 }
             }

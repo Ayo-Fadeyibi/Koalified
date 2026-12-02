@@ -35,6 +35,7 @@ struct HelpFeedbackView: View {
             .scrollIndicators(.hidden)
         }
         .mainContainerStyling()
+        .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
         .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
         .alert("Couldn't open Mail", isPresented: $showNoMailAlert) {
             Button("OK", role: .cancel) {}

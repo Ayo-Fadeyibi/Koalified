@@ -42,9 +42,11 @@ struct CalendarEmptyView: View {
         .padding(.top, Layout.screenPadding)
         .mainContainerStyling()
             .addMenuSheets($activeSheet)
+            .sensoryFeedback(.impact(weight: .medium), trigger: openImportSheet) { _, isShown in isShown }
             .sheet(isPresented: $openImportSheet) {
                 ImportLinkSheet().sheetBorder()
             }
+            .sensoryFeedback(.impact(weight: .medium), trigger: openAddClassSheet) { _, isShown in isShown }
             .sheet(isPresented: $openAddClassSheet) {
                 AddClassSheet(onAdded: {onAdded = true}).sheetBorder()
             }

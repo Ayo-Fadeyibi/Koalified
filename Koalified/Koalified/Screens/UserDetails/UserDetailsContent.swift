@@ -101,6 +101,7 @@ struct UserDetailsContent: View {
         } message: {
             Text("This removes your name, student number, university, program and graduation date from this phone. This can't be undone.")
         }
+        .sensoryFeedback(.impact(weight: .medium), trigger: showEditDetails) { _, isShown in isShown }
         .sheet(isPresented: $showEditDetails) {
             UserDetailsForm(onSaved: {
                 showEditDetails = false

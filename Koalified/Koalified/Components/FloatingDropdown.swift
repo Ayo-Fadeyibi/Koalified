@@ -26,7 +26,7 @@ struct FloatingDropdown<SelectionValue: Hashable>: View {
         } label: {
             HStack {
                 Text(optionLabel(selection))
-                    .font(.fredoka(.body, .bold))
+                    .font(.fredoka(.subheadline, .bold))
                     .foregroundStyle(Color.textPrimary)
 
                 Spacer()

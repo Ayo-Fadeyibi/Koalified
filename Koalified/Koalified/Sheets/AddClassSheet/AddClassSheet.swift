@@ -75,10 +75,12 @@ struct AddClassSheet: View {
             }
         }.padding()
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .sensoryFeedback(.impact(weight: .medium), trigger: openAddCourseSheet) { _, isShown in isShown }
             .sheet(isPresented: $openAddCourseSheet) {
                 AddCourseSheet()
                     .sheetBorder()
             }
+            .sensoryFeedback(.impact(weight: .medium), trigger: openImportSheet) { _, isShown in isShown }
             .sheet(isPresented: $openImportSheet) {
                 ImportLinkSheet()
                     .sheetBorder()

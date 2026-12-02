@@ -17,6 +17,10 @@ struct ReviewResultsView: View {
     /// Called once the report is saved, e.g. to go back to Courses.
     let onSaved: () -> Void
 
+    /// Set once the program's units have been filled in, so coming back to this screen
+    /// doesn't undo a change made with Edit.
+    @State private var appliedProgramUnits = false
+
     /// Every semester with courses, including the one in progress.
     private var shownSemesters: [SemesterData] {
         report.semesters.withCourses
@@ -32,12 +36,23 @@ struct ReviewResultsView: View {
             summaryCard.appearAnimation(order: 2)
             coursesCard.appearAnimation(order: 3)
         } footer: {
-            PrimaryButton(title: "Save to degree plan") {
+            PlainPrimaryButton(title: "Save to degree plan") {
                 report.save(in: modelContext)
                 report.reset()
                 onSaved()
             }
         }
+        .onAppear(perform: applyProgramUnits)
+    }
+
+    /// Fills in the degree size from the program in the report when it's a known UQ program.
+    /// The student can still change it with Edit.
+    private func applyProgramUnits() {
+        guard !appliedProgramUnits else { return }
+        appliedProgramUnits = true
+        guard let program = report.programName,
+              let units = UQProgramPreset.totalUnits(forProgram: program) else { return }
+        degree.plan.totalUnits = units
     }
 
     // MARK: - Program
@@ -91,6 +106,11 @@ struct ReviewResultsView: View {
     private var coursesCard: some View {
         PlainCard {
             ForEach(shownSemesters) { semester in
+                // Separates each semester from the one above it.
+                if semester.id != shownSemesters.first?.id {
+                    CardDivider()
+                }
+
                 DegreeSectionLabel("\(semester.semester.label), \(String(semester.year))")
 
                 ForEach(semester.courseDetail) { course in

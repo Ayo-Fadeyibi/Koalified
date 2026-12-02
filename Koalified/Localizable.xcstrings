@@ -53,6 +53,9 @@
     "…" : {
 
     },
+    "/ %lld on track" : {
+
+    },
     "/ 7.0" : {
 
     },
@@ -294,6 +297,16 @@
         }
       }
     },
+    "%@ / %@ pts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@ pts"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "localizations" : {
         "en" : {
@@ -342,6 +355,36 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ · %@ to go" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ · %3$@ to go"
+          }
+        }
+      }
+    },
+    "%@ %@ · on target" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ · on target"
+          }
+        }
+      }
+    },
+    "%@ %@ GPA %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ GPA %3$@"
           }
         }
       }
@@ -428,6 +471,7 @@
 
     },
     "%@ of %@ pts" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1035,6 +1079,9 @@
         }
       }
     },
+    "%lld course goals" : {
+
+    },
     "%lld courses this semester" : {
 
     },
@@ -1292,6 +1339,16 @@
         }
       }
     },
+    "%lld of %lld on track" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld on track"
+          }
+        }
+      }
+    },
     "%lld of %lld units" : {
       "localizations" : {
         "en" : {
@@ -1410,13 +1467,14 @@
     "✓" : {
 
     },
+    "1 course goal" : {
+
+    },
     "A %@ is your lowest result. Check your program rules on repeating." : {
 
     },
-    "a %lld is already banked" : {
-
-    },
     "A %lld is out of reach this semester." : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -1655,6 +1713,9 @@
         }
       }
     },
+    "A stretch" : {
+
+    },
     "About Koalified" : {
       "localizations" : {
         "hi" : {
@@ -1700,6 +1761,9 @@
           }
         }
       }
+    },
+    "Above target" : {
+
     },
     "ACADEMIC DETAILS" : {
       "localizations" : {
@@ -2119,6 +2183,9 @@
           }
         }
       }
+    },
+    "Add a goal" : {
+
     },
     "Add a graded assessment to try a scenario." : {
 
@@ -2543,6 +2610,9 @@
         }
       }
     },
+    "Add marks to see how you're going" : {
+
+    },
     "Add marks to your courses to see a live GPA." : {
 
     },
@@ -2853,6 +2923,9 @@
     "Aim for %@ on the rest" : {
 
     },
+    "Aiming for %@ GPA" : {
+
+    },
     "All" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2953,6 +3026,9 @@
 
     },
     "All wrapped!" : {
+
+    },
+    "Analytics" : {
 
     },
     "App lock" : {
@@ -3429,7 +3505,7 @@
         }
       }
     },
-    "average on what's left" : {
+    "Average so far" : {
 
     },
     "Avg %@" : {
@@ -3485,6 +3561,7 @@
       }
     },
     "Banked so far" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -3575,6 +3652,9 @@
           }
         }
       }
+    },
+    "Below target" : {
+
     },
     "Best" : {
 
@@ -3858,9 +3938,6 @@
         }
       }
     },
-    "can't be reached" : {
-
-    },
     "Cancel" : {
       "localizations" : {
         "hi" : {
@@ -3908,9 +3985,6 @@
       }
     },
     "Change" : {
-
-    },
-    "Change your goal" : {
 
     },
     "Check it before you keep it" : {
@@ -5210,6 +5284,9 @@
         }
       }
     },
+    "Course goals" : {
+
+    },
     "Course is at 100%" : {
 
     },
@@ -5307,6 +5384,9 @@
       }
     },
     "COURSES" : {
+
+    },
+    "Credit" : {
 
     },
     "Cumulative GPA" : {
@@ -5412,7 +5492,7 @@
         }
       }
     },
-    "Degree GPA · %@" : {
+    "Degree goal" : {
 
     },
     "Degree plan" : {
@@ -5575,6 +5655,9 @@
         }
       }
     },
+    "Delete goal" : {
+
+    },
     "Delete semester data" : {
       "localizations" : {
         "hi" : {
@@ -5622,6 +5705,12 @@
         }
       }
     },
+    "Delete your course goals?" : {
+
+    },
+    "Delete your degree goal?" : {
+
+    },
     "Delete your details?" : {
       "localizations" : {
         "hi" : {
@@ -5643,6 +5732,9 @@
           }
         }
       }
+    },
+    "Delete your semester goal?" : {
+
     },
     "Details added successfully" : {
       "localizations" : {
@@ -5713,6 +5805,9 @@
           }
         }
       }
+    },
+    "Distinction" : {
+
     },
     "Doesn't count towards your grade. You just need to pass it." : {
 
@@ -6183,6 +6278,12 @@
         }
       }
     },
+    "Edit course goals" : {
+
+    },
+    "Edit degree goal" : {
+
+    },
     "Edit details" : {
       "localizations" : {
         "hi" : {
@@ -6198,6 +6299,9 @@
           }
         }
       }
+    },
+    "Edit goal" : {
+
     },
     "Edit mark" : {
 
@@ -6225,6 +6329,9 @@
       }
     },
     "Edit result" : {
+
+    },
+    "Edit semester goal" : {
 
     },
     "Email your feedback to %@." : {
@@ -6396,7 +6503,11 @@
         }
       }
     },
+    "Everything has been marked." : {
+
+    },
     "Everything left · %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -6643,10 +6754,13 @@
         }
       }
     },
-    "Get GPA analytics and tips from your UQ studies report." : {
+    "Get them from the course profile" : {
 
     },
-    "Get them from the course profile" : {
+    "Goal created successfully" : {
+
+    },
+    "Goal updated" : {
 
     },
     "Got it" : {
@@ -6674,7 +6788,23 @@
     "GPA" : {
 
     },
+    "GPA %@ · %lld units" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "GPA %1$@ · %2$lld units"
+          }
+        }
+      }
+    },
     "GPA by semester" : {
+
+    },
+    "GPA ring" : {
+
+    },
+    "GPA so far" : {
 
     },
     "Grade" : {
@@ -6706,6 +6836,9 @@
 
     },
     "Grade Breakdown" : {
+
+    },
+    "GRADE TARGETS" : {
 
     },
     "Grading" : {
@@ -6769,9 +6902,6 @@
         }
       }
     },
-    "Hello, world!" : {
-
-    },
     "Help & feedback" : {
       "localizations" : {
         "hi" : {
@@ -6834,6 +6964,9 @@
 
     },
     "Hides your GPA when you swipe between apps." : {
+
+    },
+    "High Distinction" : {
 
     },
     "High impact" : {
@@ -7528,16 +7661,26 @@
         }
       }
     },
+    "Lift your GPA" : {
+
+    },
     "Live GPA" : {
 
     },
     "Live GPA · %@" : {
 
     },
+    "Live GPA %@" : {
+
+    },
     "Lock with Face ID" : {
 
     },
+    "Locked in" : {
+
+    },
     "LOCKED IN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -7680,6 +7823,9 @@
     "Minimum required (%)" : {
 
     },
+    "Missed" : {
+
+    },
     "More" : {
       "localizations" : {
         "hi" : {
@@ -7789,7 +7935,7 @@
     "Name" : {
 
     },
-    "need a pass" : {
+    "needed" : {
 
     },
     "Needs %lld%%" : {
@@ -7876,6 +8022,9 @@
           }
         }
       }
+    },
+    "No assessments yet" : {
+
     },
     "No assessments yet." : {
 
@@ -8047,9 +8196,6 @@
     "No more than %lld classes can clash at once. Choose a different time for this class." : {
 
     },
-    "No results yet? Set a target GPA and plan your semester." : {
-
-    },
     "No timetable linked" : {
 
     },
@@ -8063,6 +8209,12 @@
 
     },
     "Not set" : {
+
+    },
+    "Not started" : {
+
+    },
+    "Not yet assigned" : {
 
     },
     "Nothing changed. Your timetable was already up to date." : {
@@ -8098,6 +8250,9 @@
       }
     },
     "NOW" : {
+
+    },
+    "OF 7 GPA" : {
 
     },
     "OK" : {
@@ -8173,6 +8328,9 @@
     "Open the what-if planner" : {
 
     },
+    "Opens your GPA analytics" : {
+
+    },
     "Or your phone passcode if Face ID fails." : {
 
     },
@@ -8183,6 +8341,9 @@
 
     },
     "OVERDUE BY" : {
+
+    },
+    "P/F" : {
 
     },
     "Pass" : {
@@ -8544,7 +8705,13 @@
     "Quick win" : {
 
     },
+    "Reached" : {
+
+    },
     "Reading on this phone" : {
+
+    },
+    "Reading your report…" : {
 
     },
     "Ready when you are." : {
@@ -8605,13 +8772,22 @@
     "Report found" : {
 
     },
+    "Report options" : {
+
+    },
     "Result added successfully" : {
 
     },
     "Result updated successfully" : {
 
     },
+    "Results imported successfully" : {
+
+    },
     "Review results" : {
+
+    },
+    "Roadmap" : {
 
     },
     "Room" : {
@@ -8719,6 +8895,7 @@
 
     },
     "Secured" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -8727,9 +8904,6 @@
           }
         }
       }
-    },
-    "See full analytics" : {
-
     },
     "See this semester's courses, your average so far and what's due next." : {
 
@@ -8746,9 +8920,6 @@
           }
         }
       }
-    },
-    "See ways to lift your GPA" : {
-
     },
     "See your next assessment's course, title and a live countdown to its due date." : {
 
@@ -8834,6 +9005,9 @@
           }
         }
       }
+    },
+    "Semester goal" : {
+
     },
     "SEMESTER MILESTONES" : {
 
@@ -9256,6 +9430,32 @@
     "Target" : {
 
     },
+    "Target %lld · locked in" : {
+
+    },
+    "Target %lld · need %lld%% on the rest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Target %1$lld · need %2$lld%% on the rest"
+          }
+        }
+      }
+    },
+    "Target %lld · no longer reachable" : {
+
+    },
+    "Target %lld · you got %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Target %1$lld · you got %2$lld"
+          }
+        }
+      }
+    },
     "Target GPA" : {
 
     },
@@ -9274,6 +9474,12 @@
           }
         }
       }
+    },
+    "TARGET GRADES" : {
+
+    },
+    "Targets" : {
+
     },
     "Tasks worth 30% or more move your grade the most. Plan them first." : {
 
@@ -9715,9 +9921,6 @@
     "Try different marks to see your weighted average." : {
 
     },
-    "Try the what-if planner" : {
-
-    },
     "Tutorial" : {
       "localizations" : {
         "hi" : {
@@ -9916,9 +10119,6 @@
     "Wallet" : {
 
     },
-    "Ways to lift your GPA" : {
-
-    },
     "We couldn't read any classes from this file" : {
       "localizations" : {
         "hi" : {
@@ -10027,6 +10227,9 @@
     "What happens when you remove it" : {
 
     },
+    "What if" : {
+
+    },
     "WHAT IF" : {
 
     },
@@ -10085,7 +10288,10 @@
         }
       }
     },
-    "What-if planner" : {
+    "What you need on the %lld%% still to be marked." : {
+
+    },
+    "What-if" : {
 
     },
     "What's inside" : {
@@ -10476,10 +10682,19 @@
     "Your classes, courses and marks stay as they are." : {
 
     },
+    "Your course goals" : {
+
+    },
     "Your day starts here." : {
 
     },
     "Your degree" : {
+
+    },
+    "Your degree at a glance. Tap a card for the details." : {
+
+    },
+    "Your degree goal" : {
 
     },
     "Your details" : {
@@ -10489,6 +10704,9 @@
 
     },
     "Your file stays on this device. Nothing is uploaded or shared." : {
+
+    },
+    "Your goals" : {
 
     },
     "Your GPA" : {
@@ -10547,6 +10765,9 @@
 
     },
     "Your semester" : {
+
+    },
+    "Your semester goal" : {
 
     },
     "Your semester, sorted." : {

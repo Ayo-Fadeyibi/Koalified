@@ -23,6 +23,7 @@ struct ProfileEmptyView: View {
             secondaryAction2: {}
             
         ).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
             .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
     }
 }

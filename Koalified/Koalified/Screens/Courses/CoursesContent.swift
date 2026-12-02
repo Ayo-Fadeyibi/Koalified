@@ -12,7 +12,6 @@ struct CoursesContent: View {
 
     // Animated so added or deleted courses ease in and out of the list
     @Query(animation: .snappy) private var courses: [Course]
-    @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
 
     // The semester picked in the dropdown; nil until `selectNewestSemester` runs.
     @State private var selectedSemester: SemesterChoice?
@@ -61,11 +60,7 @@ struct CoursesContent: View {
                     }
                 }.scrollIndicators(.hidden)
             } else {
-                if let report = reports.first {
-                    DegreePlanSummaryView(report: report, path: $path)
-                } else {
-                    DegreePlanView()
-                }
+                DegreePlanView(path: $path)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -79,7 +74,7 @@ struct CoursesContent: View {
             path.append(CoursesDestination.assessmentWallet)
         } label: {
             Label("Wallet", systemImage: "wallet.pass")
-                .font(.fredoka(.body, .bold))
+                .font(.fredoka(.subheadline, .bold))
                 .foregroundStyle(Color.textPrimary)
                 .padding()
                 .background(Color.tintMint)
