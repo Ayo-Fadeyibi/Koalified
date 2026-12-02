@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-/// Placeholder shown when a screen has no content. Two cards with an optional slot between them:
-///
-/// - Card 1: a small header, a title, a message, a primary button and a secondary row.
-/// - `content`: anything extra (optional).
-/// - Card 2: a header, title, message and button for a supporting note.
-///
-/// Every value is optional; a card with nothing to show is left out.
+/**
+ Placeholder shown when a screen has no content. Two cards with an optional slot between them:
+ - Card 1: a small header, a title, a message, a primary button and a secondary row.
+ - `content`: anything extra (optional).
+ - Card 2: a header, title, message and button for a supporting note.
+ Every value is optional; a card with nothing to show is left out.
+ */
 struct EmptyStateView<Content: View>: View {
 
     @State private var primaryActionTrigger1 = false
@@ -80,7 +80,7 @@ struct EmptyStateView<Content: View>: View {
                     }
                     if let message1 { messageText(message1) }
                     if let primaryTitle1, let primaryAction1 {
-                        PrimaryButton(title: primaryTitle1, action: {
+                        PlainPrimaryButton(title: primaryTitle1, action: {
                             primaryActionTrigger1.toggle()
                             primaryAction1()
                         }, cornerRadius: 30)
@@ -104,7 +104,7 @@ struct EmptyStateView<Content: View>: View {
                     }
                     if let message2 { messageText(message2) }
                     if let primaryTitle2, let primaryAction2 {
-                        PrimaryButton(title: primaryTitle2, action: primaryAction2, cornerRadius: 30)
+                        PlainPrimaryButton(title: primaryTitle2, action: primaryAction2, cornerRadius: 30)
                     }
                     
                     if let secondaryTitle2, let secondaryAction2 {

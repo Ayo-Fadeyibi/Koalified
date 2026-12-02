@@ -105,12 +105,12 @@ struct UserDetailsContent: View {
             UserDetailsForm(onSaved: {
                 showEditDetails = false
                 showUpdated = true
-            })
+            }).padding()
             .sheetBorder()
         }
         .mainContainerStyling()
         // After the container styling, so the backdrop isn't inset by the screen padding.
-        .PopUp(isPresented: $showUpdated, message: "Details updated successfully", image: "circle-check", colour: Color.mintFill)
+        .PopUp(isPresented: $showUpdated, message: "Details updated", image: "circle-check", colour: Color.mintFill)
 
     }
 }

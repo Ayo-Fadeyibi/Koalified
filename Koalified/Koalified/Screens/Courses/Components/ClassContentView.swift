@@ -65,7 +65,7 @@ struct ClassContentView: View {
                         }
                     }
 
-                    PrimaryButton(title: "Add a class") { onAdd() }
+                    PlainPrimaryButton(title: "Add a class") { onAdd() }
                 }
                 .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }

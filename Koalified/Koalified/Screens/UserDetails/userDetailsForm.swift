@@ -11,6 +11,7 @@ struct UserDetailsForm: View {
     
     
     @State private var userName = ""
+    @State private var programName = ""
     @State private var universityName = "University of Queensland"
     @State private var studentNumber = ""
     @State private var isUQSelected = true
@@ -18,6 +19,7 @@ struct UserDetailsForm: View {
     
     @FocusState private var isTextInputFocused: Bool
     @FocusState private var isStudentNumberFocused: Bool
+    @FocusState private var isProgramNameFocused: Bool
     
     @State private var showAdded = false
 
@@ -40,9 +42,9 @@ struct UserDetailsForm: View {
     @Environment(\.modelContext) private var modelContext
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: 24) {
             // Heading
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading) {
                 Text("Make it yours")
                     .primaryTextStyling()
 
@@ -51,10 +53,9 @@ struct UserDetailsForm: View {
                     // Wrap instead of truncating.
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.bottom, 24)
 
             // Name Field
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading) {
                 Text("YOUR NAME")
                     .font(.fredoka(.caption, .bold))
                     .tracking(0.6)
@@ -75,11 +76,33 @@ struct UserDetailsForm: View {
                 }
                 .textFieldStyling(isFocused: isTextInputFocused)
             }
-            .padding(.bottom, 24)
             
+            //Program Field
+            VStack(alignment: .leading) {
+                Text("PROGRAM")
+                    .font(.fredoka(.caption, .bold))
+                    .tracking(0.6)
+                    .foregroundStyle(Color.textSecondary)
+
+                HStack(spacing: 10) {
+                    TextField("e.g. Bachelor Of Engineering", text:$programName)
+                        .font(.fredoka(.body, .medium))
+                        .foregroundStyle(Color.textPrimary)
+                        .textContentType(.givenName)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .focused($isProgramNameFocused)
+
+                    if !userName.isEmpty {
+                        ClearFieldButton { userName = "" }
+                    }
+                }
+                .textFieldStyling(isFocused: isProgramNameFocused)
+            }
+                        
             HStack {
                 
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading) {
                     Text("YOUR STUDENT NUMBER")
                         .font(.fredoka(.caption, .bold))
                         .tracking(0.6)
@@ -104,7 +127,7 @@ struct UserDetailsForm: View {
                 Spacer()
                 
                 
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading) {
                     Text("GRADUATION DATE")
                         .font(.fredoka(.caption, .bold))
                         .tracking(0.6)
@@ -113,10 +136,10 @@ struct UserDetailsForm: View {
                     PopoverDatePicker(selection: $graduationDate)
                 }
                 
-            }.padding(.bottom, 24)
+            }
 
             // University Selection
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading) {
                 HStack {
                     Text("UNIVERSITY")
                         .font(.fredoka(.caption, .bold))
@@ -166,7 +189,7 @@ struct UserDetailsForm: View {
 
             // Bottom CTA & Disclaimer
             VStack(spacing: 12) {
-                PrimaryButton(title: "Save") {
+                PlainPrimaryButton(title: "Save") {
                     isTextInputFocused = false
                     save()
                 }
@@ -180,9 +203,6 @@ struct UserDetailsForm: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.top)
-        .padding(.horizontal, Layout.screenPadding)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .contentShape(Rectangle())
         .onTapGesture {
             isTextInputFocused = false
@@ -192,6 +212,11 @@ struct UserDetailsForm: View {
             if userName.isEmpty, let savedName = content?.userName {
                 userName = savedName
             }
+            
+            if programName.isEmpty, let savedProgram = content?.program {
+                programName = savedProgram
+            }
+            
             if let savedUniversity = content?.userUniversity {
                 universityName = savedUniversity
             }
@@ -215,8 +240,9 @@ struct UserDetailsForm: View {
             content.studentNumber = studentNumber
             content.graduationDate = graduationDate
             content.userUniversity = universityName
+            content.program = programName
         } else {
-            modelContext.insert(UserDetails(userName: trimmedName,studentNumber: studentNumber, graduationDate: graduationDate, userUniversity: universityName))
+            modelContext.insert(UserDetails(userName: trimmedName,studentNumber: studentNumber, graduationDate: graduationDate, userUniversity: universityName, program: programName))
         }
 
         try? modelContext.save()

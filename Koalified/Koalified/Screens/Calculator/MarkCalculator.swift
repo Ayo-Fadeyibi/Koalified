@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 // MARK: - Models
 
@@ -7,14 +8,14 @@ struct GradeCutoff: Equatable {
     let cutoff: Double
 }
 
-/// Where a course stands for one grade.
+// Where a course stands for one grade.
 struct GradeDetailsRow: Identifiable, Equatable {
     var id: Int { grade }
     let grade: Int
-    /// Average needed on the unmarked assessments to reach this grade (0 once it's achieved).
+    // Average needed on the unmarked assessments to reach this grade (0 once it's achieved).
     let requiredPercent: Double
     let achieved: Bool
-    /// Already achieved, or still reachable with the weight that's left.
+    // Already achieved, or still reachable with the weight that's left.
     let obtainable: Bool
 }
 
@@ -33,20 +34,35 @@ let uqGradeCutoffs: [GradeCutoff] = [
 
 enum MarkCalculator {
 
-    private static func round2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
-
-    /// Weighted score so far (out of 100) and the fraction of weight completed (0...1).
-    /// Only assessments with a mark count; marks are capped to 0–100.
+    // Points earned out of 100 and the fraction of course weight represented. Only assessments with a recorded mark count.
     static func calculateTotalScore(_ items: [AssessmentItem]) -> (score: Double, totalWeight: Double) {
-        var weightedSum = 0.0
-        var totalWeight = 0.0
-        for item in items {
-            guard let mark = item.mark else { continue }
-            let weight = item.weight / 100
-            weightedSum += max(min(mark, 100), 0) * weight
-            totalWeight += weight
+        weightedScore(items) { $0.mark }
+    }
+
+    /// Includes every graded assessment, using the scenario mark, recorded mark, or 50% in that order.
+    static func calculateWhatIfScore(
+        _ items: [AssessmentItem],
+        hypotheticalMarks: [PersistentIdentifier: Double]
+    ) -> (score: Double, totalWeight: Double) {
+        weightedScore(items) { item in
+            guard !item.isPassFail else { return nil }
+            return hypotheticalMarks[item.persistentModelID] ?? item.mark ?? 50
         }
-        return (round2(weightedSum), totalWeight)
+    }
+
+    private static func weightedScore(
+        _ items: [AssessmentItem],
+        markForItem: (AssessmentItem) -> Double?
+    ) -> (score: Double, totalWeight: Double) {
+        var pointsEarned = 0.0
+        var includedWeight = 0.0
+        for item in items {
+            guard let mark = markForItem(item) else { continue }
+            let weight = item.weight / 100
+            pointsEarned += min(max(mark, 0), 100) * weight
+            includedWeight += weight
+        }
+        return (pointsEarned, includedWeight)
     }
 
     /// Percent of the final grade that hasn't been marked yet.
@@ -69,7 +85,7 @@ enum MarkCalculator {
 
             return GradeDetailsRow(
                 grade: info.grade,
-                requiredPercent: max(round2(requiredPercent), 0),
+                requiredPercent: requiredPercent,
                 achieved: achieved,
                 obtainable: obtainable
             )

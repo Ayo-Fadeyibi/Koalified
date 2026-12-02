@@ -5,8 +5,7 @@
 
 import SwiftUI
 
-/// The round mint button that floats over the bottom-right of a screen. Shows "+" unless an
-/// icon from the asset catalog is given.
+// The round mint button that floats over the bottom-right of a screen. Shows "+" unless an icon from the asset catalog is given.
 struct FloatingAddButton: View {
     /// Asset catalog icon to show instead of "+".
     var image: String? = nil

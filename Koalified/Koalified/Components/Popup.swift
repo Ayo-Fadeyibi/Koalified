@@ -31,7 +31,7 @@ private struct Popup: ViewModifier {
                             }
 
                         // 2. Focal-point Neo-Brutalist Pop-up Card
-                        Card {
+                        PlainCard {
                             VStack(spacing: 16) {
                                 // Bordered icon badge
                                 Image(image)
@@ -49,7 +49,7 @@ private struct Popup: ViewModifier {
 
                                 if let message {
                                     Text(message)
-                                        .font(.fredoka(.title3, .bold))
+                                        .font(.fredoka(.title3, .semibold))
                                         .multilineTextAlignment(.center)
                                         .foregroundStyle(Color.textPrimary)
                                         .fixedSize(horizontal: false, vertical: true)

@@ -7,34 +7,34 @@
 
 import Foundation
 
-/// Today's class sessions, in start order.
+// Today's class sessions, in start order.
 func findTodaysSessions (from sessions: [ClassSession], now: Date = .now) -> [ClassSession] {
     sessions
         .filter { Calendar.current.isDate($0.start, inSameDayAs: now) }
         .sorted { $0.start < $1.start }
 }
 
-/// Today's sessions that are in progress or still to come, in start order. Empty when nothing is left.
-/// The first element is the next class; the rest follow it.
+// Today's sessions that are in progress or still to come, in start order. Empty when nothing is left. The first element is the next class; the rest follow it.
 func findUpcomingSessions (from sessions: [ClassSession], now: Date = .now) -> [ClassSession] {
     // Today's sessions are already sorted by start time
     findTodaysSessions(from: sessions, now: now).filter { $0.end > now }
 }
 
-/// "9:00 AM - 10:00 AM" for the next session, or empty when there isn't one.
+// "9:00 AM - 10:00 AM" for the next session, or empty when there isn't one.
 func timeRange (from session: ClassSession?)  -> String {
     guard let start = session?.start, let end = session?.end else { return "" }
     return "\(start.formatted(date: .omitted, time: .shortened)) - \(end.formatted(date: .omitted, time: .shortened))"
 }
 
-/// "Now" once the session has started, otherwise "In 20 min" or "In 2h 20m" until it starts.
+// A live countdown to the start of the session, or NOW once it has started.
 func countdownLabel(to session: ClassSession?, now: Date = .now) -> String {
     guard let session else { return "" }
-    guard session.start > now else { return "Now" }
-    let minutes = Int((session.start.timeIntervalSince(now) / 60).rounded(.up))
-    guard minutes >= 60 else { return "In \(minutes) min" }
-    let (hours, remainder) = minutes.quotientAndRemainder(dividingBy: 60)
-    return remainder == 0 ? "In \(hours)h" : "In \(hours)h \(remainder)m"
+    guard session.start > now else { return "NOW" }
+    let seconds = Int(session.start.timeIntervalSince(now).rounded(.up))
+    let hours = seconds / 3600
+    let minutes = (seconds % 3600) / 60
+    let remainingSeconds = seconds % 60
+    return String(format: "%02d:%02d:%02d", hours, minutes, remainingSeconds)
 }
 
 func mapsWalkingURL(to destination: String) -> URL? {

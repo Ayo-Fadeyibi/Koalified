@@ -29,7 +29,7 @@ struct TodayClassRow: View {
                 
                 // Course and room
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(event.course?.courseCode ?? "")
+                    Text(event.course?.courseCode ?? "TBC")
                         .font(.fredoka(.headline))
                     Label("Room: \(event.room ?? "")", systemImage: "mappin.and.ellipse")
                         .font(.fredoka(.caption))

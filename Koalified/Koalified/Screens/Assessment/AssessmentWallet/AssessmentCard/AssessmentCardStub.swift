@@ -7,14 +7,14 @@
 
 import SwiftUI
 
-/// Stub below the dashed line. It rips off when the assessment is marked as done.
+// Stub below the dashed line. It rips off when the assessment is marked as done.
 struct AssessmentCardStub: View {
 
     let courseColor: Color
-    /// Ink for the dashed tear line, matching the text on the top of the card.
+    // Ink for the dashed tear line, matching the text on the top of the card.
     let onCourse: Color
     let isTorn: Bool
-    /// Height of the top of the card; lets the stub's gradient carry on from it.
+    // Height of the top of the card; lets the stub's gradient carry on from it.
     let topHeight: CGFloat
 
     @State private var height: CGFloat = 1
@@ -23,7 +23,7 @@ struct AssessmentCardStub: View {
     var onEdit: () -> Void
     var onAddMark: () -> Void
     var onDelete: () -> Void
-    /// Pass/fail work gets a result rather than a mark.
+    // Pass/fail work gets a result rather than a mark.
     var isPassFail = false
 
     var body: some View {

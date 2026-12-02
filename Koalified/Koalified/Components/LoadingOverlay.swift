@@ -5,10 +5,9 @@
 
 import SwiftUI
 
-/// Covers the screen with a dimmed backdrop and a small card ("Fetching your timetable…") while
-/// `isPresented` is true. Taps are blocked straight away so an action can't be started twice, but the
-/// card only appears if the work is still running after `showDelay`, so quick actions never flash it.
-/// Once shown it stays for at least `minimumShowTime`, so it doesn't blink on and off.
+/**
+ Covers the screen with a dimmed backdrop and a small card ("Fetching your timetable…") while `isPresented` is true. Taps are blocked straight away so an action can't be started twice, but the card only appears if the work is still running after `showDelay`, so quick actions never flash it. Once shown it stays for at least `minimumShowTime`, so it doesn't blink on and off.
+ */
 private struct LoadingOverlay: ViewModifier {
     let isPresented: Bool
     let message: LocalizedStringKey

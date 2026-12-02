@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+//Page Dots used in the Widget screen and comic
 struct PageDots: View {
     let count: Int
     let current: Int

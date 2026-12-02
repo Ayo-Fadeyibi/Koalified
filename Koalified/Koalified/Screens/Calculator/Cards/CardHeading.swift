@@ -15,7 +15,7 @@ struct CardHeading: View {
 
     var body: some View {
         Text(title)
-            .font(.system(.caption, design: .monospaced).weight(.semibold))
+            .font(.system(.caption, design: .monospaced).weight(.bold))
             .foregroundStyle(Color.accent)
     }
 }

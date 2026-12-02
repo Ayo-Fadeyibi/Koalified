@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Borderless text-only button for light actions like Done, Cancel and Skip.
+// Borderless text-only button for light actions like Done, Cancel and Skip.
 struct TextButton: View {
     let title: LocalizedStringKey
     var color: Color = Color.accent

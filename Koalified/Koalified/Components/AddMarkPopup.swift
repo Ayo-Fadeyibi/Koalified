@@ -8,9 +8,9 @@
 import SwiftUI
 import SwiftData
 
-/// A centred pop-up card over a dimmed backdrop that lets the user enter the percentage mark
-/// for one assessment, or pick Pass or Fail for a pass/fail one. Shown while `item` is non-nil;
-/// saving writes the result and clears `item`.
+/**
+ A centred pop-up card over a dimmed backdrop that lets the user enter the percentage mark for one assessment, or pick Pass or Fail for a pass/fail one. Shown while `item` is non-nil; saving writes the result and clears `item`.
+ */
 private struct AddMarkPopup: ViewModifier {
 
     @Binding var item: AssessmentItem?
@@ -46,7 +46,7 @@ private struct AddMarkPopup: ViewModifier {
     }
 }
 
-/// The card inside the pop-up: assessment details, a mark field (or a Pass/Fail choice) and Save/Cancel buttons.
+// The card inside the pop-up: assessment details, a mark field (or a Pass/Fail choice) and Save/Cancel buttons.
 private struct AddMarkCard: View {
     let item: AssessmentItem
     let onCancel: () -> Void
@@ -55,35 +55,37 @@ private struct AddMarkCard: View {
     @Environment(\.modelContext) private var context
     @FocusState private var isScoreFocused: Bool
 
-    /// The raw score the user got, e.g. 17 in "17 out of 20".
+    // The raw score the user got, e.g. 17 in "17 out of 20".
     @State private var score: Double?
-    /// What the assessment was marked out of, e.g. 20 in "17 out of 20".
+    // What the assessment was marked out of, e.g. 20 in "17 out of 20".
     @State private var outOf: Double?
-    /// The pass/fail result picked, or nil until one is chosen.
+    // The pass/fail result picked, or nil until one is chosen.
     @State private var passed: Bool?
     @State private var errorMessage: LocalizedStringKey?
 
-    /// The score as a percentage, or nil until both fields hold a usable value.
+    // The score as a percentage, or nil until both fields hold a usable value.
     private var percentage: Double? {
         guard let score, let outOf, outOf > 0, score >= 0 else { return nil }
         return score / outOf * 100
     }
 
     var body: some View {
-        Card {
+        PlainCard {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
 
-                    Text(item.title)
-                        .font(.fredoka(.title2, .semibold))
-                        .foregroundStyle(Color.textPrimary)
+                    HStack {
+                        Text(item.title)
+                            .font(.fredoka(.title2, .semibold))
+                            .foregroundStyle(Color.textPrimary)
+                        
+                        Spacer()
 
-                    if item.isPassFail {
-                        Text("Pass/fail · doesn't count towards your grade")
-                            .secondaryTextStyling()
-                    } else {
-                        Text("Worth \(item.weight / 100, format: .percent.precision(.fractionLength(0...1))) of your grade")
-                            .secondaryTextStyling()
+                        if item.isPassFail {
+                            PlainPill(title: "Pass/fail", bgColor: Color.mintFill)
+                        } else {
+                            PlainPill(title: "\(item.weight / 100, format: .percent.precision(.fractionLength(0...1)))", bgColor: Color.mintFill)
+                        }
                     }
                 }
 
@@ -100,9 +102,9 @@ private struct AddMarkCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                PrimaryButton(title: item.isPassFail ? "Save result" : "Save mark", action: save)
+                PlainPrimaryButton(title: item.isPassFail ? "Save result" : "Save mark", action: save)
 
-                TextButton(title: "Cancel", action: onCancel)
+                TextButton(title: "Cancel", color: Color.redFill, action: onCancel)
                     .frame(maxWidth: .infinity)
             }
             .padding(.vertical, 12)
@@ -112,7 +114,7 @@ private struct AddMarkCard: View {
         .sensoryFeedback(.error, trigger: showsError) { _, newValue in newValue }
     }
 
-    /// Pass or Fail. Starts with neither picked for a new result.
+    // Pass or Fail. Starts with neither picked for a new result.
     private var resultPicker: some View {
         NeoSegmentedPicker(
             options: ["Pass", "Fail"],
@@ -123,7 +125,7 @@ private struct AddMarkCard: View {
         )
     }
 
-    /// Score and out-of fields, with the percentage they come to.
+    // Score and out-of fields, with the percentage they come to.
     @ViewBuilder
     private var markFields: some View {
         HStack(alignment: .bottom, spacing: 12) {
@@ -142,19 +144,18 @@ private struct AddMarkCard: View {
         }
 
         // Live conversion so the user sees the percentage that will be saved.
-        if let percentage {
-            Text("That's \(percentage / 100, format: .percent.precision(.fractionLength(0...1)))")
-                .font(.fredoka(.headline, .bold))
-                .foregroundStyle(Color.textPrimary)
-                .contentTransition(.numericText())
-                .animation(.snappy, value: percentage)
-        }
+//        if let percentage {
+//            Text("That's \(percentage / 100, format: .percent.precision(.fractionLength(0...1)))")
+//                .font(.fredoka(.headline, .bold))
+//                .foregroundStyle(Color.textPrimary)
+//                .contentTransition(.numericText())
+//                .animation(.snappy, value: percentage)
+//        }
     }
 
     private var showsError: Bool { errorMessage != nil }
 
-    /// Prefills the score the user last entered and opens the keyboard. Marks saved before the raw
-    /// score was stored only have a percentage, so those are shown out of 100.
+    // Prefills the score the user last entered and opens the keyboard. Marks saved before the raw score was stored only have a percentage, so those are shown out of 100.
     private func loadMark() {
         if item.isPassFail {
             passed = item.passed
@@ -203,7 +204,7 @@ private struct AddMarkCard: View {
 
 extension View {
 
-    /// Presents the add-mark pop-up for `item` while it is non-nil. `onSaved` runs after the mark is saved.
+    // Presents the add-mark pop-up for `item` while it is non-nil. `onSaved` runs after the mark is saved.
     func addMarkPopup(item: Binding<AssessmentItem?>, onSaved: @escaping () -> Void = {}) -> some View {
         self.modifier(AddMarkPopup(item: item, onSaved: onSaved))
     }

@@ -7,16 +7,15 @@
 
 import UserNotifications
 
-/// Schedules local notifications that remind the user the day before an assessment is due.
+// Schedules local notifications that remind the user the day before an assessment is due.
 enum NotificationScheduler {
-    /// Asks the user for notification permission. Returns whether it was granted.
+    // Asks the user for notification permission. Returns whether it was granted.
     static func requestPermission() async -> Bool {
         let center = UNUserNotificationCenter.current()
         return (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
     }
     
-    /// Asks for permission only if the user has never been asked, so it is safe to call after every import.
-    /// Returns whether notifications are allowed afterwards.
+    // Asks for permission only if the user has never been asked, so it is safe to call after every import. Returns whether notifications are allowed afterwards.
     static func requestPermissionIfNeeded() async -> Bool {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         switch settings.authorizationStatus {
@@ -29,7 +28,7 @@ enum NotificationScheduler {
         }
     }
     
-    /// One pending notification: when it fires and what it says.
+    // One pending notification: when it fires and what it says.
     struct Reminder {
         let id: String
         let fireDate: Date
@@ -37,8 +36,7 @@ enum NotificationScheduler {
         let body: String
     }
 
-    /// Builds a reminder for every unmarked assessment, set for 10:00 the day before it is due.
-    /// Reminders that would fire in the past are skipped.
+    // Builds a reminder for every unmarked assessment, set for 10:00 the day before it is due. Reminders that would fire in the past are skipped.
     static func reminders(for courses: [Course]) -> [Reminder] {
         let cal = Calendar.current
         var result: [Reminder] = []
@@ -63,8 +61,7 @@ enum NotificationScheduler {
         return result
     }
 
-    /// Clears all pending notifications and schedules the soonest 60 reminders
-    /// (iOS allows at most 64 pending local notifications).
+    // Clears all pending notifications and schedules the soonest 60 reminders (iOS allows at most 64 pending local notifications).
     static func reschedule(courses: [Course]) async {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()

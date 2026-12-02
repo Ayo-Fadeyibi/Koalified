@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The small ⓧ shown at the end of a text field that has something in it; empties the field.
+// The small ⓧ shown at the end of a text field that has something in it; empties the field.
 struct ClearFieldButton: View {
     var label: LocalizedStringKey = "Clear field"
     let action: () -> Void

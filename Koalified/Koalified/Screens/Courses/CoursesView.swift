@@ -82,7 +82,7 @@ struct CoursesView: View {
                     case .boostGPA:
                         BoostGPAView(path: $path)
                     case .setGoal:
-                        SetGoalView(path: $path)
+                        GoalView(path: $path)
                     case .semesterTracker:
                         SemesterTrackerView(path: $path)
                     case .whatIf:

@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-/// University of Queensland (UQ) academic transcript grades and administrative codes.
+// University of Queensland (UQ) academic transcript grades and administrative codes.
 enum UQGrade: String, CaseIterable, Identifiable, Codable, Hashable {
     case seven = "7"
     case six = "6"
@@ -27,7 +27,7 @@ enum UQGrade: String, CaseIterable, Identifiable, Codable, Hashable {
 
     var id: String { rawValue }
 
-    /// Numeric weight used in UQ GPA calculation, or `nil` if excluded from GPA.
+    // Numeric weight used in UQ GPA calculation, or `nil` if excluded from GPA.
     var gpaPoints: Double? {
         switch self {
         case .seven: 7
@@ -64,6 +64,9 @@ struct SemesterData: Codable, Hashable, Identifiable {
     var unitTotal: Int
 }
 
+/**
+ This contains all data extracted from the studies report
+ */
 @Model
 final class Report {
     var programName: String

@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// The semesters in the events, newest first. Events with no term or year are grouped together and sort last.
+// The semesters in the events, newest first. Events with no term or year are grouped together and sort last.
 func detectSemesters(from events: [ParsedEvent]) -> [DetectedSemester] {
     Dictionary(grouping: events, by: { SemesterKey(term: $0.term, year: $0.year) })
         .map { key, bucket in
@@ -23,7 +23,7 @@ func detectSemesters(from events: [ParsedEvent]) -> [DetectedSemester] {
         }
 }
 
-
+// filters event that doesn't have a year and a term
 func events(in semester: DetectedSemester, from events: [ParsedEvent]) -> [ParsedEvent] {
     events.filter { $0.term == semester.term && $0.year == semester.year }
 }

@@ -8,8 +8,9 @@
 
 import SwiftUI
 
-/// Small pill-shaped button with the hard shadow, for filters and inline actions ("Current", "Add mark").
-/// Pass `bgColor` to tint it, for example when it is the selected filter.
+/**
+ Small pill-shaped button, for filters and inline actions ("Current", "Add mark"). Pass `bgColor` to tint it, for example when it is the selected filter.
+ */
 struct PlainPill: View {
     let title: LocalizedStringKey
     var color: Color = Color.textPrimary

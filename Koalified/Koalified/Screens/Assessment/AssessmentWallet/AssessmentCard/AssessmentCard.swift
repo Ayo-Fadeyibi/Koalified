@@ -6,31 +6,31 @@
 //
 
 import SwiftUI
-
-/// Ticket-style assessment card. Marking it as done rips off the stub below the dashed line;
-/// the top of the card stays so it can still be opened, given a mark, or undone.
+/**
+ Ticket-style assessment card. Marking it as done rips off the stub below the dashed line; the top of the card stays so it can still be opened, given a mark, or undone.
+ */
 struct AssessmentCard: View {
 
     let courseCode: String
     let courseColor: Color
-    /// Text drawn on the card; pass `CourseColor.onColor` so bright courses get dark text.
+    // Text drawn on the card; pass `CourseColor.onColor` so bright courses get dark text.
     var onCourseColor: Color = .white
     let assessmentTitle: String
     let weight: Double
     let dueDate: Date
     let hasHurdle: Bool
     let hurdlePercent: Int?
-    /// Whether the stub is showing. Owned by the wallet, which opens the card once it's presented.
+    // Whether the stub is showing. Owned by the wallet, which opens the card once it's presented.
     let openCard: Bool
-    /// Saved done state; the card starts with its stub already ripped off when true.
+    // Saved done state; the card starts with its stub already ripped off when true.
     var isDone: Bool = false
-    /// A mark has been recorded; the badge reads "Marked" instead of warning that it's overdue.
+    // A mark has been recorded; the badge reads "Marked" instead of warning that it's overdue.
     var isMarked = false
-    /// Graded as pass or fail, so there's no weight to show and the result is Pass or Fail.
+    // Graded as pass or fail, so there's no weight to show and the result is Pass or Fail.
     var isPassFail = false
-    /// The pass/fail result, or nil until it's recorded.
+    // The pass/fail result, or nil until it's recorded.
     var passed: Bool? = nil
-    /// A smaller card for lists outside the wallet; see `AssessmentCardTop.compact`.
+    // A smaller card for lists outside the wallet; see `AssessmentCardTop.compact`.
     var compact = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -38,10 +38,9 @@ struct AssessmentCard: View {
     @State private var stubFallen = false
     @State private var stubGone = false
     @State private var buttonPressed = false
-    /// True while this card's own rip or undo is animating. The saved state is updated as soon as
-    /// the button is tapped, and this stops that change from snapping the card to its end state.
+    // True while this card's own rip or undo is animating. The saved state is updated as soon as the button is tapped, and this stops that change from snapping the card to its end state.
     @State private var isAnimatingChange = false
-    /// Measured height of the top of the card, so the stub's gradient can carry on from it.
+    // Measured height of the top of the card, so the stub's gradient can carry on from it.
     @State private var topHeight: CGFloat = 0
 
     var onEdit: () -> Void = {}
@@ -50,7 +49,7 @@ struct AssessmentCard: View {
     var onDone: () -> Void = {}
     var onUndo: () -> Void = {}
 
-    /// The stub is only attached while the card is open and hasn't been ripped off yet.
+    // The stub is only attached while the card is open and hasn't been ripped off yet.
     private var showsStub: Bool { openCard && !stubGone }
 
     var body: some View {
@@ -110,8 +109,7 @@ struct AssessmentCard: View {
         }
     }
 
-    /// Matches the rip state to the saved done state, without replaying the animation. Runs when
-    /// the card is shown fresh or the saved state changes somewhere else.
+    // Matches the rip state to the saved done state, without replaying the animation. Runs when the card is shown fresh or the saved state changes somewhere else.
     private func syncWithSavedState() {
         isTorn = isDone
         stubFallen = isDone
@@ -123,8 +121,7 @@ struct AssessmentCard: View {
     // didn't run when the animation ended, only on the next state change (the next tap), so every
     // rip froze after the tear and every undo froze before the edge straightened.
 
-    /// Tears the stub off along the dashed line and lets it fall away. The top of the card stays
-    /// with a torn edge, so it can still be opened and closed.
+    // Tears the stub off along the dashed line and lets it fall away. The top of the card stays with a torn edge, so it can still be opened and closed.
     private func markAsDone() {
         guard !isTorn else { return }
         buttonPressed.toggle()
@@ -148,8 +145,7 @@ struct AssessmentCard: View {
         }
     }
 
-    /// Reattaches the stub: it slides back out from under the top of the card, then the torn edge
-    /// straightens back into the dashed line.
+    // Reattaches the stub: it slides back out from under the top of the card, then the torn edge straightens back into the dashed line.
     private func undoDone() {
         guard stubGone else { return }
         buttonPressed.toggle()

@@ -96,36 +96,33 @@ struct CourseGraph: View {
     var body: some View {
 
         PlainCard {
-            CardSectionHeader(
-                title: "Projected grade",
-                subtitle: hasMarks ? Text("If you keep this pace") : nil
-            )
-
-            if hasMarks {
-                // The percentage counts up from the chart floor on entrance and rolls when marks change.
-                let shownPercent = Int((hasAppeared ? projectedFinal : yLowerBound).rounded())
-                HStack(alignment: .firstTextBaseline, spacing: Layout.spaceS) {
+            HStack {
+                
+                CardSectionHeader(
+                    title: "Projected grade",
+                    subtitle: hasMarks ? Text("If you keep this pace") : nil
+                )
+                
+                Spacer()
+                
+                if hasMarks {
                     Text("Grade \(projectedGrade)")
-                        .font(.fredoka(.title2, .bold))
+                        .font(.fredoka(.title3, .bold))
                         .foregroundStyle(Color.textPrimary)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
                         .background(gradeTint, in: Capsule())
                         .overlay(Capsule().strokeBorder(Color.inkBorder, lineWidth: Layout.borderWidth))
                         .contentTransition(.numericText(value: Double(projectedGrade)))
-
-                    Text("about \(shownPercent, format: .percent)")
-                        .font(.fredoka(.title2, .semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(Color.textPrimary)
-                        .contentTransition(.numericText(value: Double(shownPercent)))
                 }
-                .animation(updateAnimation, value: projectedGrade)
+            }.animation(updateAnimation, value: projectedGrade)
                 .accessibilityElement(children: .combine)
 
-                chart
+            if hasMarks {
 
+                chart
                 legend
+                
             } else {
                 HStack(alignment: .top, spacing: Layout.spaceM) {
                     Image(systemName: "chart.line.uptrend.xyaxis")

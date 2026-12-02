@@ -1,10 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// The Courses tab when courses exist: a "My courses / Degree plan" switch, one row with the semester
-/// picker and a wallet shortcut, then a scrolling list of course cards that link to each course's detail.
+// The Courses tab when courses exist: a "My courses / Degree plan" switch, one row with the semester picker and a wallet shortcut, then a scrolling list of course cards that link to each course's detail.
 struct CoursesContent: View {
-    /// Which segment is showing: "My courses" or "Degree plan".
+    // Which segment is showing: "My courses" or "Degree plan".
     @State private var selectedView = "My courses"
 
     @Binding var path: NavigationPath
@@ -15,17 +14,16 @@ struct CoursesContent: View {
     @Query(animation: .snappy) private var courses: [Course]
     @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
 
-    /// The semester picked in the dropdown; nil until `selectNewestSemester` runs.
+    // The semester picked in the dropdown; nil until `selectNewestSemester` runs.
     @State private var selectedSemester: SemesterChoice?
 
-    /// The courses in the picked semester.
+    // The courses in the picked semester.
     private var shownCourses: [Course] {
         guard let selectedSemester else { return [] }
         return courses.filter(selectedSemester.contains)
     }
 
-    /// Starts the dropdown on the newest semester that has courses, and moves back to it when the
-    /// picked semester no longer has any (e.g. after Delete semester data).
+    // Starts the dropdown on the newest semester that has courses, and moves back to it when the picked semester no longer has any (e.g. after Delete semester data).
     private func selectNewestSemester() {
         let choices = courses.semesterChoices
         if let selectedSemester, choices.contains(selectedSemester) { return }
@@ -75,7 +73,7 @@ struct CoursesContent: View {
         .onChange(of: courses.semesterChoices) { selectNewestSemester() }
     }
 
-    /// A small shortcut to the assessment wallet, styled to sit beside the semester dropdown.
+    // A small shortcut to the assessment wallet, styled to sit beside the semester dropdown.
     private var walletButton: some View {
         Button {
             path.append(CoursesDestination.assessmentWallet)
@@ -85,6 +83,7 @@ struct CoursesContent: View {
                 .foregroundStyle(Color.textPrimary)
                 .padding()
                 .background(Color.tintMint)
+                .clipShape(RoundedRectangle(cornerRadius: Layout.radiusSmall - 4))
                 .overlay(
                     RoundedRectangle(cornerRadius: Layout.radiusSmall - 4)
                         .stroke(Color.inkBorder, lineWidth: 2)

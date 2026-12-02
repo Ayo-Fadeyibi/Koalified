@@ -42,13 +42,15 @@ struct ChooseSemesterView: View {
             Text(note)
                 .font(.fredoka(.caption))
                 .foregroundStyle(Color.textSecondary)
+            
+            SecondaryButton(title: "Choose a different file", action: onChooseDifferentFile)
 
             Spacer()
 
             PlainPrimaryButton(title: LocalizedStringKey("Import \(plural(selected.count, "semester"))"), action: onImport)
                 .disabled(selected.isEmpty)
                 .opacity(selected.isEmpty ? 0.4 : 1)
-            SecondaryButton(title: "Choose a different file", action: onChooseDifferentFile)
+           
         }
         .padding(.top, 8)
         .padding(.bottom, Layout.screenPadding)

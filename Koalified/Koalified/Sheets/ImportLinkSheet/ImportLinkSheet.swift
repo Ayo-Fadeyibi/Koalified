@@ -21,7 +21,7 @@ struct ImportLinkSheet: View {
     var onBack: (() -> Void)? = nil
 
     /// The screens that can be pushed on top of the start screen.
-    private enum Route: Hashable { case chooseSemester, review, noClasses, done(ImportResult) }
+    private enum Route: Hashable { case chooseSemester, review, noClasses, done(ImportResult), celebrate }
 
     @State private var session = ImportSession()
     @State private var path: [Route] = []
@@ -67,8 +67,14 @@ struct ImportLinkSheet: View {
                 }
             }
             .navigationDestination(for: Route.self) { route in
-                destination(for: route)
-                    .screenStyle()
+                if route == .celebrate {
+                    // Full bleed, so it skips the padded screen style.
+                    CelebrationView(title: "Timetable imported successfully") { finish() }
+                        .toolbar(.hidden, for: .navigationBar)
+                } else {
+                    destination(for: route)
+                        .screenStyle()
+                }
             }
         }
         .tint(Color.accent)
@@ -115,8 +121,10 @@ struct ImportLinkSheet: View {
                 onAddManually: { finish() }
             )
         case .done(let result):
-            ImportDoneView(result: result) { finish() }
+            ImportDoneView(result: result) { path.append(.celebrate) }
                 .navigationBarBackButtonHidden(true)   // importing again from here would be confusing
+        case .celebrate:
+            EmptyView()   // Built in `body`, since it doesn't use `screenStyle`.
         }
     }
 

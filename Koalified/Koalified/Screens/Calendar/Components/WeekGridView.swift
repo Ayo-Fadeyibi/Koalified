@@ -6,14 +6,13 @@
 import SwiftUI
 import SwiftData
 
-/// A weekly timetable: one column per day (Mon–Fri, plus the weekend when it has classes) and one row per hour,
-/// with each class drawn as a coloured block where it starts. "Day view" switches to a date strip and
-/// an open timeline for a single day.
-/// The week controls stay fixed at the top; the grid and the optional `footer` below it scroll.
+/**
+ A weekly timetable: one column per day (Mon–Fri, plus the weekend when it has classes) and one row per hour, with each class drawn as a coloured block where it starts. "Day view" switches to a date strip and an open timeline for a single day. The week controls stay fixed at the top; the grid and the optional `footer` below it scroll.
+ */
 struct WeekGridView: View {
     @Query private var sessions: [ClassSession]
 
-    /// Any date inside the week (or day) being shown; moved with the chevrons.
+    // Any date inside the week (or day) being shown; moved with the chevrons.
     @State private var anchor: Date = .now
     @State private var isDayView = false
 
@@ -21,7 +20,7 @@ struct WeekGridView: View {
     private let lineWidth: CGFloat = 2
     private let timeColumnWidth: CGFloat = 52
 
-    /// The date maths for what's on screen (see `TimetableWeek`).
+    // The date maths for what's on screen (see `TimetableWeek`).
     private var week: TimetableWeek {
         TimetableWeek(sessions: sessions, anchor: anchor, isDayView: isDayView)
     }
@@ -181,13 +180,12 @@ struct WeekGridView: View {
 
     private var hourHeight: CGFloat { rowHeight + lineWidth }
 
-    /// Height on the grid for a span of time, never shorter than a tappable sliver.
+    // Height on the grid for a span of time, never shorter than a tappable sliver.
     private func blockHeight(from start: Date, to end: Date) -> CGFloat {
         max(end.timeIntervalSince(start) / 3600 * hourHeight - lineWidth, 24)
     }
 
-    /// One day: an empty cell per hour, with that day's classes laid over them at their start time.
-    /// Overlapping classes are drawn together as one cluster (see `clusterView`).
+    // One day: an empty cell per hour, with that day's classes laid over them at their start time. Overlapping classes are drawn together as one cluster (see `clusterView`).
     private func dayColumn(_ day: Date) -> some View {
         let week = week
         // Today's column is tinted so it stands out from the rest of the week
@@ -214,8 +212,7 @@ struct WeekGridView: View {
 
     // MARK: - Day view
 
-    /// Mon–Sun of the shown week. The chosen day is highlighted, days with classes get a dot,
-    /// and tapping a day shows it.
+    // Mon–Sun of the shown week. The chosen day is highlighted, days with classes get a dot, and tapping a day shows it.
     private var dayStrip: some View {
         let week = week
 
@@ -247,8 +244,7 @@ struct WeekGridView: View {
         }
     }
 
-    /// The chosen day as an open timeline: an hour label and a thin line for each hour,
-    /// with the day's classes laid across them.
+    // The chosen day as an open timeline: an hour label and a thin line for each hour, with the day's classes laid across them.
     private var dayTimeline: some View {
         let week = week
         let day = week.days.first ?? anchor
@@ -291,8 +287,7 @@ struct WeekGridView: View {
         .padding(.vertical, 12)
     }
 
-    /// A class in the day view: a light wash of the course colour with a solid accent bar,
-    /// the course code, and the type and length. Adds the location when the block has room.
+    // A class in the day view: a light wash of the course colour with a solid accent bar, the course code, and the type and length. Adds the location when the block has room.
     private func dayCard(_ session: ClassSession, isClash: Bool) -> some View {
         let accent = session.course?.color.color ?? Color.mintFill
         let detail = "\(session.type.localizedName) · \(Duration.seconds(session.end.timeIntervalSince(session.start)).formatted(.units(allowed: [.hours, .minutes], width: .narrow)))"
@@ -370,7 +365,7 @@ struct WeekGridView: View {
         }
     }
 
-    /// A class's coloured block in the week view. `isClash` outlines it in red when it overlaps another class.
+    // A class's coloured block in the week view. `isClash` outlines it in red when it overlaps another class.
     private func sessionCard(_ session: ClassSession, isClash: Bool) -> some View {
         let textColor = session.course?.color.onColor ?? Color.white
         let fillColor: Color = session.course?.color.color ?? Color.tintMint

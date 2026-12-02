@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Compact bordered button that stays on one line and fills its share of a row, like Edit / View / Delete.
+// Compact bordered button that stays on one line and fills its share of a row, like Edit / View / Delete.
 struct ActionButton: View {
     let title: LocalizedStringKey
     var color: Color?

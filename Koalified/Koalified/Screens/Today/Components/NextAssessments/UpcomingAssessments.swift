@@ -29,7 +29,7 @@ struct UpcomingAssessments: View {
                     .foregroundStyle(Color.textSecondary)
                     .padding(.horizontal, 4)
 
-                ForEach(dueAssessments.prefix(5)) { item in
+                ForEach(dueAssessments.prefix(4)) { item in
                     // Skips a card whose assessment was just deleted (e.g. with its semester)
                     if item.isLive {
                         // The wallet's ticket, closed (no stub), so it reads as a card rather than something to act on.

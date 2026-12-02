@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// Rounded button for the assessment ticket. Translucent by default so the card's gradient shows
-/// through; pass a `fill` for a solid button such as Mark as Done.
+// Rounded button for the assessment ticket. Translucent by default so the card's gradient shows through; pass a `fill` for a solid button such as Mark as Done.
 struct TicketButton: View {
     let title: LocalizedStringKey
     /// Text and outline colour; the card's `onCourse` colour.

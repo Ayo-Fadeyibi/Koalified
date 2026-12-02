@@ -72,6 +72,7 @@
 				Models/Course.swift,
 				Models/CourseColour.swift,
 				Models/DegreePlan.swift,
+				Models/Goal.swift,
 				Models/Report.swift,
 				Models/UserDetails.swift,
 				"Resources/Font/Fredoka-Bold.ttf",

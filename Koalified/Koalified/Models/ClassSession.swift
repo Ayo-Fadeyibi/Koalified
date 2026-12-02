@@ -8,7 +8,9 @@ import Foundation
 import SwiftData
 import SwiftUI
 
-/// The kind of class a session is.
+/*
+ The kind of class a session is.
+ */
 enum SessionType: String, Codable, CaseIterable {
     // Original 5 cases
         case LEC   // Lecture
@@ -57,7 +59,7 @@ enum SessionType: String, Codable, CaseIterable {
         }
     }
 
-    /// Localized name as a plain `String`, for places that can't take a `LocalizedStringKey` (e.g. the widget snapshot).
+    // Localized name as a plain `String`, for places that can't take a `LocalizedStringKey` (e.g. the widget snapshot).
     var localizedName: String {
         switch self {
         case .LEC: String(localized: "Lecture")
@@ -82,19 +84,21 @@ enum SessionType: String, Codable, CaseIterable {
     }
 }
 
-/// One scheduled class (lecture, tutorial or practical) for a course, with its time and room.
-/// `icsUID` is the event's ID in an imported calendar file, used to recognise it on re-import.
+/*
+ One scheduled class (lecture, tutorial or practical) for a course, with its time and room.  `icsUID` is the event's ID in an imported calendar file, used to recognise it on re-import.
+ */
 @Model
 final class ClassSession {
-    var start: Date
-    var end: Date
-    var type: SessionType
-    var room: String?
-    var building: String?
-    var icsUID: String?
-    var course: Course?
-    var clashable: Bool?
+    var start: Date // Start time of the session (e.g 20260305T140000) coonverted to an actual date extracted from the timetable
+    var end: Date // End time of the session
+    var type: SessionType // Type of session (e.g lecture, workshop, etc)
+    var room: String? // Room which the session is being held (e.g 23-243)
+    var building: String? //The building where each session is held (e.g Andrew Liveris Building)
+    var icsUID: String? // The unique ID extracted from the timetable to tell each session apart
+    var course: Course? // The course of the session being held
+    var clashable: Bool? // Represents if a session clashes with another session
 
+    //This is standard swift initialisation of the variables, data won't be stored unless this is written
     init(start: Date, end: Date, type: SessionType, room: String? = nil, building: String? = nil, icsUID: String? = nil, course: Course? = nil, clashable: Bool? = nil) {
         self.start = start
         self.end = end
@@ -106,7 +110,7 @@ final class ClassSession {
         self.clashable = clashable
     }
 
-    /// "Building · Room", skipping whichever part is missing; `nil` when neither is known.
+    // This returns "Building · Room", skipping whichever part is missing; `nil` when neither is known.
     var locationText: String? {
         let parts = [building, room].compactMap { $0 }.filter { !$0.isEmpty }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")

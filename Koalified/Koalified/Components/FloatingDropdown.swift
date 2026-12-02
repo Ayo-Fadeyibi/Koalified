@@ -38,6 +38,7 @@ struct FloatingDropdown<SelectionValue: Hashable>: View {
             }
             .padding()
             .background(Color.cardSurface)
+            .clipShape(RoundedRectangle(cornerRadius: Layout.radiusSmall - 4))
             .overlay(
                 RoundedRectangle(cornerRadius: Layout.radiusSmall - 4)
                     .stroke(Color.inkBorder, lineWidth: 2)
@@ -63,6 +64,7 @@ struct FloatingDropdown<SelectionValue: Hashable>: View {
                 }
                 .padding(6)
                 .background(Color.cardSurface)
+                .clipShape(RoundedRectangle(cornerRadius: Layout.radiusSmall - 4))
                 .overlay(
                     RoundedRectangle(cornerRadius: Layout.radiusSmall - 4)
                         .stroke(Color.inkBorder, lineWidth: 2)
@@ -153,7 +155,7 @@ struct FloatingDropdown<SelectionValue: Hashable>: View {
                 Spacer()
             }
             .padding(16)
-            .background(Color.screenBackground)
+            .background(Color.black)
         }
     }
 

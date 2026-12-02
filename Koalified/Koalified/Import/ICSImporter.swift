@@ -15,8 +15,7 @@ struct ImportResult: Hashable {
     var skipped = 0   // events with no term or year
 }
 
-/// Pulls the building name out of a location like "46-230 – St Lucia – Collaborative – Andrew N. Liveris".
-/// The building is the last " – " part; returns nil when the location has fewer than 4 parts (e.g. online).
+// Pulls the building name out of a location like "46-230 – St Lucia – Collaborative – Andrew N. Liveris". The building is the last " – " part; returns nil when the location has fewer than 4 parts (e.g. online).
 func buildingName(from location: String?) -> String? {
     guard let location else { return nil }
     let parts = location.components(separatedBy: " – ")
@@ -25,15 +24,14 @@ func buildingName(from location: String?) -> String? {
     return name.isEmpty ? nil : name
 }
 
-/// Pulls the room code out of a location like "46-230 – St Lucia – Collaborative – Andrew N. Liveris".
-/// The room is the first " – " part; a location with a single part is returned as is, and nil gives "".
+// Pulls the room code out of a location like "46-230 – St Lucia – Collaborative – Andrew N. Liveris". The room is the first " – " part; a location with a single part is returned as is, and nil gives "".
 func roomCode(from location: String?) -> String {
     guard let location else { return "" }
     let first = location.components(separatedBy: " – ").first ?? location
     return first.trimmingCharacters(in: .whitespaces)
 }
 
-/// Adds the events as class sessions (creating their courses as needed), or updates the ones already imported.
+// Adds the events as class sessions (creating their courses as needed), or updates the ones already imported.
 func importEvents(_ events: [ParsedEvent], into context: ModelContext) throws -> ImportResult {
     var result = ImportResult()
 

@@ -246,7 +246,11 @@ struct DegreeScreen<Content: View, Footer: View>: View {
                     content
                 }
                 .padding(.bottom, 24)
+                // The scroll view clips at its edges, which cut off the outer half of full-width borders.
+                // Inset the content and pull the scroll view out by the same amount so borders draw in full.
+                .padding(.horizontal, 4)
             }
+            .padding(.horizontal, -4)
             .scrollIndicators(.hidden)
 
             // Keeps the button clear of the tab bar.

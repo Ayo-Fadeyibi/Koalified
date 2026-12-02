@@ -126,7 +126,7 @@ struct AddAssessmentSheet: View {
 
             // MARK: - Save
             if drafts == nil, !courses.isEmpty || currentCourse != nil {
-                PrimaryButton(
+                PlainPrimaryButton(
                     title: assessment == nil ? "Save assessment" : "Save",
                     action: save
                 )
@@ -142,7 +142,7 @@ struct AddAssessmentSheet: View {
         )
         .PopUp(
             isPresented: $showCourseAdded,
-            message: "Course added successfully",
+            message: "Course added",
             image: "circle-check",
             colour: Color.mintFill,
             feedback: .success
@@ -198,11 +198,7 @@ struct AddAssessmentSheet: View {
                 openCourseProfile = true
             }
 
-            // No lock in Icons.xcassets, so this uses the SF Symbol.
-            Text("Only the assessment table is read. Nothing you browse is stored or shared.")
-                .font(.fredoka(.caption, .medium))
-                .foregroundStyle(Color.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+
         }
     }
 

@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// A tappable choice in a list (language, year, university). The selected row is a mint-tinted `Card`
-/// with the hard shadow and a checkmark; every other row is a flat `PlainCard`.
+/**
+ A tappable choice in a list (language, year, university). The selected row is a mint-tinted `Card` with the hard shadow and a checkmark; every other row is a flat `PlainCard`.
+ */
 struct SelectableRow<Content: View>: View {
     let isSelected: Bool
     let action: () -> Void

@@ -17,12 +17,9 @@ struct ImportantDatesView: View {
             
             let milestones = upcomingMilestones(from: Milestone.all)
             
-            VStack(alignment: .leading, spacing: 30) {
+            VStack(alignment: .leading, spacing: Layout.spaceL) {
                 Text("Semester Dates")
                     .primaryTextStyling()
-                
-                Text("Know your next milestone")
-                    .font(.fredoka(.body, .bold))
                 
                 Link(destination: URL(string: "https://about.uq.edu.au/academic-calendar")!) {
                     HStack(spacing: 8) {
@@ -42,7 +39,7 @@ struct ImportantDatesView: View {
                 ScrollView {
                     
                     ForEach(milestones) { milestone in
-                        Card{
+                        PlainCard{
                             
                             Badge(text: "\(milestone.title) · \(daysLabel(daysUntil(milestone.date))) LEFT", colour: Color.label)
                             
@@ -60,6 +57,7 @@ struct ImportantDatesView: View {
                 
             }.scrollIndicators(.hidden)
                     .background(Color.screenBackground)
+                
                 
             }.padding()
                 .background(Color.screenBackground)

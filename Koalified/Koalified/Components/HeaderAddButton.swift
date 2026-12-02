@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The "+ Add" button in a screen header. A flat outlined pill, so it reads as an action and doesn't
-/// look like a twin of the round, filled profile avatar beside it.
+/**
+ The "+ Add" button in a screen header. A flat outlined pill, so it reads as an action and doesn't look like a twin of the round, filled profile avatar beside it.
+ */
 struct HeaderAddButton: View {
     var title: LocalizedStringKey = "Add"
     /// Spoken by VoiceOver; describe what gets added when it isn't obvious from the screen.

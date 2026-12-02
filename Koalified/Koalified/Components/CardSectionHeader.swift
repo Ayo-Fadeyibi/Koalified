@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The title row at the top of a course-detail card: a Fredoka title, an optional one-line summary
-/// underneath, and, when `isExpanded` is passed, a chevron that folds the card. The whole row is the tap target.
+/**
+ The title row at the top of a course-detail card: a Fredoka title, an optional one-line summary underneath, and, when `isExpanded` is passed, a chevron that folds the card. The whole row is the tap target.
+ */
 struct CardSectionHeader: View {
     let title: LocalizedStringKey
     var subtitle: Text? = nil

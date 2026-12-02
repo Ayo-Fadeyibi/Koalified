@@ -24,11 +24,6 @@ struct DegreePlanView: View {
                 }
             }
             .scrollIndicators(.hidden)
-
-            privacyCard
-                .appearAnimation(order: 3)
-                // Courses runs behind the tab bar, so lift the card clear of the tab icons.
-                .padding(.bottom, 110)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -81,13 +76,7 @@ struct DegreePlanView: View {
         }
         .buttonStyle(.plain)
     }
-
-    // MARK: - Privacy
-
-    private var privacyCard: some View {
-        DegreeInfoCard(title: "Private by design",
-                       message: "Your report is read on this phone and never uploaded. No account needed.")
-    }
+    
 }
 
 /// An option's bold title with a short explanation underneath.

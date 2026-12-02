@@ -12,8 +12,7 @@ enum ActiveSheet: Identifiable {
     var id: Self { self }
 }
 
-/// The sheets behind the floating + button (the add menu and whatever it opens), shared by Today and Timetable.
-/// Only one sheet can show at a time, so picking from the menu closes it and opens the choice once it's gone.
+// The sheets behind the + Add button, shared by Today and Timetable. Only one sheet can show at a time, so picking from the menu closes it and opens the choice once it's gone.
 private struct AddMenuSheets: ViewModifier {
     @Binding var activeSheet: ActiveSheet?
     @State private var pendingSheet: ActiveSheet?
@@ -52,7 +51,7 @@ private struct AddMenuSheets: ViewModifier {
             .PopUp(isPresented: $showAddedPopup, message: "Class added", image: "circle-check", colour: .accent)
     }
 
-    /// Closes the add menu and opens `sheet` after it.
+    // Closes the add menu and opens `sheet` after it.
     private func open(_ sheet: ActiveSheet) {
         pendingSheet = sheet
         activeSheet = nil
@@ -60,7 +59,7 @@ private struct AddMenuSheets: ViewModifier {
 }
 
 extension View {
-    /// Presents `ActiveSheet`s, including the add menu's follow-on sheets. See `AddMenuSheets`.
+    // Presents `ActiveSheet`s, including the add menu's follow-on sheets. See `AddMenuSheets`.
     func addMenuSheets(_ activeSheet: Binding<ActiveSheet?>) -> some View {
         modifier(AddMenuSheets(activeSheet: activeSheet))
     }

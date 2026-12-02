@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// Banner on Today with the countdowns to the next semester milestones: three equal, colour-filled tiles
-/// split by thick dividers inside one bordered box. Tapping it opens the full semester dates.
+// Banner on Today with the countdowns to the next semester milestones: three equal, colour-filled tiles split by thick dividers inside one bordered box. Tapping it opens the full semester dates.
 struct ImportantDates: View {
     var body: some View {
         TimelineView(.everyMinute) {

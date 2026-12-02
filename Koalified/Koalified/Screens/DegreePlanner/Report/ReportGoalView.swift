@@ -8,7 +8,7 @@ import SwiftData
 
 /// Set your goal: pick a target GPA and see roughly what grades it takes.
 /// Reached from "Start with a goal", so there may be no report yet.
-struct SetGoalView: View {
+struct ReportGoalView: View {
     @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
     private let degree = DegreeSettings()
     private var targetGPA: Double { degree.targetGPA }
@@ -26,13 +26,10 @@ struct SetGoalView: View {
             targetCard.appearAnimation(order: 2)
             whatItTakes.appearAnimation(order: 3)
 
-            DegreeInfoCard(title: "You can change this later",
-                           message: "Once you have results, Koalified switches to your real GPA.")
-                .appearAnimation(order: 4)
 
-            SecondaryButton(title: "Start tracking") {
+            PlainPrimaryButton(title: "Start tracking") {
                 path.append(CoursesDestination.semesterTracker)
-            }
+            }.padding(.top, 100)
         }
     }
 
@@ -118,7 +115,7 @@ struct SetGoalView: View {
 
 #Preview {
     NavigationStack {
-        SetGoalView(path: .constant(NavigationPath()))
+        ReportGoalView(path: .constant(NavigationPath()))
     }
     .modelContainer(PreviewData.container)
 }

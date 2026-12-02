@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// A styled pill showing the chosen date or time, which opens the system picker in a popover.
-/// Dates use the calendar picker and close once a day is picked; times use the wheel and stay
-/// open while scrolling (tap outside to close).
+/**
+ A styled pill showing the chosen date or time, which opens the system picker in a popover.  Dates use the calendar picker and close once a day is picked; times use the wheel and stay open while scrolling (tap outside to close).
+ */
 struct PopoverDatePicker: View {
-    /// Shown on the left of the pill; `nil` for a pill with just the value.
+    // Shown on the left of the pill; `nil` for a pill with just the value.
     var title: LocalizedStringKey? = nil
     @Binding var selection: Date
     var displayedComponents: DatePickerComponents = .date

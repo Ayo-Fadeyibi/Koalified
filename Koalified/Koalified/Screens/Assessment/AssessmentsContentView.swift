@@ -8,30 +8,29 @@
 import SwiftUI
 import SwiftData
 
-/// The assessments card on the course detail screen: how much of the grade is set, the marked and
-/// upcoming assessments, and a button to add another (until the weights reach 100%).
+// The assessments card on the course detail screen: how much of the grade is set, the marked and upcoming assessments, and a button to add another (until the weights reach 100%).
 struct AssessmentsContentView: View {
     @Environment(\.modelContext) private var modelContext
 
-    /// The assessment waiting on the delete confirmation, if any.
+    // The assessment waiting on the delete confirmation, if any.
     @State private var deleting: AssessmentItem?
 
     let course: Course
 
-    /// Called when the user taps "Add an assessment".
+    // Called when the user taps "Add an assessment".
     let onAdd: () -> Void
 
-    /// Called when the user taps "Add mark" on an upcoming assessment, or "Edit mark" on a marked one.
+    // Called when the user taps "Add mark" on an upcoming assessment, or "Edit mark" on a marked one.
     let onAddMark: (AssessmentItem) -> Void
 
-    /// Called when the user picks "Edit assessment" from a row's menu.
+    // Called when the user picks "Edit assessment" from a row's menu.
     let onEdit: (AssessmentItem) -> Void
 
-    /// Assessments that already have a mark (or a pass/fail result), earliest due date first.
+    // Assessments that already have a mark (or a pass/fail result), earliest due date first.
     private var marked: [AssessmentItem] {
         course.assessments.filter(\.hasResult).sorted { $0.dueDate < $1.dueDate }
     }
-    /// Assessments still waiting for a mark or result, earliest due date first.
+    // Assessments still waiting for a mark or result, earliest due date first.
     private var upcoming: [AssessmentItem] {
         course.assessments.filter { !$0.hasResult }.sorted { $0.dueDate < $1.dueDate }
     }
@@ -39,7 +38,7 @@ struct AssessmentsContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var openAssessment: Bool
 
-    /// - Parameter startsOpen: Whether the card begins expanded (handy for previews).
+    // - Parameter startsOpen: Whether the card begins expanded (handy for previews).
     init(course: Course, startsOpen: Bool = true, onAdd: @escaping () -> Void,
          onAddMark: @escaping (AssessmentItem) -> Void = { _ in },
          onEdit: @escaping (AssessmentItem) -> Void = { _ in }) {
@@ -50,10 +49,10 @@ struct AssessmentsContentView: View {
         _openAssessment = State(initialValue: startsOpen)
     }
 
-    /// Percent of the grade given to assessments so far.
+    // Percent of the grade given to assessments so far.
     private var assignedWeight: Double { 100 - course.unassignedWeight() }
 
-    /// Once the weights add up to 100% there's nothing left to give a new assessment.
+    // Once the weights add up to 100% there's nothing left to give a new assessment.
     private var isFull: Bool { course.unassignedWeight() == 0 }
 
     var body: some View {
@@ -71,9 +70,10 @@ struct AssessmentsContentView: View {
                 VStack(alignment: .leading, spacing: Layout.spaceL) {
                     if course.assessments.isEmpty {
                         emptyState
-                    } else {
-                        WeightMeter(assigned: assignedWeight)
                     }
+//                     else {
+//                        WeightMeter(assigned: assignedWeight)
+//                    }
 
                     if !marked.isEmpty {
                         group("Marked · \(marked.count)", items: marked) { item in
@@ -83,7 +83,7 @@ struct AssessmentsContentView: View {
 
                     if !upcoming.isEmpty {
                         group("Upcoming · \(upcoming.count)", items: upcoming) { item in
-                            PillButton(title: item.isPassFail ? "Add result" : "Add mark", color: Color.accent,
+                            PlainPillButton(title: item.isPassFail ? "Add result" : "Add mark", color: Color.accent,
                                        horizontalPadding: 12, verticalPadding: 7, shadowOffset: 2) { onAddMark(item) }
                         }
                     }
@@ -91,7 +91,7 @@ struct AssessmentsContentView: View {
                     if isFull {
                         fullNote
                     } else {
-                        PrimaryButton(title: "Add an assessment") { onAdd() }
+                        PlainPrimaryButton(title: "Add an assessment") { onAdd() }
                     }
                 }
                 .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
@@ -117,29 +117,31 @@ struct AssessmentsContentView: View {
 
     // MARK: - Pieces
 
-    /// A small uppercase label over a run of rows separated by hairlines.
+    // A small uppercase label over a run of rows separated by hairlines.
     private func group<Trailing: View>(_ title: LocalizedStringKey, items: [AssessmentItem],
                                        @ViewBuilder trailing: @escaping (AssessmentItem) -> Trailing) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: 5) {
             Text(title)
-                .font(.fredoka(.caption, .bold))
-                .textCase(.uppercase)
-                .tracking(0.6)
-                .foregroundStyle(Color.textSecondary)
-                .padding(.bottom, Layout.spaceXS)
-                .accessibilityAddTraits(.isHeader)
-
-            ForEach(items) { item in
-                if item.isLive {
-                    AssessmentDetailRow(item: item) {
-                        trailing(item)
-                        rowMenu(for: item)
-                    }
-                    if item.id != items.last?.id {
-                        Divider()
+                .boldSecondaryTextStyling()
+            
+            VStack(alignment: .leading) {
+                
+                ForEach(items) { item in
+                    if item.isLive {
+                        AssessmentDetailRow(item: item) {
+                            trailing(item)
+                            rowMenu(for: item)
+                        }
+                        if item.id != items.last?.id {
+                            Divider()
+                        }
                     }
                 }
-            }
+                
+            }.padding()
+                .plainStyling()
+
+           
         }
     }
 
@@ -162,7 +164,7 @@ struct AssessmentsContentView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Takes the place of the add button once the weights reach 100%.
+    // Takes the place of the add button once the weights reach 100%.
     private var fullNote: some View {
         Label {
             Text("Your assessments add up to 100%. Edit or delete one to add another.")
@@ -178,7 +180,7 @@ struct AssessmentsContentView: View {
         .background(Color.tintMint, in: RoundedRectangle(cornerRadius: Layout.radiusSmall))
     }
 
-    /// The "more" button at the end of a row: edit the assessment, edit its mark, or delete it.
+    // The "more" button at the end of a row: edit the assessment, edit its mark, or delete it.
     private func rowMenu(for item: AssessmentItem) -> some View {
         Menu {
             // Menu icons follow the tint, not the button's role, and the app's tint is green,
@@ -214,7 +216,7 @@ struct AssessmentsContentView: View {
         .accessibilityLabel(Text("More options for \(item.title)"))
     }
 
-    /// Deletes the assessment and refreshes reminders and widgets.
+    // Deletes the assessment and refreshes reminders and widgets.
     private func delete(_ item: AssessmentItem) {
         modelContext.delete(item)
         try? modelContext.save()
@@ -224,9 +226,7 @@ struct AssessmentsContentView: View {
 
 // MARK: - Row
 
-/// One assessment: its title, weight and due date, with the caller's trailing controls.
-/// Unmarked work that's overdue or due in the next three days is highlighted in red with an icon,
-/// so imminent deadlines stand out without relying on colour alone.
+// One assessment: its title, weight and due date, with the caller's trailing controls. Unmarked work that's overdue or due in the next three days is highlighted in red with an icon, so imminent deadlines stand out without relying on colour alone.
 private struct AssessmentDetailRow<Trailing: View>: View {
     let item: AssessmentItem
     @ViewBuilder let trailing: Trailing
@@ -277,8 +277,7 @@ private struct AssessmentDetailRow<Trailing: View>: View {
     }
 }
 
-/// The mark or pass/fail result, on a tinted chip: mint for a pass, pink for a fail.
-/// Text stays ink-coloured on both, so it keeps its contrast in light and dark mode.
+// The mark or pass/fail result, on a tinted chip: mint for a pass, pink for a fail. Text stays ink-coloured on both, so it keeps its contrast in light and dark mode.
 private struct ResultBadge: View {
     let item: AssessmentItem
 
@@ -286,57 +285,57 @@ private struct ResultBadge: View {
         item.isPassFail ? item.passed == false : (item.mark ?? 0) < 50
     }
 
+    private var badgeLabel: String {
+        if !item.isPassFail, let score = item.markScore, let outOf = item.markOutOf {
+            return "\(score.formatted()) / \(outOf.formatted())"
+        }
+        return item.resultLabel ?? ""
+    }
+
     var body: some View {
-        Text(verbatim: item.resultLabel ?? "")
-            .font(.fredoka(.subheadline, .bold))
-            .monospacedDigit()
-            .foregroundStyle(Color.textPrimary)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(isFail ? Color.tintPink : Color.tintMint, in: Capsule())
-            .overlay(Capsule().strokeBorder(Color.inkBorder, lineWidth: 1.5))
+        PlainPill(title: "\(badgeLabel)", bgColor: isFail ? Color.tintPink : Color.tintMint)
             .accessibilityLabel(item.isPassFail
                                 ? Text(item.passed == true ? "Passed" : "Failed")
                                 : Text("Mark \(item.resultLabel ?? "")"))
     }
 }
 
-/// How much of the final grade the course's assessments cover, as a labelled bar.
-private struct WeightMeter: View {
-    let assigned: Double
-
-    private var fraction: Double { min(max(assigned / 100, 0), 1) }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Layout.spaceXS + 2) {
-            HStack {
-                Text("Grade weighting set")
-                Spacer()
-                Text(fraction, format: .percent.precision(.fractionLength(0...1)))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.textPrimary)
-            }
-            .font(.fredoka(.caption, .semibold))
-            .foregroundStyle(Color.textSecondary)
-
-            GeometryReader { geo in
-                Capsule()
-                    .fill(Color.screenBackground)
-                    .overlay(alignment: .leading) {
-                        Capsule()
-                            .fill(Color.mintFill)
-                            .frame(width: max(geo.size.width * fraction, fraction > 0 ? 8 : 0))
-                    }
-                    .overlay(Capsule().strokeBorder(Color.inkBorder, lineWidth: 1.5))
-            }
-            .frame(height: 10)
-            .animation(.snappy, value: fraction)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Grade weighting set"))
-        .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0...1))))
-    }
-}
+///// How much of the final grade the course's assessments cover, as a labelled bar.
+//private struct WeightMeter: View {
+//    let assigned: Double
+//
+//    private var fraction: Double { min(max(assigned / 100, 0), 1) }
+//
+//    var body: some View {
+//        VStack(alignment: .leading, spacing: Layout.spaceXS + 2) {
+//            HStack {
+//                Text("Grade weighting set")
+//                Spacer()
+//                Text(fraction, format: .percent.precision(.fractionLength(0...1)))
+//                    .monospacedDigit()
+//                    .foregroundStyle(Color.textPrimary)
+//            }
+//            .font(.fredoka(.caption, .semibold))
+//            .foregroundStyle(Color.textSecondary)
+//
+//            GeometryReader { geo in
+//                Capsule()
+//                    .fill(Color.screenBackground)
+//                    .overlay(alignment: .leading) {
+//                        Capsule()
+//                            .fill(Color.mintFill)
+//                            .frame(width: max(geo.size.width * fraction, fraction > 0 ? 8 : 0))
+//                    }
+//                    .overlay(Capsule().strokeBorder(Color.inkBorder, lineWidth: 1.5))
+//            }
+//            .frame(height: 10)
+//            .animation(.snappy, value: fraction)
+//        }
+//        .accessibilityElement(children: .ignore)
+//        .accessibilityLabel(Text("Grade weighting set"))
+//        .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0...1))))
+//    }
+//}
 
 #Preview {
     let course = try! PreviewData.container.mainContext

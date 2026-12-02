@@ -29,15 +29,10 @@ struct WalletEmptyView: View {
                 message2: "Course, assessment name, due date and weight. Missing details can be added later.",
                 primaryTitle1: "Add an assessment",
                 primaryAction1: {openAssessmentSheet = true},
-                secondaryTitle: "Import from Course Profile",
-                secondaryAction: {openAddClassSheet = true}
             ).containerStyling()
         }
         .padding(.top, Layout.screenPadding)
         .mainContainerStyling()
-            .sheet(isPresented: $openAddClassSheet) {
-                ImportLinkSheet().sheetBorder()
-            }
             .sheet(isPresented: $openAssessmentSheet) {
                 AddAssessmentSheet(onAdded: {onAdded = true}).sheetBorder()
             }

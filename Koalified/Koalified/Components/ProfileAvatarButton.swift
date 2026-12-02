@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Round avatar in a screen header that opens the Profile screen.
+// Round avatar in a screen header that opens the Profile screen.
 struct ProfileAvatarButton: View {
     var body: some View {
         NavigationLink(value: ProfileRoot()) {

@@ -8,12 +8,10 @@
 import SwiftUI
 
 extension View {
-    /// Gives a section of the card its own surface and border so it can split off along the seam.
-    ///
-    /// The gradient runs from the piece's top-left to its bottom-right. A piece that sits below
-    /// another one (the stub) passes `continuesBelow`: the height of the piece above it divided by
-    /// its own height. Its gradient then starts at the top-left of the piece above, so the colours
-    /// carry straight on across the dashed line instead of starting over.
+    
+    /**
+     Gives a section of the card its own surface and border so it can split off along the seam. The gradient runs from the piece's top-left to its bottom-right. A piece that sits below another one (the stub) passes `continuesBelow`: the height of the piece above it divided by its own height. Its gradient then starts at the top-left of the piece above, so the colours carry straight on across the dashed line instead of starting over.
+     */
     func ticketPiece(seam: TicketPiece.Seam, tear: CGFloat, fill: Color = Color.cardSurface, continuesBelow: CGFloat? = nil) -> some View {
         background(
             TicketPiece(seam: seam, tear: tear, cornerRadius: TicketPiece.cornerRadius)
@@ -26,7 +24,7 @@ extension View {
         )
     }
 
-    /// A gentle diagonal sheen across the course colour, kept subtle so a stack of tickets doesn't feel heavy.
+    // A gentle diagonal sheen across the course colour, kept subtle so a stack of tickets doesn't feel heavy.
     private static func ticketGradient(_ base: Color, continuesBelow aboveRatio: CGFloat?) -> LinearGradient {
         let colors = [base.mix(with: .white, by: 0.06), base, base.mix(with: .black, by: 0.1)]
         guard let aboveRatio else {
@@ -42,18 +40,16 @@ extension View {
     }
 }
 
-/// One piece of a ticket-style card. The `seam` edge is where the card splits at the dashed line,
-/// and `tear` (0...1) turns that edge from straight into a jagged rip. Both pieces use the same
-/// tooth pattern so their torn edges line up.
+// One piece of a ticket-style card. The `seam` edge is where the card splits at the dashed line, and `tear` (0...1) turns that edge from straight into a jagged rip. Both pieces use the same tooth pattern so their torn edges line up.
 nonisolated struct TicketPiece: InsettableShape {
     enum Seam { case none, top, bottom }
 
-    /// Corner radius of the assessment tickets.
+    // Corner radius of the assessment tickets.
     static let cornerRadius: CGFloat = 24
 
     var seam: Seam
     var tear: CGFloat
-    /// The fill is closed; the border leaves out the seam until it's torn so it doesn't cover the dashed line.
+    // The fill is closed; the border leaves out the seam until it's torn so it doesn't cover the dashed line.
     var closed = true
     var cornerRadius: CGFloat
     var insetAmount: CGFloat = 0
@@ -113,8 +109,7 @@ nonisolated struct TicketPiece: InsettableShape {
         return path
     }
 
-    /// Zigzag across the seam. Tooth positions come from the un-inset rect so the fill, the border
-    /// and the matching piece all share the same teeth.
+    // Zigzag across the seam. Tooth positions come from the un-inset rect so the fill, the border and the matching piece all share the same teeth.
     private func addSeam(to path: inout Path, in rect: CGRect, clampedTo r: CGRect) {
         let tearDepth: CGFloat = 8 * tear
         let y = seam == .bottom ? r.maxY : r.minY

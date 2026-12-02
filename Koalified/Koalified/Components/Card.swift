@@ -7,8 +7,9 @@
 
 import SwiftUI
 
-/// Reusable rounded container with a surface background and border; wraps any content in a vertical stack.
-/// The background defaults to `cardSurface`; pass `bgColor` to tint a card.
+/**
+ Reusable rounded container with a surface background and border; wraps any content in a vertical stack. The background defaults to `cardSurface`; pass `bgColor` to tint a card.
+ */
 struct Card<Content: View>: View {
     let bgColor: Color
     let content: Content

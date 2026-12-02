@@ -6,19 +6,17 @@
 import SwiftUI
 import SwiftData
 
-/// The highlighted card at the top of the agenda: the next class, when it starts, where it is,
-/// and a button for class details and directions.
+/// The highlighted card at the top of the agenda: the next class, when it starts, where it is, and walking directions.
 struct NextClassView: View {
     var sessions: [ClassSession]
     var onSeeWeek: () -> Void = {}
     let onViewAssessment: () -> Void
 
-    /// Bumped on pull-to-refresh or board tap: re-reads the clock and flips the room board again.
     @State private var refreshCount = 0
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        TimelineView(.everyMinute) { context in
+        TimelineView(.periodic(from: .distantPast, by: 1)) { context in
             let now = context.date
             let todaySessions = findTodaysSessions(from: sessions, now: now)
             let upcomingSessions = findUpcomingSessions(from: sessions, now: now)
@@ -28,117 +26,135 @@ struct NextClassView: View {
             let timeLeft = countdownLabel(to: nextSession, now: now)
             let isLive = nextSession.map { $0.start <= now } ?? false
 
-            VStack(spacing: 16) {
+            VStack(spacing: 18) {
                 if nextSession == nil && todaySessions.isEmpty {
                     NoClassView(onSeeWeek: onSeeWeek, onViewAssessment: onViewAssessment, now: context.date)
                 } else if nextSession == nil {
                     AllDoneToday(onSeeWeek: onSeeWeek)
                     upcomingList(laterSessions: [])
                 } else if let nextSession {
-                    // 1. Hero Next Class Card
-                    PlainCard {
-                        VStack(alignment: .leading, spacing: 14) {
-
-                            // Header: Eyebrow label + live countdown pill
-                            HStack(alignment: .center) {
-                                Text(isLive ? "IN PROGRESS" : "NEXT CLASS")
-                                    .font(.fredoka(.caption, .bold))
-                                    .foregroundStyle(Color.textSecondary)
-
-                                Spacer()
-
-                                Text(verbatim: timeLeft.uppercased())
-                                    .font(.fredoka(.caption, .bold))
-                                    .foregroundStyle(isLive ? Color.textPrimary : Color.accent)
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 5)
-                                    .background(isLive ? Color.tintAmber : Color.tintMint, in: RoundedRectangle(cornerRadius: Layout.radiusSmall))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: Layout.radiusSmall)
-                                            .strokeBorder(Color.inkBorder, lineWidth: 2)
-                                    )
-                            }
-
-                            // Course Code + Class Type & Time
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack {
-                                    Text(verbatim: nextSession.course?.courseCode ?? "CLASS")
-                                        .font(.fredoka(.title2, .bold))
-                                        .foregroundStyle(Color.textPrimary)
-                                    
-                                    Spacer()
-                                    
-                                    if let building = nextSession.building, !building.isEmpty {
-                                        Text(building)
-                                            .font(.fredoka(.subheadline, .semibold))
-                                            .foregroundStyle(Color.textPrimary)
-                                            .lineLimit(1)
-                                            .padding(.horizontal, 12)
-                                            .padding(.vertical, 7)
-                                            .background(isLive ? Color.tintAmber : Color.tintMint, in: RoundedRectangle(cornerRadius: Layout.radiusSmall))
-                                            .overlay(
-                                                RoundedRectangle(cornerRadius: Layout.radiusSmall)
-                                                    .strokeBorder(Color.inkBorder, lineWidth: 2)
-                                            )
-                                    }
-                            
-                                }
-
-                                HStack(spacing: 6) {
-                                    Text(nextSession.type.label)
-                                        .font(.fredoka(.subheadline, .bold))
-                                        .foregroundStyle(Color.accent)
-
-                                    Text("·")
-                                        .font(.fredoka(.subheadline, .bold))
-                                        .foregroundStyle(Color.textSecondary)
-
-                                    Text(verbatim: timeRange(from: nextSession))
-                                        .font(.fredoka(.subheadline, .semibold))
-                                        .foregroundStyle(Color.textSecondary)
-                                }
-                               
-                            }
-
-                            // Building Pill + Walking Directions Action
-                           
-                                VStack(alignment: .leading, spacing: 10) {
-                                    
-                                    
-                                    // Split-Flap Room Board (tappable to replay mechanical clack)
-                                    SplitFlapDisplay(text: nextSession.clashable == true ? "CLASH" : nextSession.room ?? "", replayTrigger: refreshCount, tileHeight: 46)
-                                        .onTapGesture { refreshCount += 1 }
-                                        .sensoryFeedback(.impact(weight: .light), trigger: refreshCount)
-                                        .accessibilityHidden(true)
-
-                                    if let building = nextSession.building, !building.isEmpty,
-                                       let url = mapsWalkingURL(to: building) {
-                                        PrimaryButton(title: "Walk there in Apple Maps") {
-                                            openURL(url)
-                                        }
-                                    }
-                    
-                                }
-                            
-                        }
-                    }
-
-                    // 2. Later classes and upcoming assessments, scrolling together under the card
+                    heroCard(for: nextSession, timeLeft: timeLeft, isLive: isLive)
                     upcomingList(laterSessions: laterSessions)
                 }
             }
         }
-
     }
 
-    /// One scroll view for everything below the top card: the rest of today's classes (if any),
-    /// then the upcoming assessments. Pull to refresh replays the room board.
+    // MARK: - Hero Next Class Card
+
+    @ViewBuilder
+    private func heroCard(for session: ClassSession, timeLeft: String, isLive: Bool) -> some View {
+        let accentColor = isLive ? Color.courseAmber : Color.greenDeep
+
+        PlainCard {
+            VStack(alignment: .leading, spacing: 16) {
+
+                // 1. Header: Live status + session type eyebrow on left, course code pill on right
+                HStack(alignment: .center, spacing: 8) {
+                    HStack(spacing: 6) {
+                        if isLive {
+                            Circle()
+                                .fill(Color.courseAmber)
+                                .frame(width: 8, height: 8)
+                        }
+
+                        Text(isLive ? "IN PROGRESS · \(Text(session.type.label))" : session.type.label)
+                            .textCase(.uppercase)
+                            .font(.fredoka(.caption, .bold))
+                            .tracking(0.6)
+                            .foregroundStyle(accentColor)
+                    }
+
+                    Spacer()
+
+                    if let code = session.course?.courseCode {
+                        PlainPill(
+                            title: LocalizedStringKey(code),
+                            bgColor: isLive ? Color.courseAmber : Color.mintFill
+                        )
+                    }
+                }
+
+                // 2. Primary Focus: Building & Time Range + Room / Clash Badge
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let building = session.building, !building.isEmpty {
+                            Text(building)
+                                .font(.fredoka(.title3, .bold))
+                                .foregroundStyle(Color.textPrimary)
+                                .lineLimit(2)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+
+                        Label {
+                            Text(verbatim: timeRange(from: session))
+                                .font(.fredoka(.subheadline, .medium))
+                        } icon: {
+                            Image(systemName: "clock")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .foregroundStyle(Color.textSecondary)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    roomOrClashBadge(for: session)
+                }
+
+                // 3. Split-Flap Countdown Board
+                SplitFlapDisplay(text: timeLeft, replayTrigger: refreshCount, tileHeight: 48)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                    .onTapGesture { refreshCount += 1 }
+                    .sensoryFeedback(.impact(weight: .light), trigger: refreshCount)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(isLive ? "Ends in \(timeLeft)" : "Starts in \(timeLeft)")
+
+                // 4. Walking Directions CTA
+                if let building = session.building, !building.isEmpty,
+                   let url = mapsWalkingURL(to: building) {
+                    PlainPrimaryButton(title: "Walk there in Apple Maps") {
+                        openURL(url)
+                    }
+                }
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    @ViewBuilder
+    private func roomOrClashBadge(for session: ClassSession) -> some View {
+        let isClash = session.clashable == true
+        let text = isClash ? "CLASH" : (session.room ?? "")
+
+        if !text.isEmpty {
+            HStack(spacing: 4) {
+                if isClash {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.caption2)
+                }
+                Text(verbatim: text)
+                    .font(.fredoka(.subheadline, .bold))
+            }
+            .foregroundStyle(isClash ? Color.courseAmber : Color.textPrimary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(isClash ? Color.courseAmber.opacity(0.14) : Color.secondary.opacity(0.1))
+            )
+        }
+    }
+
+    // MARK: - Upcoming List
+
     private func upcomingList(laterSessions: [ClassSession]) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 if !laterSessions.isEmpty {
                     Text("UPCOMING TODAY")
                         .font(.fredoka(.caption, .bold))
+                        .tracking(0.6)
                         .foregroundStyle(Color.textSecondary)
                         .padding(.horizontal, 4)
 
@@ -149,10 +165,9 @@ struct NextClassView: View {
 
                 if laterSessions.count <= 2 {
                     UpcomingAssessments()
-                        .padding(.top, laterSessions.isEmpty ? 0 : 10)
+                        .padding(.top, laterSessions.isEmpty ? 0 : 12)
                 }
             }
-            // Lets the last item scroll clear of the tab bar.
             .padding(.bottom, 140)
         }
         .scrollIndicators(.hidden)

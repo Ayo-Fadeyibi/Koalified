@@ -8,14 +8,16 @@
 import Foundation
 import SwiftData
 
+/**
+ This represent the student card that will be displayed in the profile screen
+ */
 @Model
 final class UserDetails{
     var userName: String?
     var studentNumber: String?
     var graduationDate: Date?
     var userUniversity: String?
-    /// Degree program, e.g. "Bachelor of Computer Science".
-    var program: String?
+    var program: String?  // Degree program, e.g. "Bachelor of Computer Science".
 
     init(userName: String? = nil, studentNumber: String? = nil, graduationDate: Date? = nil, userUniversity: String? = nil, program: String? = nil) {
         self.userName = userName

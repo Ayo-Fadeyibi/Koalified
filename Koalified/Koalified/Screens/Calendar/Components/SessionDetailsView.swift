@@ -58,7 +58,7 @@ struct SessionDetailsView: View {
                         Spacer()
 
                         if let typeLabel = session?.type.label {
-                            PillButton(title: typeLabel, bgColor: Color.tintMint) {}
+                            PillButton(title: typeLabel, bgColor: Color.mintFill) {}
                         }
                     }
 
@@ -128,7 +128,7 @@ struct SessionDetailsView: View {
         
     }
     
-    /// A small labelled tile; shows "TBA" when `value` is missing or empty.
+    // A small labelled tile; shows "TBA" when `value` is missing or empty.
     private func locationTile(label: String, value: String?, icon: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Label(label, systemImage: icon)

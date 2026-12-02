@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// Like `Card` but flat: a rounded surface with the ink border and no offset shadow.
-/// Use it for quieter containers (lists, settings) where `Card`'s hard shadow would be too loud.
+/**
+ Like `Card` but flat: a rounded surface with the ink border and no offset shadow. Use it for quieter containers (lists, settings) where `Card`'s hard shadow would be too loud.
+ */
 struct PlainCard<Content: View>: View {
     let bgColor: Color
     let content: Content

@@ -22,24 +22,23 @@ struct AssessmentCardTop: View {
 
     let openCard: Bool
     let isTorn: Bool
-    /// The stub has been ripped off.
+    // The stub has been ripped off.
     let isDone: Bool
-    /// A mark has been recorded, so it was handed in; never shown as overdue or due soon.
+    // A mark has been recorded, so it was handed in; never shown as overdue or due soon.
     var isMarked = false
-    /// Graded as pass or fail: no weight bar, and the badge shows the result.
+    // Graded as pass or fail: no weight bar, and the badge shows the result.
     var isPassFail = false
-    /// The pass/fail result, or nil until it's recorded.
+    // The pass/fail result, or nil until it's recorded.
     var passed: Bool? = nil
-    /// The stub is attached below this piece.
+    // The stub is attached below this piece.
     let showsStub: Bool
 
     var onAddMark: () -> Void
     var onUndo: () -> Void
-    /// A smaller ticket for lists outside the wallet (e.g. Today): tighter padding, smaller icon and countdown.
+    // A smaller ticket for lists outside the wallet (e.g. Today): tighter padding, smaller icon and countdown.
     var compact = false
 
-    /// Height of the strip each card shows when tucked in the wallet stack: top padding, the header
-    /// row and a little breathing room below it.
+    // Height of the strip each card shows when tucked in the wallet stack: top padding, the header row and a little breathing room below it.
     static let headerStripHeight: CGFloat = padding + iconSize + 16
 
     private static let padding: CGFloat = 20
@@ -48,7 +47,7 @@ struct AssessmentCardTop: View {
     private var padding: CGFloat { compact ? 14 : Self.padding }
     private var iconSize: CGFloat { compact ? 36 : Self.iconSize }
 
-    /// Whole days until the due date; negative once it's overdue.
+    // Whole days until the due date; negative once it's overdue.
     private var days: Int { daysUntil(dueDate) }
 
     var body: some View {
@@ -115,11 +114,10 @@ struct AssessmentCardTop: View {
         }
     }
 
-    /// Days before the due date that an unfinished assessment counts as "due soon".
+    // Days before the due date that an unfinished assessment counts as "due soon".
     private static let dueSoonDays = 2
 
-    /// The badge on the ticket. Red is kept for this alone (course colours never use it), so an urgent
-    /// ticket stands out from the rest of the stack.
+    // The badge on the ticket. Red is kept for this alone (course colours never use it), so an urgent ticket stands out from the rest of the stack.
     private var status: (label: LocalizedStringKey, isUrgent: Bool) {
         // A failed pass/fail result is the one thing worth flagging once it's handed in.
         if isPassFail, let passed { return passed ? ("Passed", false) : ("Failed", true) }

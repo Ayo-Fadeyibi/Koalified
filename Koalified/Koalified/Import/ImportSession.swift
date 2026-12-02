@@ -18,30 +18,29 @@ enum ImportLoadOutcome {
     case failed          // `errorMessage` says why
 }
 
-/// Holds everything the import screens share: the parsed events, the semesters found,
-/// which ones are ticked, and the latest error.
+// Holds everything the import screens share: the parsed events, the semesters found, which ones are ticked, and the latest error.
 @MainActor
 @Observable
 final class ImportSession {
     private(set) var parsedEvents: [ParsedEvent] = []
     private(set) var semesters: [DetectedSemester] = []
     private(set) var selected: Set<String> = []
-    /// A `LocalizedStringKey` so the messages below are added to the string catalog and translated.
+    // A `LocalizedStringKey` so the messages below are added to the string catalog and translated.
     var errorMessage: LocalizedStringKey?
 
-    /// Semesters that have both a term and a year. Others wait for the "Other courses" update.
+    // Semesters that have both a term and a year. Others wait for the "Other courses" update.
     var importable: [DetectedSemester] {
         semesters.filter { $0.term != nil && $0.year != nil }
     }
 
-    /// Classes in the file with no term or year, which can't be imported yet.
+    // Classes in the file with no term or year, which can't be imported yet.
     var unplacedCount: Int {
         parsedEvents.filter { $0.term == nil || $0.year == nil }.count
     }
 
     // MARK: - Loading
 
-    /// Reads the picked file, finds its semesters and says which screen comes next.
+    // Reads the picked file, finds its semesters and says which screen comes next.
     func load(_ url: URL) -> ImportLoadOutcome {
         errorMessage = nil
         guard url.startAccessingSecurityScopedResource() else {
@@ -57,8 +56,7 @@ final class ImportSession {
         }
     }
 
-    /// Downloads the calendar from a pasted link and says which screen comes next.
-    /// Once the link has returned a real timetable it is saved to the Keychain. It is never logged.
+    // Downloads the calendar from a pasted link and says which screen comes next. Once the link has returned a real timetable it is saved to the Keychain. It is never logged.
     func loadLink(_ text: String) async -> ImportLoadOutcome {
         errorMessage = nil
         // Calendar apps hand out webcal:// links; they are plain https underneath.
@@ -89,7 +87,7 @@ final class ImportSession {
         }
     }
 
-    /// Parses calendar text and finds its semesters.
+    // Parses calendar text and finds its semesters.
     private func process(_ text: String) -> ImportLoadOutcome {
         parsedEvents = parseICS(text)
         semesters = detectSemesters(from: parsedEvents)
@@ -108,8 +106,7 @@ final class ImportSession {
         }
     }
 
-    /// "Current", "Past" or "Upcoming", worked out from the class dates in that semester.
-    /// A semester stays current through swotvac and exams, which come after the last class.
+    // "Current", "Past" or "Upcoming", worked out from the class dates in that semester.  A semester stays current through swotvac and exams, which come after the last class.
     func status(of semester: DetectedSemester) -> String? {
         let inSemester = events(in: semester, from: parsedEvents)
         guard let first = inSemester.map({ $0.start }).min(),
@@ -122,7 +119,7 @@ final class ImportSession {
         return "Upcoming"
     }
 
-    /// The courses in the ticked semesters, with their class counts, for the review screen.
+    // The courses in the ticked semesters, with their class counts, for the review screen.
     func foundCourses() -> [FoundCourse] {
         var found: [FoundCourse] = []
         for semester in importable where selected.contains(semester.id) {
@@ -138,8 +135,7 @@ final class ImportSession {
 
     // MARK: - Importing
 
-    /// Imports every ticked semester, then refreshes reminders and widgets.
-    /// On failure it sets `errorMessage` and returns nil.
+    // Imports every ticked semester, then refreshes reminders and widgets. On failure it sets `errorMessage` and returns nil.
     func runImport(into context: ModelContext) -> ImportResult? {
         var total = ImportResult()
         do {
@@ -158,8 +154,7 @@ final class ImportSession {
         }
     }
 
-    /// Asks about reminders right after an import. If they say yes, rebuilds the reminders
-    /// now that iOS will deliver them.
+    // Asks about reminders right after an import. If they say yes, rebuilds the reminders  now that iOS will deliver them.
     func requestReminderPermission(in context: ModelContext) async {
         if await NotificationScheduler.requestPermissionIfNeeded() {
             AppSync.dataChanged(in: context)
@@ -168,7 +163,7 @@ final class ImportSession {
 }
 
 extension URLError.Code {
-    /// True when the phone has no usable connection, as opposed to the server failing.
+    // True when the phone has no usable connection, as opposed to the server failing.
     var meansOffline: Bool {
         switch self {
         case .notConnectedToInternet,    // Wi-Fi and mobile data both off, or Airplane Mode

@@ -47,10 +47,10 @@
         }
       }
     },
-    "…" : {
+    "—" : {
 
     },
-    "·" : {
+    "…" : {
 
     },
     "/ 7.0" : {
@@ -275,8 +275,24 @@
         }
       }
     },
+    "%@ · Current grade" : {
+
+    },
     "%@ · downloaded just now" : {
 
+    },
+    "%@ · What-if average" : {
+
+    },
+    "%@ / %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@"
+          }
+        }
+      }
     },
     "%@ %@" : {
       "localizations" : {
@@ -377,6 +393,12 @@
 
     },
     "%@ below target" : {
+
+    },
+    "%@ course weight included" : {
+
+    },
+    "%@ course weight marked" : {
 
     },
     "%@ is already planned for %@ %@." : {
@@ -559,9 +581,6 @@
 
     },
     "%@ vs last semester" : {
-
-    },
-    "%@ weight" : {
 
     },
     "%@, %@" : {
@@ -1636,9 +1655,6 @@
         }
       }
     },
-    "about %@" : {
-
-    },
     "About Koalified" : {
       "localizations" : {
         "hi" : {
@@ -2103,6 +2119,9 @@
           }
         }
       }
+    },
+    "Add a graded assessment to try a scenario." : {
+
     },
     "Add a widget" : {
       "localizations" : {
@@ -2582,9 +2601,6 @@
           }
         }
       }
-    },
-    "Add weighted assessments to try out marks" : {
-
     },
     "Add widget" : {
       "extractionState" : "stale",
@@ -5122,6 +5138,9 @@
         }
       }
     },
+    "Course added" : {
+
+    },
     "Course added successfully" : {
       "localizations" : {
         "hi" : {
@@ -5339,6 +5358,9 @@
           }
         }
       }
+    },
+    "CURRENT SEMESTER COURSES" : {
+
     },
     "Date" : {
       "localizations" : {
@@ -5644,7 +5666,11 @@
         }
       }
     },
+    "Details updated" : {
+
+    },
     "Details updated successfully" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -5945,6 +5971,9 @@
 
     },
     "e.g. Alex" : {
+
+    },
+    "e.g. Bachelor Of Engineering" : {
 
     },
     "e.g. CSSE1001" : {
@@ -6258,10 +6287,10 @@
         }
       }
     },
-    "Enter a course code like CSSE1001." : {
+    "Ends in %@" : {
 
     },
-    "Enter a mark from 0 to 100" : {
+    "Enter a course code like CSSE1001." : {
 
     },
     "Enter assessment from your own course information" : {
@@ -6648,6 +6677,9 @@
     "GPA by semester" : {
 
     },
+    "Grade" : {
+
+    },
     "Grade %lld" : {
       "localizations" : {
         "hi" : {
@@ -6673,7 +6705,7 @@
     "Grade 7 in every course" : {
 
     },
-    "Grade weighting set" : {
+    "Grade Breakdown" : {
 
     },
     "Grading" : {
@@ -6736,6 +6768,9 @@
           }
         }
       }
+    },
+    "Hello, world!" : {
+
     },
     "Help & feedback" : {
       "localizations" : {
@@ -6896,9 +6931,6 @@
           }
         }
       }
-    },
-    "Import from Course Profile" : {
-
     },
     "Import from link" : {
       "localizations" : {
@@ -7090,6 +7122,7 @@
 
     },
     "IN PROGRESS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -7110,6 +7143,9 @@
           }
         }
       }
+    },
+    "IN PROGRESS · %@" : {
+
     },
     "IN PROGRESS · NOW" : {
 
@@ -7220,6 +7256,7 @@
       }
     },
     "Know your next milestone" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -7576,9 +7613,6 @@
     "Make sure you copied the whole calendar link, or try downloading the .ics file and choosing it instead. If it still fails, send us feedback below." : {
 
     },
-    "Mark (%)" : {
-
-    },
     "Mark %@" : {
 
     },
@@ -7787,6 +7821,7 @@
 
     },
     "NEXT CLASS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
@@ -7929,6 +7964,9 @@
         }
       }
     },
+    "No courses added yet." : {
+
+    },
     "No courses this semester" : {
 
     },
@@ -7981,6 +8019,12 @@
     "No courses yet." : {
 
     },
+    "No graded assessments yet" : {
+
+    },
+    "No marks recorded" : {
+
+    },
     "No marks recorded yet" : {
       "localizations" : {
         "hi" : {
@@ -8016,9 +8060,6 @@
 
     },
     "Not included" : {
-
-    },
-    "Not marked yet" : {
 
     },
     "Not set" : {
@@ -8111,13 +8152,7 @@
     "On track" : {
 
     },
-    "Once you have results, Koalified switches to your real GPA." : {
-
-    },
     "Only on this phone. Your courses and marks aren't synced to iCloud, and your timetable link is kept in the Keychain so it isn't copied to backups or a new phone." : {
-
-    },
-    "Only the assessment table is read. Nothing you browse is stored or shared." : {
 
     },
     "Only you can see this. It is stored on this phone and never uploaded." : {
@@ -8291,6 +8326,9 @@
 
     },
     "Pick a size and tap Add Widget." : {
+
+    },
+    "Pick the courses or semester you want to track and the grade you're aiming for." : {
 
     },
     "Placement" : {
@@ -8488,10 +8526,10 @@
     "Program" : {
 
     },
-    "Program found in your report" : {
+    "PROGRAM" : {
 
     },
-    "projected · grade %lld" : {
+    "Program found in your report" : {
 
     },
     "Projected grade" : {
@@ -8565,9 +8603,6 @@
       }
     },
     "Report found" : {
-
-    },
-    "Reset" : {
 
     },
     "Result added successfully" : {
@@ -8675,9 +8710,6 @@
 
     },
     "Save to degree plan" : {
-
-    },
-    "Saved %@%%" : {
 
     },
     "Saved securely on this phone from %@." : {
@@ -8817,12 +8849,6 @@
       }
     },
     "Send feedback" : {
-
-    },
-    "Set" : {
-
-    },
-    "Set an exact mark for %@" : {
 
     },
     "Set up this course" : {
@@ -9108,6 +9134,9 @@
         }
       }
     },
+    "Starts in %@" : {
+
+    },
     "Step 1 of 2" : {
       "localizations" : {
         "hi" : {
@@ -9212,6 +9241,9 @@
         }
       }
     },
+    "Tap anywhere to continue" : {
+
+    },
     "Tap Download studies report" : {
 
     },
@@ -9225,6 +9257,12 @@
 
     },
     "Target GPA" : {
+
+    },
+    "TARGET GPA" : {
+
+    },
+    "Target grade" : {
 
     },
     "TARGET GRADE" : {
@@ -9356,9 +9394,6 @@
       }
     },
     "That means %@ from here." : {
-
-    },
-    "That's %@" : {
 
     },
     "The calculator needs a course with its assessments and weights. Add one and enter any marks you already have." : {
@@ -9542,6 +9577,9 @@
         }
       }
     },
+    "Timetable imported successfully" : {
+
+    },
     "Timetable link removed" : {
 
     },
@@ -9673,6 +9711,9 @@
           }
         }
       }
+    },
+    "Try different marks to see your weighted average." : {
+
     },
     "Try the what-if planner" : {
 
@@ -9920,6 +9961,9 @@
           }
         }
       }
+    },
+    "Weight" : {
+
     },
     "Weight (%)" : {
 
@@ -10190,9 +10234,6 @@
         }
       }
     },
-    "Worth %@ of your grade" : {
-
-    },
     "Worth checking" : {
 
     },
@@ -10249,9 +10290,6 @@
 
     },
     "You are signing in on UQ’s page" : {
-
-    },
-    "You can change this later" : {
 
     },
     "You can import your timetable again at any time." : {
@@ -10494,9 +10532,6 @@
 
     },
     "Your program" : {
-
-    },
-    "Your report is read on this phone and never uploaded. No account needed." : {
 
     },
     "Your report, GPA and marks are stored on your device and are not uploaded." : {

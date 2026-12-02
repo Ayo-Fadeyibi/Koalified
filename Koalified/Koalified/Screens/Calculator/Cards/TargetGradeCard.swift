@@ -12,7 +12,7 @@ struct TargetGradeCard: View {
     private let grades = GradeData.grades.filter { $0 >= 4 }
 
     var body: some View {
-        PlainCard {
+        
             CardHeading("TARGET GRADE")
 
             NeoSegmentedPicker(
@@ -22,7 +22,7 @@ struct TargetGradeCard: View {
                     set: { targetGrade = Int($0) ?? targetGrade }
                 )
             )
-        }
+        
     }
 }
 

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A horizontal line through the middle of its frame, used for the card's dashed tear line.
+// A horizontal line through the middle of its frame, used for the card's dashed tear line.
 struct HLine: Shape {
     func path(in rect: CGRect) -> Path {
         Path { path in

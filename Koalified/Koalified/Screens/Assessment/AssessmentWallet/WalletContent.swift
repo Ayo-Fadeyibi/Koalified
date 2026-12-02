@@ -8,15 +8,14 @@
 import SwiftUI
 import SwiftData
 
-/// Apple Wallet-style stack of assessment tickets. Tapping a card lifts it out of the stack,
-/// dims everything behind it and opens its stub so the buttons can be used.
+// Apple Wallet-style stack of assessment tickets. Tapping a card lifts it out of the stack,dims everything behind it and opens its stub so the buttons can be used.
 struct WalletContent: View {
 
     @Query private var courses: [Course]
     @State private var course: Course?
     @State private var statusFilter: StatusFilter = .any
 
-    /// Filters the stack by whether an assessment has been marked as done.
+    // Filters the stack by whether an assessment has been marked as done.
     enum StatusFilter: CaseIterable {
         case any, toDo, done
 
@@ -37,17 +36,17 @@ struct WalletContent: View {
         }
     }
 
-    /// The card lifted out of the stack, if any.
+    // The card lifted out of the stack, if any.
     @State private var presented: AssessmentItem?
-    /// Whether the presented card's stub is out. Opens after the card arrives and closes before it leaves.
+    // Whether the presented card's stub is out. Opens after the card arrives and closes before it leaves.
     @State private var isCardOpen = false
-    /// Whether the add-assessment sheet is showing.
+    // Whether the add-assessment sheet is showing.
     @State private var isAdding = false
-    /// The assessment open in the edit sheet.
+    // The assessment open in the edit sheet.
     @State private var editing: AssessmentItem?
-    /// The assessment shown in the add-mark pop-up.
+    // The assessment shown in the add-mark pop-up.
     @State private var marking: AssessmentItem?
-    /// The assessment waiting on the delete confirmation.
+    // The assessment waiting on the delete confirmation.
     @State private var deleting: AssessmentItem?
 
     @Namespace private var walletNamespace
@@ -56,9 +55,7 @@ struct WalletContent: View {
 
     private var currentSemesterCourses: [Course] { courses.currentSemester }
 
-    /// Assessments for the selected course (or every current-semester course when "All" is
-    /// selected) that match the status filter. Latest due first: later cards sit on top of the
-    /// stack, so this puts the one due soonest at the front, fully visible.
+    // Assessments for the selected course (or every current-semester course when "All" is selected) that match the status filter. Latest due first: later cards sit on top of the stack, so this puts the one due soonest at the front, fully visible.
     private var visibleAssessments: [AssessmentItem] {
         let source = course.map { [$0] } ?? currentSemesterCourses
         return source
@@ -171,8 +168,7 @@ struct WalletContent: View {
         }
     }
 
-    /// Overlapping cards; later cards sit on top, so only the header strip of each earlier card shows.
-    /// Every card but the last gets a slot just the height of that strip and draws past it.
+    // Overlapping cards; later cards sit on top, so only the header strip of each earlier card shows. Every card but the last gets a slot just the height of that strip and draws past it.
     private var cardStack: some View {
         let items = visibleAssessments
         return VStack(spacing: 0) {
@@ -214,7 +210,7 @@ struct WalletContent: View {
         }
     }
 
-    /// Empty for an assessment that was just deleted, so a stale card never reads it.
+    // Empty for an assessment that was just deleted, so a stale card never reads it.
     @ViewBuilder
     private func card(for item: AssessmentItem, isOpen: Bool) -> some View {
         if item.isLive {
@@ -241,14 +237,13 @@ struct WalletContent: View {
         }
     }
 
-    /// Saves straight away: autosave alone sometimes lost the change when the app was closed soon after.
-    /// Also refreshes the reminders and widget, which both skip assessments that are done.
+    // Saves straight away: autosave alone sometimes lost the change when the app was closed soon after. Also refreshes the reminders and widget, which both skip assessments that are done.
     private func setDone(_ isDone: Bool, for item: AssessmentItem) {
         item.isDone = isDone
         AppSync.dataChanged(in: modelContext)
     }
 
-    /// Puts the card back out of view, then deletes the assessment.
+    // Puts the card back out of view, then deletes the assessment.
     private func delete(_ item: AssessmentItem) {
         if presented?.id == item.id {
             isCardOpen = false
@@ -258,7 +253,7 @@ struct WalletContent: View {
         AppSync.dataChanged(in: modelContext)
     }
 
-    /// Lifts the card out of the stack, then slides its stub out.
+    // Lifts the card out of the stack, then slides its stub out.
     private func present(_ item: AssessmentItem) {
         guard presented == nil else { return }
         withAnimation(moveAnimation, completionCriteria: .logicallyComplete) {
@@ -272,8 +267,7 @@ struct WalletContent: View {
         }
     }
 
-    /// Tucks the stub away, then puts the card back in its slot. If the stub isn't out yet
-    /// (tapped away mid-arrival) the card goes straight back.
+    // Tucks the stub away, then puts the card back in its slot. If the stub isn't out yet (tapped away mid-arrival) the card goes straight back.
     private func dismiss() {
         guard presented != nil else { return }
         guard isCardOpen else {

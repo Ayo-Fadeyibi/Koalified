@@ -81,6 +81,8 @@ enum PreviewData {
             course.plan = plan
         }
 
+        // Give preview models permanent identifiers before SwiftUI uses them in collections.
+        try! context.save()
         return container
     }
 
