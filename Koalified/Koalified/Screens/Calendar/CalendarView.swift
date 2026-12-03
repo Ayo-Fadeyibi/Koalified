@@ -18,7 +18,7 @@ struct CalendarView: View {
             
             if sessions.isEmpty {
                 NavigationStack {
-                    CalendarEmptyView(onImport: {}, onAddManually: {})
+                    CalendarEmptyView()
                         .toolbar(.hidden, for: .navigationBar)
                         .profileDestination()
                 }

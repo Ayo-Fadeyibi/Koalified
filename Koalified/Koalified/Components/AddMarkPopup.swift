@@ -31,6 +31,7 @@ private struct AddMarkPopup: ViewModifier {
                         .padding(.horizontal, 24)
                         .transition(.scale(scale: 0.9).combined(with: .opacity))
                     }
+                    .numberPadDoneBar()
                 }
             }
             .animation(.spring(response: 0.3, dampingFraction: 0.72), value: item != nil)
@@ -54,6 +55,7 @@ private struct AddMarkCard: View {
 
     @Environment(\.modelContext) private var context
     @FocusState private var isScoreFocused: Bool
+    @FocusState private var isOutOfFocused: Bool
 
     // The raw score the user got, e.g. 17 in "17 out of 20".
     @State private var score: Double?
@@ -135,12 +137,15 @@ private struct AddMarkCard: View {
                     .focused($isScoreFocused)
                     .foregroundStyle(Color.textPrimary)
             }
+            .numberPadFocus(isScoreFocused)
 
             FormField("Out of") {
                 TextField("e.g. 20", value: $outOf, format: .number)
                     .keyboardType(.decimalPad)
+                    .focused($isOutOfFocused)
                     .foregroundStyle(Color.textPrimary)
             }
+            .numberPadFocus(isOutOfFocused)
         }
 
         // Live conversion so the user sees the percentage that will be saved.

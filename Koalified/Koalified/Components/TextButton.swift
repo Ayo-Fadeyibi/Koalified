@@ -18,7 +18,7 @@ struct TextButton: View {
                 .font(font)
                 .foregroundStyle(color)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
     }
 }
 

@@ -112,7 +112,6 @@ struct DegreeRoadmapView: View {
         } footer: {
             PlainPrimaryButton(title: "Add a course to the plan") { showAdd = true }
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showAdd) { _, isShown in isShown }
         .sheet(isPresented: $showAdd) {
             AddPlannedCourseSheet(term: nextSemester.term, year: nextSemester.year)
                 .sheetBorder()

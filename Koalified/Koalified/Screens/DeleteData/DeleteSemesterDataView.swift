@@ -59,7 +59,7 @@ struct DeleteSemesterDataView: View {
                 }
                 .scrollIndicators(.hidden)
 
-                PrimaryButton(title: deleteTitle, action: { showConfirm = true }, bgColor: Color.redFill)
+                PlainPrimaryButton(title: deleteTitle, action: { showConfirm = true }, colour: Color.redFill)
                     .disabled(selected.isEmpty)
                     .opacity(selected.isEmpty ? 0.4 : 1)
                     .appearAnimation(order: 1)

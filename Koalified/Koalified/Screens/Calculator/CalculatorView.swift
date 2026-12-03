@@ -34,10 +34,8 @@ struct CalculatorView: View {
             .background(Color.screenBackground)
             .toolbar(.hidden, for: .navigationBar)
             .profileDestination()
-            .sensoryFeedback(.impact(weight: .medium), trigger: showAddCourse) { _, isShown in isShown }
             .sheet(isPresented: $showAddCourse) { AddCourseSheet(onSaved: { showAdded = true }).sheetBorder() }
-            .PopUp(isPresented: $showAdded, message: "Course added successfully", image: "circle-check", colour: Color.mintFill)
-            .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
+            .PopUp(isPresented: $showAdded, message: "Course added", image: "circle-check", colour: Color.mintFill)
             .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
         }
     }

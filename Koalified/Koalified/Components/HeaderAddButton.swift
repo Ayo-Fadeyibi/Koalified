@@ -24,7 +24,7 @@ struct HeaderAddButton: View {
                 .overlay(Capsule().strokeBorder(Color.inkBorder, lineWidth: 2))
                 .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
         .accessibilityLabel(accessibilityLabel.map { Text($0) } ?? Text(title))
     }
 }

@@ -63,6 +63,7 @@ struct CoursesContent: View {
                 DegreePlanView(path: $path)
             }
         }
+        .animation(.easeOut(duration: 0.2), value: selectedView)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .onAppear(perform: selectNewestSemester)
         .onChange(of: courses.semesterChoices) { selectNewestSemester() }
@@ -84,7 +85,7 @@ struct CoursesContent: View {
                         .stroke(Color.inkBorder, lineWidth: 2)
                 )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
         .fixedSize()
         .accessibilityLabel(Text("Open assessment wallet"))
     }

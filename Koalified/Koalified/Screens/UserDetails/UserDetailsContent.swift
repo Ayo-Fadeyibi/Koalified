@@ -15,6 +15,7 @@ struct UserDetailsContent: View {
     @State private var showDeleteConfirm = false
     @State private var showEditDetails = false
     @State private var showUpdated = false
+    @State private var showCardPhoto = false
 
     let details: UserDetails
 
@@ -45,7 +46,7 @@ struct UserDetailsContent: View {
 
                 VStack(alignment: .leading) {
         
-                    SecondaryButton(title: "Student card photo", message: "Private copy of your real card"){}
+                    SecondaryButton(title: "Student card photo", message: "Private copy of your real card") { showCardPhoto = true }
 
                     PlainCard(bgColor: Color.tintAmber) {
                         Text("Only you can see this. It is stored on this phone and never uploaded.")
@@ -93,15 +94,18 @@ struct UserDetailsContent: View {
                 dismiss()                   // leave the screen first
                 DispatchQueue.main.async {  // delete on the next tick, once it's gone
                     modelContext.delete(toDelete)
+                    StudentCardPhotoStore.delete()
                     try? modelContext.save()
                     AppSync.dataChanged(in: modelContext)
                 }
             }
             Button("Cancel", role: .cancel) { }
         } message: {
-            Text("This removes your name, student number, university, program and graduation date from this phone. This can't be undone.")
+            Text("This removes your name, student number, university, program, graduation date and card photo from this phone. This can't be undone.")
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showEditDetails) { _, isShown in isShown }
+        .sheet(isPresented: $showCardPhoto) {
+            StudentCardPhotoSheet().sheetBorder()
+        }
         .sheet(isPresented: $showEditDetails) {
             UserDetailsForm(onSaved: {
                 showEditDetails = false

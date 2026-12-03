@@ -34,6 +34,8 @@ struct CourseDetailsFields: View {
                 HStack(spacing: 10) {
                     TextField("Introduction to Software Engineering", text: $name)
                         .focused($focused, equals: .name)
+                        .submitLabel(.done)
+                        .onSubmit { focused = nil }
 
                     if !name.isEmpty {
                         ClearFieldButton(label: "Clear course name") { name = "" }

@@ -18,9 +18,6 @@ struct CalendarHeader: View {
             Spacer()
 
             HeaderAddButton { activeSheet = .addMenu }
-                .sensoryFeedback(.impact(weight: .medium), trigger: activeSheet) { _, newSheet in
-                    newSheet == .addMenu
-                }
             ProfileAvatarButton()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

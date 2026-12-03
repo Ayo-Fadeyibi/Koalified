@@ -30,7 +30,10 @@ struct NoClassView: View {
             ).padding(.bottom, 10)
             
             ScrollView {
-                UpcomingAssessments()
+                VStack(spacing: 10) {
+                    WeekAtAGlance().appearAnimation(order: 1)
+                    UpcomingAssessments()
+                }
             }.scrollIndicators(.hidden)
         }.containerStyling()
     

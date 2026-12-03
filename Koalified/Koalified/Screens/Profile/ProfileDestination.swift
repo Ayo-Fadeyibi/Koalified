@@ -64,7 +64,7 @@ struct ProfileRow: View {
             .padding()
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable(scale: 0.98))
     }
 }
 

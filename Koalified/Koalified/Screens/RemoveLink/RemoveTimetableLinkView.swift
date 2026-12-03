@@ -49,7 +49,6 @@ struct RemoveTimetableLinkView: View {
         } message: {
             Text("Your classes and marks stay. You can import your timetable again at any time.")
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
         .sheet(isPresented: $showImport, onDismiss: { savedLink = TimetableLinkStore.load() }) {
             ImportLinkSheet().sheetBorder()
         }
@@ -85,7 +84,7 @@ struct RemoveTimetableLinkView: View {
             Text("To remove your classes and marks too, use Delete semester data in your profile.")
                 .secondaryTextStyling()
 
-            PrimaryButton(title: "Delete", action: {showConfirm = true}, bgColor: Color.redFill)
+            PlainPrimaryButton(title: "Delete", action: {showConfirm = true}, colour: Color.redFill)
         }
     }
 
@@ -102,7 +101,7 @@ struct RemoveTimetableLinkView: View {
                     .secondaryTextStyling()
             }
 
-            PrimaryButton(title: "Import your timetable") {
+            PlainPrimaryButton(title: "Import your timetable") {
                 showImport = true
             }
         }

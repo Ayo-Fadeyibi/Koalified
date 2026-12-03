@@ -39,7 +39,16 @@ struct CelebrationView: View {
                     ripple(diameter: diameter, in: proxy.size, filled: screenFilled)
                 }
 
-                VStack(spacing: 8) {
+                VStack(spacing: 12) {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 34, weight: .bold))
+                        .frame(width: 80, height: 80)
+                        .background(Circle().fill(.white.opacity(0.2)))
+                        .overlay(Circle().strokeBorder(.white, lineWidth: Layout.borderWidth))
+                        .symbolEffect(.bounce, value: showText)
+                        .scaleEffect(showText || reduceMotion ? 1 : 0.9)
+                        .padding(.bottom, 8)
+                        .accessibilityHidden(true)
                     Text(title)
                         .font(.fredoka(.title2, .bold))
                         .multilineTextAlignment(.center)

@@ -36,7 +36,7 @@ struct PlainPillButton: View {
                         .strokeBorder(Color.inkBorder, lineWidth: 2)
                 )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
     }
 }
 

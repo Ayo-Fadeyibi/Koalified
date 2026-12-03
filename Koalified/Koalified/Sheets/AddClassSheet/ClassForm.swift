@@ -89,6 +89,7 @@ struct ClassForm: View {
                     Text("End time must be after the start time.")
                         .font(.fredoka(.body, .bold))
                         .foregroundStyle(Color.redFill)
+                        .transition(.opacity.combined(with: .offset(y: -4)))
                 }
 
                 Spacer()
@@ -97,6 +98,7 @@ struct ClassForm: View {
                 PlainPrimaryButton(title: "Add Class", action: onSave)
 
             }
+            .animation(.easeOut(duration: 0.2), value: isValid)
 
         }
     }

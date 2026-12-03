@@ -11,6 +11,9 @@ import SwiftUI
 struct GoalStopCard: View {
     let stop: GoalStop
 
+    @State private var barShown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -36,10 +39,14 @@ struct GoalStopCard: View {
                         .overlay(alignment: .leading) {
                             Capsule()
                                 .fill(Color.mintFill)
-                                .frame(width: proxy.size.width * min(max(progress, 0), 1))
+                                .frame(width: proxy.size.width * (barShown || reduceMotion ? min(max(progress, 0), 1) : 0))
                         }
                 }
                 .frame(height: 10)
+                .onAppear {
+                    guard !barShown else { return }
+                    withAnimation(.easeOut(duration: 0.7).delay(0.3)) { barShown = true }
+                }
             }
         }
         .padding(Layout.screenPadding)

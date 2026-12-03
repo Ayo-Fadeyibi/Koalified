@@ -1,6 +1,6 @@
 # Koalified
 
-A campus planner for UQ students: classes, courses and assessments, a deadline calendar, reminders, a Home Screen widget and a target-grade calculator. Built with SwiftUI and SwiftData. Everything stays on the device: no accounts, no backend. With help from coursemates
+A campus planner for UQ students: classes, courses and assessments, a timetable, reminders, Home Screen widgets, a target-grade calculator and a degree plan. Built with SwiftUI and SwiftData. Everything stays on the device: no accounts, no backend. With help from coursemates
 
 > Not an official UQ app. Grades and dates come from what the student enters or imports. The ECP and Blackboard are the source of truth.
 
@@ -12,19 +12,22 @@ A campus planner for UQ students: classes, courses and assessments, a deadline c
 *The Today agenda currently uses sample data until timetable import is wired in.*
 
 ## What works now
-- **Courses and assessments:** add, edit and view courses (code, title, term, colour) and their assessments (weight, due date), stored with SwiftData.
-- **Course detail:** marked and upcoming assessments, marked average.
-- **Calendar:** month grid with deadline and drop-date markers, plus a "Coming up" list for the selected day.
-- **Reminders:** local notifications the day before each unmarked assessment is due. A rolling window stays under iOS's limit of 64 pending notifications and refreshes whenever data changes or the app comes to the foreground.
-- **Widget:** a Home Screen widget reading the same database through an App Group, refreshed when data changes.
-- **Languages:** String Catalog with 8 languages (English, Simplified and Traditional Chinese, Hindi, Indonesian, Korean, Vietnamese, Japanese). Translations are machine-generated and need native review.
+- **Timetable import:** UQ `.ics` link (signed in inside the app) or file, matched across re-imports so nothing is duplicated.
+- **Today and Timetable:** next-class countdown, today's agenda, a next-7-days summary on free days, a weekly grid with a live "now" line and a day view, clash lanes, and walking directions in Apple Maps.
+- **Courses and assessments:** add, edit and view courses and their assessments (weight, hurdle, pass/fail, due date), the assessment wallet, and marks.
+- **Calculator:** target grades, what each mark needs, and a what-if planner.
+- **Degree plan:** import a UQ studies report on-device (mySI-net or a file), GPA analytics, semester tracker, goals, roadmap and planned courses.
+- **Reminders:** assessment reminders (1 to 50 days before) and class reminders (5 minutes to 2 hours before), set in Notifications. A rolling window stays under iOS's limit of 64 pending notifications.
+- **Privacy:** optional Face ID or passcode lock with a delay, an app-switcher cover, and reminders that show the course code only.
+- **My details:** a flip-card student profile and an optional private photo of the student card, kept on the phone only.
+- **Widgets:** next class, today's schedule, courses, assessments and important dates, reading the same database through an App Group.
+- **Languages:** String Catalog with 8 languages (English, Simplified and Traditional Chinese, Hindi, Indonesian, Korean, Vietnamese, Japanese). Every string in the app and widgets is translated, but all translations are machine-generated and need native review.
 - **Onboarding:** language choice, year of study and timetable help.
 
-## In progress
-- Timetable import from a UQ `.ics` file (parser, file picker, matching sessions across re-imports)
-- Today agenda and class reminders from real data
-- Calculator and degree plan on real data (screens built, logic not wired yet)
-- Settings, export and backup, widget previews
+## Not built yet
+- Export and backup of your data
+- Marks in widgets (so there is no "hide marks" setting yet)
+- Gamification: the koala mascot, focus timer and rank system were explored and removed from this version
 
 ## Tech
 SwiftUI, SwiftData, WidgetKit (shared App Group store), UserNotifications. iPhone only, designed at 393 pt wide. Designs are in Figma.

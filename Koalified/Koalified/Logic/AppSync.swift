@@ -15,7 +15,8 @@ enum AppSync {
     static func dataChanged(in context: ModelContext) {
         try? context.save()
         let courses = (try? context.fetch(FetchDescriptor<Course>())) ?? []
-        Task { await NotificationScheduler.reschedule(courses: courses) }
+        let sessions = (try? context.fetch(FetchDescriptor<ClassSession>())) ?? []
+        Task { await NotificationScheduler.reschedule(courses: courses, sessions: sessions) }
         WidgetCenter.shared.reloadAllTimelines()
     }
 }

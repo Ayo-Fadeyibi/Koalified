@@ -23,12 +23,13 @@ struct PlainPrimaryButton: View {
                 .foregroundStyle(textColour ?? Color.onMint)
                 .padding()
                 .frame(maxWidth: .infinity)
-                .background(colour ?? Color.mintFill, in: RoundedRectangle(cornerRadius: Layout.radiusLarge))
+                .background(colour ?? Color.mintFill, in: RoundedRectangle(cornerRadius: cornerRadius))
                 .overlay(
-                    RoundedRectangle(cornerRadius: Layout.radiusLarge)
+                    RoundedRectangle(cornerRadius: cornerRadius)
                         .strokeBorder(Color.inkBorder, lineWidth: 2)
                 )
         }
+        .buttonStyle(.pressable)
     }
 }
 

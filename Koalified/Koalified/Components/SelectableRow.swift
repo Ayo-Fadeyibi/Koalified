@@ -39,7 +39,7 @@ struct SelectableRow<Content: View>: View {
                 PlainCard { row }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
     }
 }
 

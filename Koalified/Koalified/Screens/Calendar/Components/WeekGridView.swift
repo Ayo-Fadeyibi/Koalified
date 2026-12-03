@@ -25,54 +25,17 @@ struct WeekGridView: View {
         TimetableWeek(sessions: sessions, anchor: anchor, isDayView: isDayView)
     }
 
-    private func shift(_ direction: Int) {
-        anchor = week.shiftedAnchor(by: direction)
-    }
     
     @State private var selectedSession: ClassSession?
-    
-    @State private var selectedDate: Date = .now
-    
-    @State private var path = NavigationPath()
     
     let options = ["Week", "Day"]
 
     // MARK: - Body
 
+    @Namespace private var dayNamespace
+
     var body: some View {
         VStack(spacing: 16) {
-            // Header: < Week 5 · 19–23 October >
-//            HStack {
-//                
-//                Button { shift(-1) } label: {
-//                    Image(systemName: "chevron.left")
-//                        .frame(width: 40, height: 40)
-//                        .neoBrutalist(backgroundColor: Color.cardSurface, cornerRadius: 10)
-//                }
-//
-//                Spacer()
-//                
-//                Text(verbatim: week.title)
-//                    .font(.fredoka(.headline, .bold))
-//                    
-//                
-//                Spacer()
-//                
-//                Button { shift(1) } label: {
-//                    Image(systemName: "chevron.right")
-//                        .frame(width: 40, height: 40)
-//                        .neoBrutalist(backgroundColor: Color.cardSurface, cornerRadius: 10)
-//                }
-//
-//            }
-//            .sensoryFeedback(.impact(weight: .light), trigger: anchor)
-//            .font(.body.weight(.bold))
-//            .foregroundStyle(Color.textPrimary)
-//            .buttonStyle(.plain)
-//            .padding(5)
-//            .background(Color.cardSurface)
-//            .plainStyling()
-
             // Mode label and switchd
             HStack {
                 
@@ -89,20 +52,28 @@ struct WeekGridView: View {
                     )
                 ).frame(width: 150)
             }
-            .sensoryFeedback(.impact(weight: .light), trigger: isDayView)
+            .sensoryFeedback(.selection, trigger: anchor) { old, new in
+                !TimetableWeek.calendar.isDate(old, inSameDayAs: new)
+            }
 
             if isDayView {
                 dayStrip
+                    .transition(.opacity.combined(with: .offset(y: -8)))
             }
 
             // Only the timetable (and whatever follows it) scrolls
             ScrollView {
                 VStack(spacing: 16) {
-                    if isDayView {
-                        dayTimeline
-                    } else {
-                        grid
+                    Group {
+                        if isDayView {
+                            dayTimeline
+                        } else {
+                            grid
+                        }
                     }
+                    .transition(.opacity)
+                    // A new week fades in rather than swapping instantly.
+                    .id(week.title)
 
                     // Lets the last item scroll clear of the tab bar
                     Color.clear.frame(height: 100)
@@ -110,8 +81,9 @@ struct WeekGridView: View {
             }
             .scrollIndicators(.hidden)
         }
+        .animation(.easeOut(duration: 0.2), value: isDayView)
+        .animation(.easeOut(duration: 0.2), value: week.title)
         // Wrapped in a stack so the details view's "Edit" toolbar button shows.
-        .sensoryFeedback(.impact(weight: .medium), trigger: selectedSession != nil) { _, isShown in isShown }
         .sheet(item: $selectedSession) { session in
             NavigationStack {
                 SessionDetailsView(session: session)
@@ -207,8 +179,30 @@ struct WeekGridView: View {
                     .frame(height: blockHeight(from: cluster.start, to: cluster.end))
                     .offset(y: cluster.start.timeIntervalSince(topOfGrid) / 3600 * hourHeight)
             }
+
+            if week.isToday(day) {
+                nowLine(topOfGrid: TimetableWeek.calendar.date(bySettingHour: week.hours.first ?? 9, minute: 0, second: 0, of: day) ?? day,
+                        hourCount: week.hours.count)
+            }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    /// A thin red line with a dot at the current time, across today's column. Hidden outside the grid's hours.
+    private func nowLine(topOfGrid: Date, hourCount: Int) -> some View {
+        TimelineView(.everyMinute) { context in
+            let y = context.date.timeIntervalSince(topOfGrid) / 3600 * hourHeight
+            if y >= 0, y <= CGFloat(hourCount) * hourHeight {
+                HStack(spacing: 0) {
+                    Circle().frame(width: 8, height: 8)
+                    Rectangle().frame(height: 2)
+                }
+                .foregroundStyle(Color.errorText)
+                .offset(x: -4, y: y - 4)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
+        }
     }
 
     // MARK: - Day view
@@ -221,7 +215,9 @@ struct WeekGridView: View {
             ForEach(week.weekDays, id: \.self) { day in
                 let isSelected = TimetableWeek.calendar.isDate(day, inSameDayAs: anchor)
 
-                Button { anchor = day } label: {
+                Button {
+                    withAnimation(.spring(duration: 0.35, bounce: 0.15)) { anchor = day }
+                } label: {
                     VStack(spacing: 4) {
                         Text(verbatim: day.formatted(.dateTime.weekday(.abbreviated)))
                             .font(.fredoka(.footnote))
@@ -237,10 +233,16 @@ struct WeekGridView: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
-                    .background(isSelected ? Color.tintMint : Color.clear, in: RoundedRectangle(cornerRadius: 14))
+                    .background {
+                        if isSelected {
+                            RoundedRectangle(cornerRadius: 14)
+                                .fill(Color.tintMint)
+                                .matchedGeometryEffect(id: "daySelection", in: dayNamespace)
+                        }
+                    }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.pressable)
             }
         }
     }
@@ -355,7 +357,7 @@ struct WeekGridView: View {
                                     sessionCard(item.session, isClash: cluster.laneCount > 1)
                                 }
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.pressable(scale: 0.98))
                             .frame(height: blockHeight(from: item.session.start, to: item.session.end))
                             .offset(y: item.session.start.timeIntervalSince(cluster.start) / 3600 * hourHeight)
                         }

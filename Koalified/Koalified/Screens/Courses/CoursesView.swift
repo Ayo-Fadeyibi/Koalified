@@ -59,9 +59,8 @@ struct CoursesView: View {
                 .ignoresSafeArea(edges: courses.isEmpty ? [] : .bottom)
                 .background(Color.screenBackground)
                 .sheet(isPresented: $showAddCourse) { AddCourseSheet(onSaved: { showAdded = true }).sheetBorder() }
-                .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
                 .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
-                .PopUp(isPresented: $showAdded, message: "Course added successfully", image: "circle-check", colour: Color.mintFill)
+                .PopUp(isPresented: $showAdded, message: "Course added", image: "circle-check", colour: Color.mintFill)
                 .toolbar(.hidden, for: .navigationBar)
                 .profileDestination()
                 .navigationDestination(for: Course.self) { course in

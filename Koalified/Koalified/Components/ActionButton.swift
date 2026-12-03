@@ -22,7 +22,7 @@ struct ActionButton: View {
                 .padding(.vertical, 10)
                 .neoBrutalist(backgroundColor: color ?? Color.cardSurface, cornerRadius: Layout.radiusSmall)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
     }
 }
 

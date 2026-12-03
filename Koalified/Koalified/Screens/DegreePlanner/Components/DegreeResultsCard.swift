@@ -20,6 +20,9 @@ struct DegreeResultsCard: View {
     private let degree = DegreeSettings()
 
     @State private var showDeleteConfirm = false
+    /// Bars grow from zero the first time the card appears.
+    @State private var barsShown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var targetGPA: Double { degree.targetGPA }
 
@@ -58,7 +61,7 @@ struct DegreeResultsCard: View {
                 }
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.pressable(scale: 0.98))
             .accessibilityHint("Opens your GPA analytics")
 
             CardDivider()
@@ -123,7 +126,7 @@ struct DegreeResultsCard: View {
     private var semesterBars: some View {
         Chart {
             ForEach(report.gpaBySemester) { point in
-                BarMark(x: .value("Semester", shortLabel(point)), y: .value("GPA", point.gpa), width: .ratio(0.6))
+                BarMark(x: .value("Semester", shortLabel(point)), y: .value("GPA", barsShown || reduceMotion ? point.gpa : 0), width: .ratio(0.6))
                     .foregroundStyle(point.gpa >= targetGPA ? Color.mintFill : Color.tintAmber)
                     .clipShape(UnevenRoundedRectangle(topLeadingRadius: 6, topTrailingRadius: 6))
                     .annotation(position: .top) {
@@ -148,6 +151,10 @@ struct DegreeResultsCard: View {
             }
         }
         .frame(height: 100)
+        .onAppear {
+            guard !barsShown else { return }
+            withAnimation(.spring(duration: 0.7, bounce: 0.1).delay(0.3)) { barsShown = true }
+        }
     }
 
     /// "S1 '24", "Sum '25".

@@ -33,7 +33,7 @@ struct PillButton: View {
             .padding(.vertical, verticalPadding)
             .neoBrutalist(backgroundColor: bgColor, cornerRadius: 20, shadowOffset: shadowOffset)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable)
     }
 }
 

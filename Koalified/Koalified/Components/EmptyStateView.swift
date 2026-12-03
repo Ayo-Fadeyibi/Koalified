@@ -84,7 +84,6 @@ struct EmptyStateView<Content: View>: View {
                             primaryActionTrigger1.toggle()
                             primaryAction1()
                         }, cornerRadius: 30)
-                        .sensoryFeedback(.impact(weight: .light), trigger: primaryActionTrigger1)
                     }
                     if let secondaryTitle, let secondaryAction {
                         SecondaryButton(title: secondaryTitle, action: secondaryAction)

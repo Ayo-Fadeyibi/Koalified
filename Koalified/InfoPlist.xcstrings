@@ -108,6 +108,60 @@
           }
         }
       }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Privacy - Face ID Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Koalified uses Face ID to keep your marks and GPA private."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified 使用 Face ID 来保护你的成绩和 GPA 隐私。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified 使用 Face ID 來保護你的成績和 GPA 隱私。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified は Face ID を使って、点数と GPA を非公開に保ちます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified는 Face ID를 사용해 점수와 GPA를 비공개로 보호해요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified dùng Face ID để giữ riêng tư điểm và GPA của bạn."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified menggunakan Face ID untuk menjaga nilai dan IPK-mu tetap privat."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified आपके मार्क्स और GPA को निजी रखने के लिए Face ID इस्तेमाल करता है।"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

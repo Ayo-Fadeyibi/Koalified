@@ -22,10 +22,7 @@ struct CoursesHeader: View {
             
             HeaderAddButton(accessibilityLabel: "Add a course") {
                 showAddCourse = true
-            }.sensoryFeedback(.impact(weight: .medium), trigger: showAddCourse) { _, newValue in
-                newValue
-            }
-    
+            }    
             
             ProfileAvatarButton()
            

@@ -25,6 +25,7 @@ struct PrimaryButton: View {
                 .frame(maxWidth: .infinity)
                 .boxStyling(bgColor: bgColor, cRadius: cornerRadius, sColor: Color.textSecondary, lWidth: 1.5)
         }
+        .buttonStyle(.pressable)
     }
 }
 

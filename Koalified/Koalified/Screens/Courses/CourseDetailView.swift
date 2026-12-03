@@ -72,31 +72,28 @@ struct CourseDetailView: View {
                     .accessibilityHidden(!headerScrolledAway)
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: showAddAssessment)
         .sheet(isPresented: $showAddAssessment) {
             AddAssessmentSheet(onAdded: {onAddedAssessment = true}, currentCourse: course)
                 .sheetBorder()
 
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: editingAssessment != nil) { _, isShown in isShown }
         .sheet(item: $editingAssessment) { item in
             AddAssessmentSheet(onAdded: { onEditedAssessment = true }, currentCourse: course, assessment: item)
                 .sheetBorder()
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showAddClass) { _, isShown in isShown }
         .sheet(isPresented: $showAddClass) {
             AddClassSheet(onAdded: {onAddedAClass = true})
                 .sheetBorder()
             
         }
-        .PopUp(isPresented: $onAddedAssessment, message: "Assessment Added successfully", image: "circle-check", colour: Color.mintFill, feedback: .success)
-        .PopUp(isPresented: $onEditedAssessment, message: "Assessment updated successfully", image: "circle-check", colour: Color.mintFill, feedback: .success)
-        .PopUp(isPresented: $onAddedAClass, message: "Class Added successfully", image: "circle-check", colour: Color.mintFill, feedback: .success)
-        .PopUp(isPresented: $onEditCourse, message: "Course edited successfully", image: "circle-check", colour: Color.mintFill, feedback: .success)
+        .PopUp(isPresented: $onAddedAssessment, message: "Assessment Added", image: "circle-check", colour: Color.mintFill, feedback: .success)
+        .PopUp(isPresented: $onEditedAssessment, message: "Assessment updated", image: "circle-check", colour: Color.mintFill, feedback: .success)
+        .PopUp(isPresented: $onAddedAClass, message: "Class Added", image: "circle-check", colour: Color.mintFill, feedback: .success)
+        .PopUp(isPresented: $onEditCourse, message: "Course edited", image: "circle-check", colour: Color.mintFill, feedback: .success)
         .addMarkPopup(item: $markingItem, onSaved: { onAddedMark = true })
         .PopUp(isPresented: $onAddedMark, message: isMarkingPassFail
-                    ? (isEditingMark ? "Result updated successfully" : "Result added successfully")
-                    : (isEditingMark ? "Mark updated successfully" : "Mark added successfully"), image: "circle-check", colour: Color.mintFill, feedback: .success)
+                    ? (isEditingMark ? "Result updated" : "Result added")
+                    : (isEditingMark ? "Mark updated" : "Mark added"), image: "circle-check", colour: Color.mintFill, feedback: .success)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
@@ -140,7 +137,6 @@ struct CourseDetailView: View {
         } message: {
             Text("This also deletes its \(course.sessions.count) classes and \(course.assessments.count) assessments, including any marks you've entered. This can't be undone.")
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showEditCourse) { _, isShown in isShown }
         .sheet(isPresented: $showEditCourse) {
             AddCourseSheet(course: course, onSaved: {onEditCourse = true})
                 .sheetBorder()

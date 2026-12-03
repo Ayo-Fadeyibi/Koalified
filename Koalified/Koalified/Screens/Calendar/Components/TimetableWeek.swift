@@ -82,12 +82,6 @@ struct TimetableWeek {
         return teachingWeek.map { "Week \($0) · \(range)" } ?? range
     }
 
-    // The anchor moved one day (day view) or one week (week view) forwards or backwards.
-    func shiftedAnchor(by direction: Int) -> Date {
-        let component: Calendar.Component = isDayView ? .day : .weekOfYear
-        return calendar.date(byAdding: component, value: direction, to: anchor) ?? anchor
-    }
-
     func isToday(_ day: Date) -> Bool {
         calendar.isDateInToday(day)
     }

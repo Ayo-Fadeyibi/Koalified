@@ -42,7 +42,6 @@ struct GoalContent: View {
             Button("Delete", role: .destructive) { deleteGoal() }
             Button("Cancel", role: .cancel) { }
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showEdit) { _, isShown in isShown }
         .sheet(isPresented: $showEdit) {
             EditGoalSheet(kind: kind) { showUpdated = true }
                 .sheetBorder()

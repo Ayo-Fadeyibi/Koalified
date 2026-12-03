@@ -133,6 +133,7 @@ struct AssessmentForm: View {
                 }
             }
             .textFieldStyling(isFocused: isWeightFocused)
+            .numberPadFocus(isWeightFocused)
 
             weightHint
         }
@@ -167,6 +168,7 @@ struct AssessmentForm: View {
                         }
                     }
                     .textFieldStyling(isFocused: isHurdleFocused)
+                    .numberPadFocus(isHurdleFocused)
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }

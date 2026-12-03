@@ -69,13 +69,17 @@ struct DegreeProgressBar: View {
     let progress: Double
     var marker: Double? = nil
 
+    /// Fills from empty the first time the bar appears.
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
                 Rectangle().fill(Color.textSecondary.opacity(0.18))
                 Rectangle()
                     .fill(Color.mintFill)
-                    .frame(width: proxy.size.width * min(max(progress, 0), 1))
+                    .frame(width: proxy.size.width * (shown || reduceMotion ? min(max(progress, 0), 1) : 0))
                 if let marker {
                     Rectangle()
                         .fill(Color.inkBorder)
@@ -87,6 +91,11 @@ struct DegreeProgressBar: View {
         .frame(height: 14)
         .clipShape(RoundedRectangle(cornerRadius: 7))
         .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(Color.inkBorder, lineWidth: 2))
+        .onAppear {
+            guard !shown else { return }
+            withAnimation(.easeOut(duration: 0.7).delay(0.2)) { shown = true }
+        }
+        .animation(.easeOut(duration: 0.4), value: progress)
         .accessibilityElement()
         .accessibilityValue(Text(progress, format: .percent.precision(.fractionLength(0))))
     }

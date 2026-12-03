@@ -6,13 +6,29 @@
 //
 
 import SwiftUI
+import SwiftData
+import UserNotifications
 
 struct NotificationSettingsView: View {
     
-    @State private var isToggleAssessmentReminder = false
-    @State private var selectedNumber = 5
-    @State private var isToggleClassReminder = false
-    @State private var selectedClassNumber = 5
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+
+    @AppStorage(AppSettings.Key.assessmentReminders) private var isToggleAssessmentReminder = true
+    @AppStorage(AppSettings.Key.assessmentReminderDays) private var selectedNumber = 1
+    @AppStorage(AppSettings.Key.classReminders) private var isToggleClassReminder = false
+    @AppStorage(AppSettings.Key.classReminderMinutes) private var selectedClassMinutes = 15
+
+    /// True once the user has said no to notifications in iOS Settings, so the toggles can't deliver anything.
+    @State private var permissionDenied = false
+
+    private let classLeadOptions = [5, 10, 15, 30, 45, 60, 90, 120]
+
+    /// "15 min", "1 hr", "1 hr 30 min".
+    private func leadLabel(_ minutes: Int) -> String {
+        Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+    }
     
     var body: some View {
         
@@ -34,6 +50,20 @@ struct NotificationSettingsView: View {
                     }
                     .appearAnimation(order: 0)
                     
+                    if permissionDenied {
+                        PlainCard(bgColor: Color.tintAmber) {
+                            Text("Notifications are off for Koalified")
+                                .font(.fredoka(.headline, .bold))
+                                .foregroundStyle(Color.textPrimary)
+                            Text("Turn them on in Settings to get reminders.")
+                                .secondaryTextStyling()
+                            PlainPillButton(title: "Open Settings", horizontalPadding: 14, verticalPadding: 8) {
+                                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                            }
+                        }
+                        .transition(.opacity.combined(with: .offset(y: -6)))
+                    }
+
                     PlainCard {
                         Text("Controls")
                             .font(.fredoka(.title3, .bold))
@@ -49,7 +79,7 @@ struct NotificationSettingsView: View {
                         // Only offer a lead time while the matching reminder is on
                         if isToggleAssessmentReminder {
                             HStack {
-                                Text("Default reminder (days)")
+                                Text("Remind me (days before)")
                                     .font(.fredoka(.body, .bold))
                                     .foregroundStyle(Color.textPrimary)
                                 
@@ -76,14 +106,14 @@ struct NotificationSettingsView: View {
                         
                         if isToggleClassReminder {
                             HStack {
-                                Text("Before class (hours)")
+                                Text("Before class")
                                     .font(.fredoka(.body, .bold))
                                     .foregroundStyle(Color.textPrimary)
                                 
                                 Spacer()
                                 
-                                FloatingDropdown(options: Array(1...50), selection: $selectedClassNumber, optionLabel: { String($0) })
-                                    .frame(width: 90)
+                                FloatingDropdown(options: classLeadOptions, selection: $selectedClassMinutes, optionLabel: { leadLabel($0) })
+                                    .frame(width: 130)
                             }
                             // The dropdown carries its own padding, so trim the row's to match the toggle rows' height
                             .padding(.horizontal)
@@ -108,7 +138,33 @@ struct NotificationSettingsView: View {
             .scrollIndicators(.hidden)
             
         }.mainContainerStyling()
+            .task { await refreshPermission() }
+            // Coming back from iOS Settings: the answer may have changed.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { Task { await refreshPermission() } }
+            }
+            // Turning a reminder on asks for permission the first time; any change rebuilds the schedule.
+            .onChange(of: isToggleAssessmentReminder) { _, isOn in settingChanged(askingPermission: isOn) }
+            .onChange(of: isToggleClassReminder) { _, isOn in settingChanged(askingPermission: isOn) }
+            .onChange(of: selectedNumber) { settingChanged() }
+            .onChange(of: selectedClassMinutes) { settingChanged() }
+            .animation(.easeOut(duration: 0.2), value: permissionDenied)
         
+    }
+}
+
+extension NotificationSettingsView {
+    private func refreshPermission() async {
+        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        permissionDenied = status == .denied
+    }
+
+    private func settingChanged(askingPermission: Bool = false) {
+        Task {
+            if askingPermission { _ = await NotificationScheduler.requestPermissionIfNeeded() }
+            await refreshPermission()
+            AppSync.dataChanged(in: modelContext)
+        }
     }
 }
 

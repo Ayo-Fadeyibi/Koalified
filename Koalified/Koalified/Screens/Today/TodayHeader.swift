@@ -28,9 +28,6 @@ struct TodayHeader: View {
                 
                 HStack {
                     HeaderAddButton { activeSheet = .addMenu }
-                        .sensoryFeedback(.impact(weight: .medium), trigger: activeSheet) { _, newSheet in
-                            newSheet == .addMenu
-                        }
 
                     ProfileAvatarButton()
                 }

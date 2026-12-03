@@ -229,7 +229,7 @@ struct UserDetailsForm: View {
                 graduationDate = savedGraduationDate
             }
         }
-        .PopUp(isPresented: $showAdded, message: "Details added successfully", image: "circle-check", colour: Color.mintFill)
+        .PopUp(isPresented: $showAdded, message: "Details added", image: "circle-check", colour: Color.mintFill)
     }
     
     

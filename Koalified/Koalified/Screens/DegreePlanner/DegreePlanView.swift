@@ -81,7 +81,7 @@ struct DegreePlanView: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable(scale: 0.98))
     }
 
     // MARK: - Goal
@@ -105,7 +105,7 @@ struct DegreePlanView: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable(scale: 0.98))
     }
 
     /// "Your goals" with a + to add the kind of goal that hasn't been set yet. Hidden once both are set.
@@ -123,7 +123,7 @@ struct DegreePlanView: View {
                         .overlay(Circle().strokeBorder(Color.inkBorder, lineWidth: 2))
                         .contentShape(Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.pressable)
                 .accessibilityLabel("Add a goal")
             }
         }
@@ -170,7 +170,7 @@ private struct GoalOptionCard: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.pressable(scale: 0.98))
     }
 }
 

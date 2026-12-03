@@ -17,6 +17,7 @@ private struct AddMenuSheets: ViewModifier {
     @Binding var activeSheet: ActiveSheet?
     @State private var pendingSheet: ActiveSheet?
     @State private var showAddedPopup = false
+    @State private var showDeadlineAdded = false
 
     func body(content: Content) -> some View {
         content
@@ -40,7 +41,8 @@ private struct AddMenuSheets: ViewModifier {
                         .sheetBorder()
 
                 case .addDeadline:
-                    Text("Add deadline")
+                    AddAssessmentSheet(onAdded: { showDeadlineAdded = true })
+                        .sheetBorder()
 
                 case .addWidget:
                     WidgetGuideView(onDone: { activeSheet = nil })
@@ -49,6 +51,7 @@ private struct AddMenuSheets: ViewModifier {
                 }
             }
             .PopUp(isPresented: $showAddedPopup, message: "Class added", image: "circle-check", colour: .accent)
+            .PopUp(isPresented: $showDeadlineAdded, message: "Deadline added", image: "circle-check", colour: .accent)
     }
 
     // Closes the add menu and opens `sheet` after it.

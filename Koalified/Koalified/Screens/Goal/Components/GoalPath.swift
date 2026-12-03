@@ -14,16 +14,26 @@ struct GoalPath<Finish: View>: View {
 
     private let nodeSize: CGFloat = 60
 
+    /// Flips on first appearance so the connecting lines draw in after the stops arrive.
+    @State private var linesDrawn = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         VStack(spacing: 28) {
             ForEach(Array(stops.enumerated()), id: \.element.id) { index, stop in
                 row(stop, index: index)
+                    .appearAnimation(order: index)
             }
 
             finish
                 .frame(maxWidth: 300)
                 .anchorPreference(key: NodeAnchors.self, value: .bounds) { [stops.count: $0] }
                 .padding(.top, 8)
+                .appearAnimation(order: stops.count)
+        }
+        .onAppear {
+            guard !linesDrawn else { return }
+            linesDrawn = true
         }
         .backgroundPreferenceValue(NodeAnchors.self) { anchors in
             GeometryReader { proxy in
@@ -58,9 +68,11 @@ struct GoalPath<Finish: View>: View {
                                       control1: CGPoint(x: start.x, y: start.y + 40),
                                       control2: CGPoint(x: end.x, y: end.y - 40))
                     }
+                    .trim(from: 0, to: linesDrawn || reduceMotion ? 1 : 0)
                     .stroke(Color.inkBorder,
                             style: StrokeStyle(lineWidth: 3, lineCap: .round,
                                                dash: stops[index].isDone ? [] : [10, 8]))
+                    .animation(.easeOut(duration: 0.5).delay(0.15 + Double(index) * 0.08), value: linesDrawn)
                 }
             }
         }

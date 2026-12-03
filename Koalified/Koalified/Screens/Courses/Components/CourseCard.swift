@@ -70,9 +70,8 @@ struct CourseCard: View {
                                 .frame(width: 40, height: 40)
                                 .background(ink.opacity(0.15), in: RoundedRectangle(cornerRadius: 10))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.pressable)
                         .accessibilityLabel(isOpen ? Text("Hide assessments") : Text("Show assessments"))
-                        .sensoryFeedback(.impact(weight: .light), trigger: isOpen)
                     }
                 }
 

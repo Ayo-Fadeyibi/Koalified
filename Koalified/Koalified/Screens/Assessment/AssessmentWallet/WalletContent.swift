@@ -42,6 +42,9 @@ struct WalletContent: View {
     @State private var isCardOpen = false
     // Whether the add-assessment sheet is showing.
     @State private var isAdding = false
+    /// Confirmations shown after the add or edit sheet closes.
+    @State private var showAdded = false
+    @State private var showUpdated = false
     // The assessment open in the edit sheet.
     @State private var editing: AssessmentItem?
     // The assessment shown in the add-mark pop-up.
@@ -131,7 +134,6 @@ struct WalletContent: View {
                     .zIndex(2)
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: presented?.id)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -146,16 +148,16 @@ struct WalletContent: View {
                 .disabled(presented != nil)
             }
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: isAdding) { _, isShown in isShown }
         .sheet(isPresented: $isAdding) {
-            AddAssessmentSheet(onAdded: {})
+            AddAssessmentSheet(onAdded: { showAdded = true })
                 .sheetBorder()
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: editing != nil) { _, isShown in isShown }
         .sheet(item: $editing) { item in
-            AddAssessmentSheet(onAdded: {}, assessment: item)
+            AddAssessmentSheet(onAdded: { showUpdated = true }, assessment: item)
                 .sheetBorder()
         }
+        .PopUp(isPresented: $showAdded, message: "Assessment added", image: "circle-check", colour: Color.mintFill, feedback: .success)
+        .PopUp(isPresented: $showUpdated, message: "Assessment updated", image: "circle-check", colour: Color.mintFill, feedback: .success)
         .addMarkPopup(item: $marking)
         .confirmationDialog(
             "Are you sure you want to delete this?",

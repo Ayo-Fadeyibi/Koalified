@@ -17,6 +17,8 @@ struct ComicPanel: Identifiable {
 
 struct OnboardingComicView: View {
     @State private var pageNumber = 0
+    /// Counts button taps so each one gives a small haptic.
+    @State private var buttonTaps = 0
     @Environment(\.dismiss) private var dismiss
     
     var finishTitle: LocalizedStringKey = "Done"
@@ -47,7 +49,8 @@ struct OnboardingComicView: View {
                 .padding(.bottom, 24)
             
     
-                PrimaryButton(title: pageNumber == panels.count - 1 ? finishTitle : "Next"){
+                PlainPrimaryButton(title: pageNumber == panels.count - 1 ? finishTitle : "Next"){
+                    buttonTaps += 1
                     if pageNumber < panels.count - 1 {
                         withAnimation {pageNumber += 1 }
                     } else {
@@ -55,6 +58,7 @@ struct OnboardingComicView: View {
                     }
                 }.padding(.horizontal)
                 .padding(.bottom, 48)
+                .sensoryFeedback(.impact(weight: .light), trigger: buttonTaps)
             
         }
         .background(Color.screenBackground.ignoresSafeArea())

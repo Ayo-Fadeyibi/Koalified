@@ -60,9 +60,6 @@ struct ProfileContentView: View {
                             .secondaryTextStyling()
                         
                         PlainPrimaryButton(title: "Import again"){showImport = true}
-                            .sensoryFeedback(.impact(weight: .light), trigger: showImport) { _, newValue in
-                                newValue 
-                            }
                     }
                     
                 }.padding(.bottom, 20)

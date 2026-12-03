@@ -6,16 +6,22 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// Privacy & security, pushed from the Profile tab: app lock and what shows while the phone is locked.
-/// UI only for now; the toggles and lock delay are local state until they're wired up.
+/// Settings are saved with `@AppStorage`; `AppLock` and `NotificationScheduler` read them.
 struct PrivacySecurity: View {
 
-    @State private var isFaceIDLockOn = true
-    @State private var lockDelay: LockDelay = .oneMinute
-    @State private var hidesWidgetMarks = true
-    @State private var hidesNotificationDetails = false
-    @State private var blursInAppSwitcher = true
+    @Environment(\.modelContext) private var modelContext
+
+    @AppStorage(AppSettings.Key.faceIDLock) private var isFaceIDLockOn = false
+    @AppStorage(AppSettings.Key.lockDelay) private var lockDelay: LockDelay = .oneMinute
+    @AppStorage(AppSettings.Key.hideNotificationDetails) private var hidesNotificationDetails = false
+    @AppStorage(AppSettings.Key.blurInAppSwitcher) private var blursInAppSwitcher = true
+
+    /// Turns the lock on only after one successful Face ID or passcode check, so it can't lock the user out.
+    @State private var isCheckingLock = false
+    @State private var showLockUnavailable = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -33,6 +39,25 @@ struct PrivacySecurity: View {
             .scrollIndicators(.hidden)
         }
         .mainContainerStyling()
+        // Reminders already scheduled need rewriting when the details setting changes.
+        .onChange(of: hidesNotificationDetails) { AppSync.dataChanged(in: modelContext) }
+        .onChange(of: isFaceIDLockOn) { _, isOn in
+            guard isOn, !isCheckingLock else { return }
+            isCheckingLock = true
+            Task {
+                let ok = await AppLock().authenticate(reason: String(localized: "Turn on the Koalified lock"))
+                if !ok {
+                    isFaceIDLockOn = false
+                    showLockUnavailable = true
+                }
+                isCheckingLock = false
+            }
+        }
+        .alert("Couldn't turn on the lock", isPresented: $showLockUnavailable) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Set up Face ID or a passcode in iOS Settings, then try again.")
+        }
     }
 
     // MARK: - App lock
@@ -68,12 +93,6 @@ struct PrivacySecurity: View {
     private var lockedPhoneCard: some View {
         PlainCard {
             sectionLabel("When your phone is locked")
-
-            SettingToggle(title: "Hide marks in widgets",
-                          message: "Show \"3 assessments due\" instead of grades.",
-                          isOn: $hidesWidgetMarks)
-
-            Divider()
 
             SettingToggle(title: "Hide details in notifications",
                           message: "Reminders show the course code only.",
@@ -111,10 +130,19 @@ struct PrivacySecurity: View {
 }
 
 /// How long the app can be in the background before Face ID is asked for again.
-enum LockDelay: CaseIterable, Identifiable {
+enum LockDelay: String, CaseIterable, Identifiable {
     case instantly, oneMinute, fiveMinutes
 
     var id: Self { self }
+
+    /// Seconds in the background before the lock comes back.
+    var seconds: TimeInterval {
+        switch self {
+        case .instantly: 0
+        case .oneMinute: 60
+        case .fiveMinutes: 300
+        }
+    }
 
     var title: LocalizedStringKey {
         switch self {

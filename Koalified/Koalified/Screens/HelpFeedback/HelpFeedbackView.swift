@@ -35,7 +35,6 @@ struct HelpFeedbackView: View {
             .scrollIndicators(.hidden)
         }
         .mainContainerStyling()
-        .sensoryFeedback(.impact(weight: .medium), trigger: showImport) { _, isShown in isShown }
         .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
         .alert("Couldn't open Mail", isPresented: $showNoMailAlert) {
             Button("OK", role: .cancel) {}
@@ -67,7 +66,7 @@ struct HelpFeedbackView: View {
                 }
             }
 
-            PrimaryButton(title: "Paste link or choose file") { showImport = true }
+            PlainPrimaryButton(title: "Paste link or choose file") { showImport = true }
         }
     }
 
@@ -98,7 +97,7 @@ struct HelpFeedbackView: View {
             Text("Found a bug or have an idea? Send us a note. We read every message.")
                 .secondaryTextStyling()
 
-            PrimaryButton(title: "Send feedback") { sendFeedback() }
+            PlainPrimaryButton(title: "Send feedback") { sendFeedback() }
         }
     }
 

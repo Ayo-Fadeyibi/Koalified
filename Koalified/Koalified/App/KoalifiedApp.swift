@@ -7,6 +7,7 @@ import SwiftData
     @AppStorage("hasOnboarded") private var hasOnboarded = false
     @AppStorage("appColorScheme") private var appColorScheme: AppColorScheme = .system
     @State private var showSplash = true
+    @State private var appLock = AppLock()
 
     init() {
         // Use Fredoka in tab bar labels, segmented pickers and navigation titles.
@@ -37,7 +38,10 @@ import SwiftData
                 if phase == .active {
                     AppSync.dataChanged(in: AppStore.container.mainContext)
                 }
+                appLock.scenePhaseChanged(to: phase)
             }
+            // Above everything, so the lock and the app-switcher cover hide the splash and onboarding too.
+            .overlay { AppLockOverlay(lock: appLock) }
             // On the container, not RootView, so the splash and onboarding follow the chosen theme too.
             .preferredColorScheme(appColorScheme.colorScheme)
             // Animate the swaps here, on the container. A bare withAnimation around an

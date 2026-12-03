@@ -9,11 +9,6 @@ import SwiftUI
 
 struct CalendarEmptyView: View {
     
-    /// Called when the user taps "Import timetable".
-    let onImport: () -> Void
-    /// Called when the user taps "Add a class manually".
-    let onAddManually: () -> Void
-    
     @State var openImportSheet = false
     @State var openAddClassSheet = false
     @State var onAdded = false
@@ -42,19 +37,17 @@ struct CalendarEmptyView: View {
         .padding(.top, Layout.screenPadding)
         .mainContainerStyling()
             .addMenuSheets($activeSheet)
-            .sensoryFeedback(.impact(weight: .medium), trigger: openImportSheet) { _, isShown in isShown }
             .sheet(isPresented: $openImportSheet) {
                 ImportLinkSheet().sheetBorder()
             }
-            .sensoryFeedback(.impact(weight: .medium), trigger: openAddClassSheet) { _, isShown in isShown }
             .sheet(isPresented: $openAddClassSheet) {
                 AddClassSheet(onAdded: {onAdded = true}).sheetBorder()
             }
-            .PopUp(isPresented: $onAdded, message: "Class Added successfully", image: "circle-check", colour: Color.mintFill, feedback: .success)
+            .PopUp(isPresented: $onAdded, message: "Class Added", image: "circle-check", colour: Color.mintFill, feedback: .success)
         
     }
 }
 
 #Preview {
-    CalendarEmptyView(onImport: {}, onAddManually: {})
+    CalendarEmptyView()
 }

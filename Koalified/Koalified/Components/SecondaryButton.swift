@@ -29,7 +29,7 @@ struct SecondaryButton: View {
             }.frame(maxWidth: .infinity)
                 .padding(20)
                 .plainStyling()
-        }.buttonStyle(.plain)
+        }.buttonStyle(.pressable)
     }
 }
 

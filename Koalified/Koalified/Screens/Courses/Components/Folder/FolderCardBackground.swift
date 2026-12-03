@@ -137,7 +137,6 @@ struct FolderCardBackground<Content: View>: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isOpen ? Text("Close folder") : Text("Open folder"))
-                .sensoryFeedback(.impact(weight: .light), trigger: isOpen)
             }
             HStack(alignment: .lastTextBaseline) {
                 Text(verbatim: "0").font(.fredoka(.title, .bold))

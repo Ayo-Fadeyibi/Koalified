@@ -58,7 +58,8 @@ struct SessionDetailsView: View {
                         Spacer()
 
                         if let typeLabel = session?.type.label {
-                            PillButton(title: typeLabel, bgColor: Color.mintFill) {}
+                            // A label, not a button: it only names the kind of class, so it shouldn't look tappable.
+                            PlainPill(title: typeLabel, bgColor: Color.mintFill)
                         }
                     }
 
@@ -120,12 +121,11 @@ struct SessionDetailsView: View {
             }
             Button("Cancel", role: .cancel) { }
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: showEditCourse) { _, isShown in isShown }
         .sheet(isPresented: $showEditCourse) {
             EditClassSheet(selectedSession: session){showUpdatedMessage = true}
                 .sheetBorder()
         }
-        .PopUp(isPresented: $showUpdatedMessage, message: "Class updated successfully", image: "circle-check", colour: Color.mintFill, feedback: .success)
+        .PopUp(isPresented: $showUpdatedMessage, message: "Class updated", image: "circle-check", colour: Color.mintFill, feedback: .success)
         
     }
     
