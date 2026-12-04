@@ -10,7 +10,7 @@ import SwiftUI
 struct WalletHeader: View {
     var body: some View {
         HStack {
-            Text("Assessment Wallet")
+            Text("Assessment Card")
                 .font(.fredoka(.title2, .bold))
                 .foregroundStyle(Color.textPrimary)
         }

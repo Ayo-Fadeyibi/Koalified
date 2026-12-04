@@ -5560,6 +5560,9 @@
         }
       }
     },
+    "Assessment Card" : {
+
+    },
     "Assessment reminders" : {
       "localizations" : {
         "hi" : {
@@ -5699,6 +5702,7 @@
       }
     },
     "Assessment Wallet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "hi" : {
           "stringUnit" : {
