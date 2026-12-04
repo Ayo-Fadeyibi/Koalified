@@ -92,8 +92,8 @@ struct SemesterTrackerView: View {
     private func detail(for course: Course) -> String {
         var parts: [String] = []
         if let average = course.averageSoFar {
-            parts.append(String(localized: "Avg \(Int(average.rounded()))%"))
-            parts.append(String(localized: "\(course.percentMarked)% marked"))
+            parts.append(String(localized: "Avg \(percentText(average))"))
+            parts.append(String(localized: "\(percentText(Double(course.percentMarked))) marked"))
         } else {
             parts.append(String(localized: "No marks yet"))
         }
@@ -106,7 +106,7 @@ struct SemesterTrackerView: View {
             DegreeChip(title: "On track")
                 .textCase(.uppercase)
         } else if let needed = course.requiredPercent(for: targetGrade) {
-            DegreeChip(title: "Needs \(Int(needed.rounded(.up)))%", bgColor: Color.tintAmber)
+            DegreeChip(title: "Needs \(percentText(needed.rounded(.up)))", bgColor: Color.tintAmber)
                 .textCase(.uppercase)
         } else if course.averageSoFar != nil {
             DegreeChip(title: "Out of reach", bgColor: Color.tintPink)

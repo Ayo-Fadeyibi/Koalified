@@ -167,7 +167,7 @@ struct AssessmentsContentView: View {
     // Takes the place of the add button once the weights reach 100%.
     private var fullNote: some View {
         Label {
-            Text("Your assessments add up to 100%. Edit or delete one to add another.")
+            Text("Your assessments add up to \(percentText(100)). Edit or delete one to add another.")
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: "checkmark.seal.fill")

@@ -68,7 +68,7 @@ enum NotificationScheduler {
                         ? course.courseCode
                         : item.isPassFail
                             ? "\(course.courseCode) · pass/fail"
-                            : "\(course.courseCode) · \(item.weight.formatted(.number.precision(.fractionLength(0...1))))% of your grade"
+                            : "\(course.courseCode) · \(percentText(item.weight, maxDecimals: 1)) of your grade"
                 ))
             }
         }

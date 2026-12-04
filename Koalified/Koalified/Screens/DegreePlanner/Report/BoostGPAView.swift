@@ -23,7 +23,7 @@ struct BoostGPAView: View {
 
             TipCard(number: 1,
                     title: "Start big assessments early",
-                    message: "Tasks worth 30% or more move your grade the most. Plan them first.",
+                    message: "Tasks worth \(percentText(30)) or more move your grade the most. Plan them first.",
                     tag: "High impact")
                 .appearAnimation(order: 1)
 

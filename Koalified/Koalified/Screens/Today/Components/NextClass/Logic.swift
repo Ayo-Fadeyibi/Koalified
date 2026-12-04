@@ -122,3 +122,9 @@ func dueLabel(for date: Date, now: Date = .now) -> String{
         return "\(daysLeft) days left"
     }
 }
+
+/// A percentage (0–100) written the way the user's language does it, e.g. "30%" or "30 %".
+/// Use this instead of adding a "%" by hand.
+func percentText(_ percent: Double, maxDecimals: Int = 0) -> String {
+    (percent / 100).formatted(.percent.precision(.fractionLength(0...maxDecimals)))
+}

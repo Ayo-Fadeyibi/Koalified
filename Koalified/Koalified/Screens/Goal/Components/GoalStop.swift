@@ -57,12 +57,12 @@ extension GoalStop {
         if let grade, grade >= target {
             chip = "On track"
             colour = .tintMint
-            neededLine = needed.map { String(localized: "Target \(target) · need \(Int($0.rounded(.up)))% on the rest") }
+            neededLine = needed.map { String(localized: "Target \(target) · need \(percentText($0.rounded(.up))) on the rest") }
                 ?? String(localized: "Target \(target) · locked in")
         } else if let needed {
             chip = grade == nil ? "Not started" : "A stretch"
             colour = grade == nil ? .cardSurface : .tintAmber
-            neededLine = String(localized: "Target \(target) · need \(Int(needed.rounded(.up)))% on the rest")
+            neededLine = String(localized: "Target \(target) · need \(percentText(needed.rounded(.up))) on the rest")
         } else {
             chip = "Out of reach"
             colour = .tintPink
@@ -101,7 +101,7 @@ extension GoalStop {
             chipColour: colour,
             lines: [live.map { String(localized: "Live GPA \($0.formatted(.number.precision(.fractionLength(1))))") }
                         ?? String(localized: "No marks yet"),
-                    String(localized: "\(averageMarked)% marked")],
+                    String(localized: "\(percentText(Double(averageMarked))) marked")],
             progress: Double(averageMarked) / 100,
             node: .text(live?.formatted(.number.precision(.fractionLength(1))) ?? "–"),
             nodeColour: colour)

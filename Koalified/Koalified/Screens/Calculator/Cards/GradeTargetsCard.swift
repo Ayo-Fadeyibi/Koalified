@@ -29,7 +29,7 @@ struct GradeTargetsCard: View {
         PlainCard {
             CardHeading("GRADE TARGETS")
             Text(remainingWeight > 0
-                 ? "What you need on the \(remainingWeight)% still to be marked."
+                 ? "What you need on the \(percentText(Double(remainingWeight))) still to be marked."
                  : "Everything has been marked.")
                 .secondaryTextStyling()
 

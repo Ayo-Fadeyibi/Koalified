@@ -102,10 +102,10 @@ struct ReportGoalView: View {
                     .foregroundStyle(Color.textPrimary)
 
                 if let nextCutoff, targetGPA > Double(grade) {
-                    Text("That is \(Int(cutoff))% or more in every course, with about half at \(Int(nextCutoff))% or more.")
+                    Text("That is \(percentText(cutoff)) or more in every course, with about half at \(percentText(nextCutoff)) or more.")
                         .secondaryTextStyling()
                 } else {
-                    Text("That is \(Int(cutoff))% or more in most courses.")
+                    Text("That is \(percentText(cutoff)) or more in most courses.")
                         .secondaryTextStyling()
                 }
             }

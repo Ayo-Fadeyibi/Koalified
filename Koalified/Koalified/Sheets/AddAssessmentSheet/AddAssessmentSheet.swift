@@ -281,7 +281,7 @@ struct AddAssessmentSheet: View {
         let available = selectedCourse.unassignedWeight(excluding: assessment)
         guard weight <= available + 0.001 else {
             if available == 0 {
-                fail("\(selectedCourse.courseCode)'s assessments already add up to 100%. Edit or delete one to free up weight.")
+                fail("\(selectedCourse.courseCode)'s assessments already add up to \(percentText(100)). Edit or delete one to free up weight.")
             } else {
                 let left = (available / 100).formatted(.percent.precision(.fractionLength(0...2)))
                 fail("Only \(left) of \(selectedCourse.courseCode) is left to assign. Lower the weight to \(left) or less.")

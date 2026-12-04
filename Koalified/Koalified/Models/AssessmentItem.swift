@@ -48,7 +48,7 @@ final class AssessmentItem {
     var weightLabel: String {
         isPassFail
             ? String(localized: "Pass/fail")
-            : "\(weight.formatted(.number.precision(.fractionLength(0...2))))%"
+            : percentText(weight, maxDecimals: 2)
     }
 
     // "85%", "Pass" or "Fail", or nil while there's no result.

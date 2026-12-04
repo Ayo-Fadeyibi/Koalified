@@ -2461,52 +2461,6 @@
         }
       }
     },
-    "%lld%% marked" : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%% दर्ज"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%% dinilai"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%% 採点済み"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld%% 채점됨"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Đã chấm %lld%%"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "已评分 %lld%%"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "已評分 %lld%%"
-          }
-        }
-      }
-    },
     "^[%lld assessment](inflect: true)" : {
       "localizations" : {
         "hi" : {
@@ -6027,52 +5981,6 @@
         }
       }
     },
-    "Avg %lld%%" : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "औसत %lld%%"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Rata-rata %lld%%"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "平均 %lld%%"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "평균 %lld%%"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "TB %lld%%"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "平均 %lld%%"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "平均 %lld%%"
-          }
-        }
-      }
-    },
     "Back" : {
       "localizations" : {
         "hi" : {
@@ -9109,48 +9017,48 @@
         }
       }
     },
-    "Course is at 100%" : {
+    "Course is at %@" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "कोर्स 100% पर है"
+            "value" : "कोर्स %@ पर है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mata kuliah sudah 100%"
+            "value" : "Mata kuliah sudah %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "科目の配点が 100% に達しています"
+            "value" : "科目の配点が %@ に達しています"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "과목 비중이 100%예요"
+            "value" : "과목 비중이 %@예요"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Môn học đã đạt 100%"
+            "value" : "Môn học đã đạt %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "课程权重已达 100%"
+            "value" : "课程权重已达 %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "課程權重已達 100%"
+            "value" : "課程權重已達 %@"
           }
         }
       }
@@ -19060,48 +18968,48 @@
         }
       }
     },
-    "Needs %lld%%" : {
+    "Needs %@" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%lld%% चाहिए"
+            "value" : "%@ चाहिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Butuh %lld%%"
+            "value" : "Butuh %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%lld%% が必要"
+            "value" : "%@ が必要"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%lld%% 필요"
+            "value" : "%@ 필요"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Cần %lld%%"
+            "value" : "Cần %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "需要 %lld%%"
+            "value" : "需要 %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "需要 %lld%%"
+            "value" : "需要 %@"
           }
         }
       }
@@ -25513,53 +25421,6 @@
         }
       }
     },
-    "Set a target for your semester or courses and track it here." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "अपने सेमेस्टर या कोर्स के लिए लक्ष्य तय करें और उसे यहाँ ट्रैक करें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tetapkan target untuk semester atau mata kuliahmu dan pantau di sini."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "学期や科目の目標を設定して、ここで進み具合を確認しましょう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "학기나 과목의 목표를 정하고 여기에서 확인하세요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Đặt mục tiêu cho học kỳ hoặc môn học và theo dõi tại đây."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "为你的学期或课程设定目标，并在这里追踪。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "為你的學期或課程設定目標，並在這裡追蹤。"
-          }
-        }
-      }
-    },
     "Set up Face ID or a passcode in iOS Settings, then try again." : {
       "localizations" : {
         "hi" : {
@@ -27677,54 +27538,54 @@
         }
       }
     },
-    "Target %lld · need %lld%% on the rest" : {
+    "Target %lld · need %@ on the rest" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Target %1$lld · need %2$lld%% on the rest"
+            "value" : "Target %1$lld · need %2$@ on the rest"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "लक्ष्य %lld · बाकी में %lld%% चाहिए"
+            "value" : "लक्ष्य %lld · बाकी में %@ चाहिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Target %lld · butuh %lld%% untuk sisanya"
+            "value" : "Target %lld · butuh %@ untuk sisanya"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "目標 %lld · 残りで %lld%% が必要"
+            "value" : "目標 %lld · 残りで %@ が必要"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "목표 %lld · 나머지에서 %lld%% 필요"
+            "value" : "목표 %lld · 나머지에서 %@ 필요"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Mục tiêu %lld · cần %lld%% cho phần còn lại"
+            "value" : "Mục tiêu %lld · cần %@ cho phần còn lại"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "目标 %lld · 其余部分需要 %lld%%"
+            "value" : "目标 %lld · 其余部分需要 %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "目標 %lld · 其餘部分需要 %lld%%"
+            "value" : "目標 %lld · 其餘部分需要 %@"
           }
         }
       }
@@ -28103,48 +27964,48 @@
         }
       }
     },
-    "Tasks worth 30% or more move your grade the most. Plan them first." : {
+    "Tasks worth %@ or more move your grade the most. Plan them first." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "30% या उससे ज़्यादा वेटेज वाले काम आपके ग्रेड को सबसे ज़्यादा प्रभावित करते हैं। उनका प्लान पहले बनाएँ।"
+            "value" : "%@ या उससे ज़्यादा वेटेज वाले काम आपके ग्रेड को सबसे ज़्यादा प्रभावित करते हैं। उनका प्लान पहले बनाएँ।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tugas berbobot 30% atau lebih paling memengaruhi nilaimu. Rencanakan lebih dulu."
+            "value" : "Tugas berbobot %@ atau lebih paling memengaruhi nilaimu. Rencanakan lebih dulu."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "配点が 30% 以上の課題は成績への影響が最も大きいので、先に計画しましょう。"
+            "value" : "配点が %@ 以上の課題は成績への影響が最も大きいので、先に計画しましょう。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "비중이 30% 이상인 과제가 성적에 가장 큰 영향을 줘요. 먼저 계획하세요."
+            "value" : "비중이 %@ 이상인 과제가 성적에 가장 큰 영향을 줘요. 먼저 계획하세요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Các bài chiếm 30% trở lên tác động đến điểm của bạn nhiều nhất. Hãy lên kế hoạch cho chúng trước."
+            "value" : "Các bài chiếm %@ trở lên tác động đến điểm của bạn nhiều nhất. Hãy lên kế hoạch cho chúng trước."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "占 30% 或以上的任务对成绩影响最大，请优先规划。"
+            "value" : "占 %@ 或以上的任务对成绩影响最大，请优先规划。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "佔 30% 或以上的任務對成績影響最大，請優先規劃。"
+            "value" : "佔 %@ 或以上的任務對成績影響最大，請優先規劃。"
           }
         }
       }
@@ -28241,100 +28102,100 @@
         }
       }
     },
-    "That is %lld%% or more in every course, with about half at %lld%% or more." : {
+    "That is %@ or more in every course, with about half at %@ or more." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "That is %1$lld%% or more in every course, with about half at %2$lld%% or more."
+            "value" : "That is %1$@ or more in every course, with about half at %2$@ or more."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "यह हर कोर्स में %1$lld%% या उससे ज़्यादा है, और लगभग आधे में %2$lld%% या उससे ज़्यादा।"
+            "value" : "यह हर कोर्स में %1$@ या उससे ज़्यादा है, और लगभग आधे में %2$@ या उससे ज़्यादा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Itu %1$lld%% atau lebih di setiap mata kuliah, dengan sekitar setengahnya %2$lld%% atau lebih."
+            "value" : "Itu %1$@ atau lebih di setiap mata kuliah, dengan sekitar setengahnya %2$@ atau lebih."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "すべての科目で %1$lld%% 以上、約半分の科目で %2$lld%% 以上になります。"
+            "value" : "すべての科目で %1$@ 以上、約半分の科目で %2$@ 以上になります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "모든 과목에서 %1$lld%% 이상이고, 약 절반은 %2$lld%% 이상이에요."
+            "value" : "모든 과목에서 %1$@ 이상이고, 약 절반은 %2$@ 이상이에요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Đó là %1$lld%% trở lên ở mọi môn học, với khoảng một nửa đạt %2$lld%% trở lên."
+            "value" : "Đó là %1$@ trở lên ở mọi môn học, với khoảng một nửa đạt %2$@ trở lên."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "每门课程都在 %1$lld%% 或以上，约一半达到 %2$lld%% 或以上。"
+            "value" : "每门课程都在 %1$@ 或以上，约一半达到 %2$@ 或以上。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "每門課程都在 %1$lld%% 或以上，約一半達到 %2$lld%% 或以上。"
+            "value" : "每門課程都在 %1$@ 或以上，約一半達到 %2$@ 或以上。"
           }
         }
       }
     },
-    "That is %lld%% or more in most courses." : {
+    "That is %@ or more in most courses." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "यह ज़्यादातर कोर्स में %lld%% या उससे ज़्यादा है।"
+            "value" : "यह ज़्यादातर कोर्स में %@ या उससे ज़्यादा है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Itu %lld%% atau lebih di sebagian besar mata kuliah."
+            "value" : "Itu %@ atau lebih di sebagian besar mata kuliah."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "ほとんどの科目で %lld%% 以上になります。"
+            "value" : "ほとんどの科目で %@ 以上になります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "대부분의 과목에서 %lld%% 이상이에요."
+            "value" : "대부분의 과목에서 %@ 이상이에요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Đó là %lld%% trở lên ở hầu hết các môn học."
+            "value" : "Đó là %@ trở lên ở hầu hết các môn học."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "大多数课程都在 %lld%% 或以上。"
+            "value" : "大多数课程都在 %@ 或以上。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "大多數課程都在 %lld%% 或以上。"
+            "value" : "大多數課程都在 %@ 或以上。"
           }
         }
       }
@@ -31985,48 +31846,48 @@
         }
       }
     },
-    "What you need on the %lld%% still to be marked." : {
+    "What you need on the %@ still to be marked." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "अभी दर्ज होने बाकी %lld%% पर आपको कितने मार्क्स चाहिए।"
+            "value" : "अभी दर्ज होने बाकी %@ पर आपको कितने मार्क्स चाहिए।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Yang kamu butuhkan pada %lld%% yang belum dinilai."
+            "value" : "Yang kamu butuhkan pada %@ yang belum dinilai."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "採点待ちの残り %lld%% で必要な点数。"
+            "value" : "採点待ちの残り %@ で必要な点数。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "아직 채점되지 않은 %lld%%에서 필요한 점수."
+            "value" : "아직 채점되지 않은 %@에서 필요한 점수."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Những gì bạn cần cho %lld%% còn chưa được chấm."
+            "value" : "Những gì bạn cần cho %@ còn chưa được chấm."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "剩余未评分的 %lld%% 需要拿到的成绩。"
+            "value" : "剩余未评分的 %@ 需要拿到的成绩。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "剩餘未評分的 %lld%% 需要拿到的成績。"
+            "value" : "剩餘未評分的 %@ 需要拿到的成績。"
           }
         }
       }
@@ -33279,48 +33140,48 @@
         }
       }
     },
-    "Your assessments add up to 100%. Edit or delete one to add another." : {
+    "Your assessments add up to %@. Edit or delete one to add another." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "आपके मूल्यांकन 100% तक जुड़ चुके हैं। दूसरा जोड़ने के लिए किसी को बदलें या डिलीट करें।"
+            "value" : "आपके मूल्यांकन %@ तक जुड़ चुके हैं। दूसरा जोड़ने के लिए किसी को बदलें या डिलीट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Penilaianmu berjumlah 100%. Edit atau hapus satu untuk menambah yang lain."
+            "value" : "Penilaianmu berjumlah %@. Edit atau hapus satu untuk menambah yang lain."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "評価の配点が合計 100% になりました。別の評価を追加するには、既存のものを編集または削除してください。"
+            "value" : "評価の配点が合計 %@ になりました。別の評価を追加するには、既存のものを編集または削除してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "평가 비중 합계가 100%예요. 다른 평가를 추가하려면 기존 평가를 편집하거나 삭제하세요."
+            "value" : "평가 비중 합계가 %@예요. 다른 평가를 추가하려면 기존 평가를 편집하거나 삭제하세요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Các bài đánh giá của bạn cộng lại đủ 100%. Hãy chỉnh sửa hoặc xóa một bài để thêm bài khác."
+            "value" : "Các bài đánh giá của bạn cộng lại đủ %@. Hãy chỉnh sửa hoặc xóa một bài để thêm bài khác."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "你的考核项目权重已合计达到 100%。请编辑或删除一项后再添加。"
+            "value" : "你的考核项目权重已合计达到 %@。请编辑或删除一项后再添加。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "你的考核項目權重已合計達到 100%。請編輯或刪除一項後再新增。"
+            "value" : "你的考核項目權重已合計達到 %@。請編輯或刪除一項後再新增。"
           }
         }
       }

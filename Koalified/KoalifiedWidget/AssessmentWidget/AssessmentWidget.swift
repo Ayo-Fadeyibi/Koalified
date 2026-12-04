@@ -338,7 +338,7 @@ struct AssessmentWidgetView: View {
     private func weightText(for assessment: AssessmentSnapshot) -> String {
         assessment.isPassFail
             ? String(localized: "Pass/fail")
-            : "\(assessment.weight.formatted(.number.precision(.fractionLength(0...1))))%"
+            : percentText(assessment.weight, maxDecimals: 1)
     }
 
     /// "Fri 4 Dec, 11:59 pm"

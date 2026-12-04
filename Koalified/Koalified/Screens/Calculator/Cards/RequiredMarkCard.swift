@@ -53,7 +53,7 @@ struct RequiredMarkCard: View {
                 if unassigned > 0.5 {
                     GridRow {
                         titleAndDate(String(localized: "Not yet assigned"), date: nil)
-                        weight("\(Int(unassigned.rounded()))%")
+                        weight(percentText(unassigned))
                         pointsLabel(needed * unassigned / 100, of: unassigned)
                     }
                 }

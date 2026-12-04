@@ -132,7 +132,7 @@ struct AssessmentLockScreenView: View {
             let left = daysLabel(max(days, 0))
             let weight = next.isPassFail
                 ? String(localized: "Pass/fail")
-                : "\(next.weight.formatted(.number.precision(.fractionLength(0...1))))%"
+                : percentText(next.weight, maxDecimals: 1)
 
             switch family {
             case .accessoryCircular:

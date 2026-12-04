@@ -181,7 +181,7 @@ struct AssessmentForm: View {
         if let availableWeight {
             let isOver = (weight ?? 0) > availableWeight + 0.001
             Text(availableWeight == 0
-                 ? "Course is at 100%"
+                 ? "Course is at \(percentText(100))"
                  : "\(availableWeight / 100, format: .percent.precision(.fractionLength(0...2))) left")
                 .font(.fredoka(.caption, .medium))
                 .foregroundStyle(isOver || availableWeight == 0 ? Color.redFill : Color.textSecondary)
