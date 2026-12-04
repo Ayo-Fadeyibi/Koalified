@@ -10,8 +10,7 @@ import SwiftData
 import Charts
 
 /// The degree plan's results card once a studies report is imported: degree GPA, GPA by semester as bars
-/// against the target, and units progress. Tapping it opens GPA analytics; the pills open the other
-/// degree plan screens, and the menu updates or deletes the report.
+/// against the target, and units progress. Tapping it opens GPA analytics; the menu updates or deletes the report.
 struct DegreeResultsCard: View {
     let report: Report
     @Binding var path: NavigationPath
@@ -25,13 +24,6 @@ struct DegreeResultsCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var targetGPA: Double { degree.targetGPA }
-
-    private let shortcuts: [(title: LocalizedStringKey, systemImage: String, destination: CoursesDestination)] = [
-        ("Lift your GPA", "arrow.up.right", .boostGPA),
-        ("Your semester", "calendar", .semesterTracker),
-        ("What-if", "slider.horizontal.3", .whatIf),
-        ("Roadmap", "map", .roadmap),
-    ]
 
     var body: some View {
         PlainCard {
@@ -63,18 +55,6 @@ struct DegreeResultsCard: View {
             }
             .buttonStyle(.pressable(scale: 0.98))
             .accessibilityHint("Opens your GPA analytics")
-
-            CardDivider()
-
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                ForEach(shortcuts, id: \.destination) { shortcut in
-                    PlainPillButton(title: shortcut.title, systemImage: shortcut.systemImage,
-                                    horizontalPadding: 10, verticalPadding: 8) {
-                        path.append(shortcut.destination)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-            }
         }
         .confirmationDialog("Delete studies report", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("Delete", role: .destructive, action: deleteReport)

@@ -27,7 +27,14 @@ struct TodayScheduleProvider: TimelineProvider{
     }
     
     func getSnapshot(in context: Context, completion: @escaping (TodayScheduleEntry) -> Void) {
-        completion(sampleEntry)
+        // The gallery shows a sample; a placed widget shows today's classes straight away.
+        if context.isPreview {
+            completion(sampleEntry)
+        } else {
+            let sessions = loadClassSessions()
+            completion(TodayScheduleEntry(date: .now, classes: findTodaysSessions(from: sessions).map(makeSnapshot),
+                                          hasTimetable: !sessions.isEmpty))
+        }
     }
     
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayScheduleEntry>) -> Void) {
@@ -53,7 +60,8 @@ struct TodayScheduleProvider: TimelineProvider{
         
         // `findTodaysSessions` already returns them in start order.
         let entries = moments.map { moment in
-            TodayScheduleEntry(date: moment, classes: findTodaysSessions(from: sessions, now: moment).map(makeSnapshot))
+            TodayScheduleEntry(date: moment, classes: findTodaysSessions(from: sessions, now: moment).map(makeSnapshot),
+                               hasTimetable: !sessions.isEmpty)
         }
         
         completion(Timeline(entries: entries, policy: .after(moments.last ?? now)))

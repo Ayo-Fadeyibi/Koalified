@@ -11,40 +11,35 @@ struct NextClassProvider: TimelineProvider{
     }
     
     func getSnapshot(in context: Context, completion: @escaping (NextClassEntry) -> Void) {
-        completion(sampleEntry)
+        // The gallery shows a sample; a placed widget shows the real timetable straight away.
+        if context.isPreview {
+            completion(sampleEntry)
+        } else {
+            let sessions = loadClassSessions()
+            completion(entry(at: .now, from: sessions))
+        }
     }
-    
+
+    /// The class running or next to start at `moment`, on any day.
+    private func entry(at moment: Date, from sessions: [ClassSession]) -> NextClassEntry {
+        let next = sessions.filter { $0.end > moment }.min { $0.start < $1.start }
+        return NextClassEntry(date: moment, next: next.map(makeSnapshot), hasTimetable: !sessions.isEmpty)
+    }
+
     func getTimeline(in context: Context, completion: @escaping (Timeline<NextClassEntry>) -> Void) {
         let sessions = loadClassSessions()
         let now = Date.now
+        let calendar = Calendar.current
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now.addingTimeInterval(86400)
 
-        // Step 1: the classes still to come today
-        let upcoming = findUpcomingSessions(from: sessions, now: now)
-
-        // Step 2: the moments when the widget should change (every upcoming class is still running, so its end is ahead)
-        var moments: [Date] = [now]
-        for session in upcoming {
-            if session.start > now { moments.append(session.start) }
-            moments.append(session.end)
-        }
-        moments.sort()
-
-        // Step 3: one entry for each moment; `next` is nil once nothing is left
-        let entries = moments.map { moment in
-            NextClassEntry(date: moment, next: findUpcomingSessions(from: sessions, now: moment).first.map(makeSnapshot))
+        // The widget changes when a class starts or ends, and at midnight when "Tomorrow" becomes today.
+        var moments: Set<Date> = [now, tomorrow]
+        for session in sessions.filter({ $0.end > now }).sorted(by: { $0.start < $1.start }).prefix(8) {
+            if session.start > now && session.start < tomorrow { moments.insert(session.start) }
+            if session.end < tomorrow { moments.insert(session.end) }
         }
 
-        // Step 4: when to ask for a fresh timeline
-        let refreshDate: Date
-        if let last = moments.last, last > now {
-            refreshDate = last
-        } else {
-            // Nothing left today: refresh after midnight
-            let calendar = Calendar.current
-            let today = calendar.startOfDay(for: now)
-            refreshDate = calendar.date(byAdding: .day, value: 1, to: today) ?? now.addingTimeInterval(3600)
-        }
-
-        completion(Timeline(entries: entries, policy: .after(refreshDate)))
+        let entries = moments.sorted().map { entry(at: $0, from: sessions) }
+        completion(Timeline(entries: entries, policy: .after(tomorrow)))
     }
 }

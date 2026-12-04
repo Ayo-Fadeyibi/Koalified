@@ -1,93 +1,75 @@
 import SwiftUI
 import SwiftData
 
-// The Courses tab when courses exist: a "My courses / Degree plan" switch, one row with the semester picker and a wallet shortcut, then a scrolling list of course cards that link to each course's detail.
+// The Courses tab when courses exist: year and semester pickers, then a scrolling list of course cards that link to each course's detail.
 struct CoursesContent: View {
-    // Which segment is showing: "My courses" or "Degree plan".
-    @State private var selectedView = "My courses"
-
     @Binding var path: NavigationPath
-
-    let options = ["My courses", "Degree plan"]
 
     // Animated so added or deleted courses ease in and out of the list
     @Query(animation: .snappy) private var courses: [Course]
 
-    // The semester picked in the dropdown; nil until `selectNewestSemester` runs.
-    @State private var selectedSemester: SemesterChoice?
+    // The year and semester picked in the dropdowns; nil until `keepSelectionValid` runs.
+    @State private var selectedYear: Int?
+    @State private var selectedTerm: Term?
 
-    // The courses in the picked semester.
-    private var shownCourses: [Course] {
-        guard let selectedSemester else { return [] }
-        return courses.filter(selectedSemester.contains)
+    /// Years that have at least one course, newest first.
+    private var years: [Int] {
+        Set(courses.map(\.year)).sorted(by: >)
     }
 
-    // Starts the dropdown on the newest semester that has courses, and moves back to it when the picked semester no longer has any (e.g. after Delete semester data).
-    private func selectNewestSemester() {
-        let choices = courses.semesterChoices
-        if let selectedSemester, choices.contains(selectedSemester) { return }
-        selectedSemester = choices.first
+    /// Semesters with courses in `year`, latest first.
+    private func terms(in year: Int?) -> [Term] {
+        Set(courses.filter { $0.year == year }.map(\.term)).sorted { $0.sortOrder > $1.sortOrder }
+    }
+
+    // The courses in the picked year and semester.
+    private var shownCourses: [Course] {
+        courses.filter { $0.year == selectedYear && $0.term == selectedTerm }
+    }
+
+    // Starts on the newest semester that has courses. When the year changes, keeps the semester if that year
+    // has it, otherwise takes its latest; also recovers after the picked courses are deleted.
+    private func keepSelectionValid() {
+        if selectedYear.map({ years.contains($0) }) != true { selectedYear = years.first }
+        let available = terms(in: selectedYear)
+        if selectedTerm.map({ available.contains($0) }) != true { selectedTerm = available.first }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            NeoSegmentedPicker(options: options, selection: $selectedView)
-
-            if selectedView == "My courses" {
-                HStack(alignment: .top, spacing: 10) {
-                    // Only semesters that have courses, so every choice shows something.
-                    FloatingDropdown(options: courses.semesterChoices.map { Optional($0) },
-                                     selection: $selectedSemester) { semester in
-                        semester?.label ?? ""
-                    }
-
-                    walletButton
+            HStack(alignment: .top, spacing: 10) {
+                // Only years and semesters that have courses, so every choice shows something.
+                FloatingDropdown(options: years.map { Optional($0) },
+                                 selection: $selectedYear) { year in
+                    year.map { String($0) } ?? ""
                 }
-                .padding(.bottom, 8)
-                // A dropdown's zIndex only orders it among its own siblings, so the row
-                // must sit above the list below it for the menu to float on top.
-                .zIndex(1)
 
-                ScrollView {
-                    // Folders have no shadow to separate them, so space them out here.
-                    VStack(alignment: .leading, spacing: 16) {
-                        ForEach(Array(shownCourses.enumerated()), id: \.element.id) { index, course in
-                            CourseCard(course: course, onView: { path.append(course) })
-                                .appearAnimation(order: index)
-                        }
-                        // Lets the last card scroll clear of the add button and tab bar
-                        Color.clear.frame(height: 140)
-                    }
-                }.scrollIndicators(.hidden)
-            } else {
-                DegreePlanView(path: $path)
+                FloatingDropdown(options: terms(in: selectedYear).map { Optional($0) },
+                                 selection: $selectedTerm) { term in
+                    term?.label ?? ""
+                }
             }
-        }
-        .animation(.easeOut(duration: 0.2), value: selectedView)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .onAppear(perform: selectNewestSemester)
-        .onChange(of: courses.semesterChoices) { selectNewestSemester() }
-    }
+            .padding(.bottom, 8)
+            // A dropdown's zIndex only orders it among its own siblings, so the row
+            // must sit above the list below it for the menu to float on top.
+            .zIndex(1)
 
-    // A small shortcut to the assessment wallet, styled to sit beside the semester dropdown.
-    private var walletButton: some View {
-        Button {
-            path.append(CoursesDestination.assessmentWallet)
-        } label: {
-            Label("Wallet", systemImage: "wallet.pass")
-                .font(.fredoka(.subheadline, .bold))
-                .foregroundStyle(Color.textPrimary)
-                .padding()
-                .background(Color.tintMint)
-                .clipShape(RoundedRectangle(cornerRadius: Layout.radiusSmall - 4))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Layout.radiusSmall - 4)
-                        .stroke(Color.inkBorder, lineWidth: 2)
-                )
+            ScrollView {
+                // Folders have no shadow to separate them, so space them out here.
+                VStack(alignment: .leading, spacing: 16) {
+                    ForEach(Array(shownCourses.enumerated()), id: \.element.id) { index, course in
+                        CourseCard(course: course, onView: { path.append(course) })
+                            .appearAnimation(order: index)
+                    }
+                    // Lets the last card scroll clear of the tab bar
+                    Color.clear.frame(height: 140)
+                }
+            }.scrollIndicators(.hidden)
         }
-        .buttonStyle(.pressable)
-        .fixedSize()
-        .accessibilityLabel(Text("Open assessment wallet"))
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .onAppear(perform: keepSelectionValid)
+        .onChange(of: selectedYear) { keepSelectionValid() }
+        .onChange(of: courses.semesterChoices) { keepSelectionValid() }
     }
 }
 

@@ -13,9 +13,18 @@ import SwiftUI
 struct ProfileRoot: Hashable {}
 
 extension View {
-    /// Registers the Profile screen. Apply inside each tab's NavigationStack.
+    /// Registers the screens the shared header pushes: Profile and the assessment wallet.
+    /// Apply inside each tab's NavigationStack.
     func profileDestination() -> some View {
         navigationDestination(for: ProfileRoot.self) { _ in ProfileView() }
+            .navigationDestination(for: HeaderDestination.self) { destination in
+                switch destination {
+                case .wallet:
+                    WalletView()
+                case .course(let course):
+                    CourseDetailView(course: course)
+                }
+            }
     }
 }
 

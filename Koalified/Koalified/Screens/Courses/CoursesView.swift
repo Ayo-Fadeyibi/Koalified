@@ -10,8 +10,8 @@ import SwiftUI
 import SwiftData
 
 enum CoursesDestination: Hashable {
-    case assessmentWallet
     // Degree plan
+    case goals
     case importReport
     case mySINet
     case reportFound
@@ -37,14 +37,13 @@ struct CoursesView: View {
     @State private var showImport = false
 
     @State var path = NavigationPath()
-    /// Shared by the report import screens (Import report → mySI-net → Report found → Review results).
-    @State private var importReport = ImportReport()
     
     var body: some View{
         NavigationStack (path: $path){
 
+            ZStack(alignment: .bottomTrailing) {
                 VStack(alignment: .leading, spacing: 16) {
-                    CoursesHeader(showAddCourse: $showAddCourse)
+                    AppHeader(onAdd: { showAddCourse = true }, addLabel: "Add a course")
                         .padding(.bottom, 10)
                     
                     if courses.isEmpty {
@@ -61,56 +60,13 @@ struct CoursesView: View {
                 .sheet(isPresented: $showAddCourse) { AddCourseSheet(onSaved: { showAdded = true }).sheetBorder() }
                 .sheet(isPresented: $showImport) { ImportLinkSheet().sheetBorder() }
                 .PopUp(isPresented: $showAdded, message: "Course added", image: "circle-check", colour: Color.mintFill)
-                .toolbar(.hidden, for: .navigationBar)
-                .profileDestination()
-                .navigationDestination(for: Course.self) { course in
-                    CourseDetailView(course: course)
-                        
-                }
-                .navigationDestination(for: CoursesDestination.self) { destination in
-                    switch destination {
-                    case .assessmentWallet:
-                        WalletView()
-                    case .importReport:
-                        ImportReportView(path: $path)
-                    case .mySINet:
-                        MySINetView(path: $path)
-                    case .reportFound:
-                        ReportFoundView(path: $path)
-                    case .reviewReport:
-                        ReviewResultsView(onSaved: { path.append(CoursesDestination.reportSaved) })
-                    case .reportSaved:
-                        // Tapping goes back to Courses, where the Degree plan segment now shows the report.
-                        CelebrationView(title: "Results imported successfully") {
-                            path = NavigationPath()
-                        }
-                        .toolbar(.hidden, for: .navigationBar)
-                    case .gpaAnalytics:
-                        GPAAnalyticsView(path: $path)
-                    case .boostGPA:
-                        BoostGPAView(path: $path)
-                    case .setGoal:
-                        GoalView(path: $path)
-                    case .goalCreated(let kind):
-                        // Clears the goal form off the stack too, so going back from the goal map lands on the degree plan.
-                        CelebrationView(title: "Goal created successfully") {
-                            path = NavigationPath()
-                            path.append(CoursesDestination.goalContent(kind))
-                        }
-                        .toolbar(.hidden, for: .navigationBar)
-                    case .goalContent(let kind):
-                        GoalContent(kind: kind, path: $path)
-                    case .semesterTracker:
-                        SemesterTrackerView(path: $path)
-                    case .whatIf:
-                        WhatIfPlannerView()
-                    case .roadmap:
-                        DegreeRoadmapView()
-                    }
-                }
-
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .profileDestination()
+            .navigationDestination(for: Course.self) { course in
+                CourseDetailView(course: course)
+            }
         }
-        .environment(importReport)
     }
     
 }

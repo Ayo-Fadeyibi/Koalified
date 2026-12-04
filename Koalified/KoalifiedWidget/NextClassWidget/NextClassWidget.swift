@@ -36,9 +36,22 @@ private struct WidgetPill<Content: View>: View {
 
 struct NextClassWidgetView: View {
     let entry: NextClassEntry
+    /// The size to draw, for the app's widget guide: `widgetFamily` can't be set outside a real widget.
+    let familyOverride: WidgetFamily?
+    @Environment(\.widgetFamily) private var widgetFamily
+    private var family: WidgetFamily { familyOverride ?? widgetFamily }
+
+    init(entry: NextClassEntry, family: WidgetFamily? = nil) {
+        self.entry = entry
+        self.familyOverride = family
+    }
 
     var body: some View {
-        if let next = entry.next {
+        if family.isLockScreen {
+            NextClassLockScreenView(entry: entry, family: family)
+        } else if family == .systemSmall, let next = entry.next {
+            smallView(next)
+        } else if let next = entry.next {
             let isLive = next.start <= entry.date
 
             VStack(alignment: .leading, spacing: 0) {
@@ -123,6 +136,39 @@ struct NextClassWidgetView: View {
         }
     }
 
+    // MARK: - Small
+    private func smallView(_ next: ClassSnapshot) -> some View {
+        let isLive = next.start <= entry.date
+        let day = dayName(for: next.start, from: entry.date)
+
+        return VStack(alignment: .leading, spacing: 2) {
+            WidgetPill(fill: isLive ? Color.widgetAmber : Color.widgetMint) {
+                Group {
+                    if isLive { Text("NOW") } else if day.isEmpty { Text("NEXT") } else { Text(verbatim: day) }
+                }
+                .font(fredoka(11, .bold))
+                .textCase(.uppercase)
+                .foregroundStyle(Color.textPrimary)
+            }
+
+            Spacer(minLength: 4)
+
+            Text(verbatim: next.courseCode)
+                .font(fredoka(20, .bold))
+                .foregroundStyle(Color.textPrimary)
+            Text(verbatim: next.start.formatted(date: .omitted, time: .shortened))
+                .font(fredoka(15, .semibold))
+                .foregroundStyle(Color.textPrimary)
+            Text(verbatim: next.room ?? next.typeLabel)
+                .font(fredoka(12, .medium))
+                .foregroundStyle(Color.textSecondary)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .accessibilityElement(children: .combine)
+    }
+
     // MARK: - Empty State ("All done today")
     private var emptyStateView: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -130,16 +176,18 @@ struct NextClassWidgetView: View {
                 Text("A LITTLE BREATHING ROOM")
                     .font(fredoka(11, .bold))
                     .foregroundStyle(Color.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
 
             Spacer(minLength: 8)
 
-            Text("All done for today.")
-                .font(fredoka(24, .bold))
+            Text(entry.hasTimetable ? "Nothing coming up" : "No timetable yet")
+                .font(fredoka(family == .systemSmall ? 18 : 24, .bold))
                 .foregroundStyle(Color.textPrimary)
 
-            Text("Classes wrapped. Get some rest.")
-                .font(fredoka(14, .regular))
+            Text(entry.hasTimetable ? "No more classes on your timetable." : "Import it in Koalified.")
+                .font(fredoka(family == .systemSmall ? 12 : 14, .regular))
                 .foregroundStyle(Color.textSecondary)
                 .padding(.top, 2)
 
@@ -151,10 +199,13 @@ struct NextClassWidgetView: View {
     // MARK: - Helpers
     @ViewBuilder
     private func statusHeader(for next: ClassSnapshot, isLive: Bool) -> some View {
+        let day = dayName(for: next.start, from: entry.date)
         if isLive {
             Text("IN PROGRESS · NOW")
-        } else {
+        } else if day.isEmpty {
             Text("NEXT · \(next.start, style: .relative)")
+        } else {
+            Text("NEXT · \(day)")
         }
     }
 
@@ -170,11 +221,11 @@ struct NextClassWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "NextClassWidget", provider: NextClassProvider()) { entry in
             NextClassWidgetView(entry: entry)
-                .containerBackground(for: .widget) { WidgetBackground() }
+                .containerBackground(for: .widget) { HomeScreenOnly { WidgetBackground() } }
         }
         .configurationDisplayName("Next class")
         .description("Your next class, where it is and when it starts.")
-        .supportedFamilies([.systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 

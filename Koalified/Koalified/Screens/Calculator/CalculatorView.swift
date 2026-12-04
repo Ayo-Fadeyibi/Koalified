@@ -19,7 +19,7 @@ struct CalculatorView: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-                CalculatorHeader()
+                AppHeader()
                     .padding(.bottom, 10)
 
                 if courses.isEmpty {

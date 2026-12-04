@@ -21,11 +21,22 @@ private struct ScheduleWidgetBackground: View {
 // MARK: - Main Widget View
 struct TodayScheduleWidgetView: View {
     let entry: TodayScheduleEntry
+    /// The size to draw, for the app's widget guide: `widgetFamily` can't be set outside a real widget.
+    let familyOverride: WidgetFamily?
+    @Environment(\.widgetFamily) private var widgetFamily
+    private var family: WidgetFamily { familyOverride ?? widgetFamily }
+
+    init(entry: TodayScheduleEntry, family: WidgetFamily? = nil) {
+        self.entry = entry
+        self.familyOverride = family
+    }
 
     var body: some View {
-        let visible = visibleRows(from: entry.classes, at: entry.date)
+        // The medium size has room for two classes: the ones on now or still to come.
+        let isMedium = family == .systemMedium
+        let visible = visibleRows(from: entry.classes, at: entry.date, limit: isMedium ? 2 : 5)
 
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: isMedium ? 7 : 9) {
             header
 
             if entry.classes.isEmpty {
@@ -39,7 +50,7 @@ struct TodayScheduleWidgetView: View {
 
                 Spacer(minLength: 2)
 
-                if visible.hiddenUpcoming > 0 {
+                if visible.hiddenUpcoming > 0 && !isMedium {
                     overflowFooter(hiddenCount: visible.hiddenUpcoming, nextHidden: visible.firstHiddenSession)
                 }
             }
@@ -184,7 +195,7 @@ struct TodayScheduleWidgetView: View {
     private func overflowFooter(hiddenCount: Int, nextHidden: ClassSnapshot?) -> some View {
         if let nextHidden {
             let time = nextHidden.start.formatted(date: .omitted, time: .shortened).uppercased()
-            Text(verbatim: "+\(hiddenCount) more · \(nextHidden.courseCode) \(nextHidden.typeLabel) at \(time)")
+            Text("+\(hiddenCount) more · \(nextHidden.courseCode) \(nextHidden.typeLabel) at \(time)")
                 .font(fredoka(12, .bold))
                 .foregroundStyle(Color.textSecondary)
                 .lineLimit(1)
@@ -199,10 +210,10 @@ struct TodayScheduleWidgetView: View {
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 6) {
             Spacer()
-            Text("No classes today")
+            Text(entry.hasTimetable ? "No classes today" : "No timetable yet")
                 .font(fredoka(22, .bold))
                 .foregroundStyle(Color.textPrimary)
-            Text("Your schedule is completely clear.")
+            Text(entry.hasTimetable ? "Your schedule is completely clear." : "Import it in Koalified.")
                 .font(fredoka(14, .regular))
                 .foregroundStyle(Color.textSecondary)
             Spacer()
@@ -222,7 +233,7 @@ struct TodayScheduleWidget: Widget {
         }
         .configurationDisplayName("Today's schedule")
         .description("Your classes for today, with what's on now and what's next.")
-        .supportedFamilies([.systemLarge])
+        .supportedFamilies([.systemMedium, .systemLarge])
     }
 }
 

@@ -88,7 +88,7 @@ struct SemesterTrackerView: View {
         }
     }
 
-    /// e.g. "Avg 67% · 30% marked · Plan 75%"; the plan is the mark saved in the what-if planner.
+    /// e.g. "Avg 67% · 30% marked".
     private func detail(for course: Course) -> String {
         var parts: [String] = []
         if let average = course.averageSoFar {
@@ -96,9 +96,6 @@ struct SemesterTrackerView: View {
             parts.append(String(localized: "\(course.percentMarked)% marked"))
         } else {
             parts.append(String(localized: "No marks yet"))
-        }
-        if let planned = degree.plannedMarks[course.courseCode] {
-            parts.append(String(localized: "Plan \(Int(planned))%"))
         }
         return parts.joined(separator: " · ")
     }

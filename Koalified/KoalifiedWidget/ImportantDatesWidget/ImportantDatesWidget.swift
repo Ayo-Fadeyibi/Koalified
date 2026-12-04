@@ -23,6 +23,8 @@ struct ImportantDatesWidgetView: View {
 
     var body: some View {
         switch family {
+        case .accessoryCircular, .accessoryRectangular, .accessoryInline:
+            ImportantDatesLockScreenView(entry: entry, family: family)
         case .systemSmall:  smallView
         default:            mediumView
         }
@@ -208,11 +210,11 @@ struct ImportantDatesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: ImportantDatesProvider()) { entry in
             ImportantDatesWidgetView(entry: entry)
-                .containerBackground(Color.widgetCream, for: .widget)
+                .containerBackground(for: .widget) { HomeScreenOnly { Color.widgetCream } }
         }
         .configurationDisplayName("Important dates")
         .description("Countdowns to census, breaks and other semester milestones.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 

@@ -24,7 +24,6 @@ struct DegreeSettings: DynamicProperty {
             ?? reports.first.flatMap { UQProgramPreset.totalUnits(forProgram: $0.programName) }
             ?? DegreePlan.defaultTotalUnits
     }
-    var plannedMarks: [String: Double] { plans.first?.plannedMarks ?? [:] }
     var plannedCourses: [PlannedCourse] { plans.first?.plannedCourses ?? [] }
 
     /// The plan to change, created if there isn't one yet. A new plan starts at `totalUnits`, so it

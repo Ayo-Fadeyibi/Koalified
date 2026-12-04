@@ -98,5 +98,8 @@ struct GradeBreakdown: View {
 
     let exam = AssessmentItem(title: "Final exam", weight: 40, dueDate: .now)
 
-    return GradeBreakdown(course: Course(courseCode: "MATH1052", title: "Calculus II", term: .S1, year: 2026, color: .blue))
+    let course = Course(courseCode: "MATH1052", title: "Calculus II", term: .S1, year: 2026, color: .blue)
+    course.assessments = [assignment, quiz, exam]
+
+    return GradeBreakdown(course: course)
 }

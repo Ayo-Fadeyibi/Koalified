@@ -15,7 +15,8 @@ struct AddPlannedCourseSheet: View {
     @State private var code = ""
     @State private var term: Term
     @State private var year: Int
-    @State private var error: LocalizedStringKey?
+    @State private var showError = false
+    @State private var errorMessage = ""
     @FocusState private var codeFocused: Bool
 
     /// Starts on the given semester, usually the one after the latest on the roadmap.
@@ -30,60 +31,64 @@ struct AddPlannedCourseSheet: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Layout.screenPadding) {
             Text("Add to plan")
-                .primaryTextStyling()
+                .foregroundStyle(Color.textPrimary)
+                .font(.fredoka(.largeTitle, .bold))
 
-            FormField("Course code") {
+            Text("Add a course you want to take in a future semester.")
+                .foregroundStyle(.textSecondary)
+                .font(.fredoka(.subheadline))
+
+            codeField
+            TermYearFields(term: $term, year: $year)
+
+            Spacer()
+
+            PlainPrimaryButton(title: "Add to plan", action: add)
+        }
+        .padding(.top)
+        .padding(.horizontal, Layout.screenPadding)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .PopUp(isPresented: $showError, message: LocalizedStringKey(errorMessage), image: "circle-x",
+               colour: Color.redFill, feedback: .error)
+        .onAppear { codeFocused = true }
+    }
+
+    private var codeField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Course code")
+                .boldSecondaryTextStyling()
+
+            HStack(spacing: 10) {
                 TextField("e.g. CSSE1001", text: $code)
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
                     .focused($codeFocused)
                     .submitLabel(.done)
-                    .onSubmit(add)
-            }
+                    .onSubmit { codeFocused = false }
 
-            FormField("Semester") {
-                Picker("Semester", selection: $term) {
-                    ForEach(Term.allCases, id: \.self) { term in
-                        Text(term.label).tag(term)
-                    }
-                }
-                .pickerStyle(.menu)
-                .tint(Color.textPrimary)
-            }
-
-            FormField("Year") {
-                Stepper(value: $year, in: 2000...2100) {
-                    Text(String(year))
+                if !code.isEmpty {
+                    ClearFieldButton(label: "Clear course code") { code = "" }
                 }
             }
-
-            if let error {
-                Text(error)
-                    .font(.fredoka(.subheadline))
-                    .foregroundStyle(Color.errorText)
-            }
-
-            Spacer(minLength: 0)
-
-            PlainPrimaryButton(title: "Add to plan", action: add)
-                .padding(.bottom, 16)
+            .textFieldStyling(isFocused: codeFocused)
         }
-        .padding(.top, 24)
-        .padding(.horizontal, Layout.screenPadding)
-        .presentationDetents([.medium])
-        .onAppear { codeFocused = true }
+    }
+
+    private func fail(_ message: String) {
+        errorMessage = message
+        showError = true
     }
 
     private func add() {
         let code = cleanedCode
         guard code.wholeMatch(of: /[A-Z]{4}\d{4}[A-Z]?/) != nil else {
-            error = "Enter a course code like CSSE1001."
+            fail(String(localized: "Enter a course code like CSSE1001."))
             return
         }
         guard !degree.plannedCourses.contains(where: { $0.courseCode == code && $0.term == term && $0.year == year }) else {
-            error = "\(code) is already planned for \(term.label) \(String(year))."
+            fail(String(localized: "\(code) is already planned for \(term.label) \(String(year))."))
             return
         }
         let course = PlannedCourse(courseCode: code, term: term, year: year)

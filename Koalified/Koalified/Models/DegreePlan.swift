@@ -21,7 +21,7 @@ final class DegreePlan {
     /// Total units required to complete the degree (e.g., `48` for a standard bachelor's, `64` for engineering honours).
     var totalUnits: Int = DegreePlan.defaultTotalUnits
 
-    /// What-if final marks for current courses, keyed by course code.
+    /// No longer written or read; kept so existing data doesn't need migrating.
     var plannedMarks: [String: Double] = [:]
 
     /// Courses included in this plan. Deleting the plan cascades and removes all associated courses.

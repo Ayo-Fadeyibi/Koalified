@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Side-by-side pickers for the semester (term) and the year (2025–2028).
+/// Side-by-side controls for the semester (term) and the year.
 struct TermYearFields: View {
     
     @Binding var term: Term
@@ -16,7 +16,7 @@ struct TermYearFields: View {
     
     var body: some View {
         
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading) {
                 
                 Text("Semester")
@@ -28,7 +28,7 @@ struct TermYearFields: View {
             VStack(alignment: .leading) {
                 Text("Year")
                     .secondaryTextStyling()
-                FloatingDropdown(options: Array(2025...2028), selection: $year, optionLabel: { String($0) })
+                YearStepper(year: $year)
             }
             
         }.zIndex(10)

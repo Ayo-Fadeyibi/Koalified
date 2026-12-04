@@ -15,7 +15,8 @@ struct TodayView: View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 VStack(alignment: .leading, spacing: 16) {
-                    TodayHeader(activeSheet: $activeSheet)
+                    AppHeader(onAdd: { activeSheet = .addMenu })
+                    TodayGreeting()
                     
                     if courses.isEmpty{
                         TodayEmptyView(onImport: {activeSheet = .importTimetable},
@@ -29,8 +30,6 @@ struct TodayView: View {
                 // With classes, let the list run behind the tab bar instead of stopping above it.
                 .ignoresSafeArea(edges: courses.isEmpty ? [] : .bottom)
                 .background(Color.screenBackground)
-                
-                
             }
             .addMenuSheets($activeSheet)
             .toolbar(.hidden, for: .navigationBar)

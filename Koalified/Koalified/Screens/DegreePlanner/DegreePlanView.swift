@@ -8,55 +8,102 @@
 import SwiftUI
 import SwiftData
 
-/// The Courses tab's "Degree plan" segment: import a UQ studies report or start with a goal GPA.
-/// Once a report is saved, its results card replaces the import option; once a goal is set, its card
-/// shows how it's going instead of the start option.
+/// The degree plan's first screen. With a studies report: the GPA card, then a grid of planning tools.
+/// Without one: the import option, plus a way to start from a goal. Goals live behind the header's target button.
 struct DegreePlanView: View {
     @Binding var path: NavigationPath
 
     @Query private var courses: [Course]
     @Query(sort: \Report.importedAt, order: .reverse) private var reports: [Report]
     @Query private var semesterGoals: [SemesterGoal]
+    @Query private var degreeGoals: [DegreeGoal]
 
     private var current: [Course] { courses.currentSemester }
-    private var semesterGoal: SemesterGoal? { semesterGoals.goal(for: current) }
-    private var courseGoals: [Course] { current.filter { $0.goal != nil } }
+    private var hasNoGoals: Bool {
+        semesterGoals.goal(for: current) == nil && !current.contains { $0.goal != nil } && degreeGoals.isEmpty
+    }
+
+    private struct Tool: Identifiable {
+        let title: LocalizedStringKey
+        let systemImage: String
+        let tint: Color
+        let destination: CoursesDestination
+        var id: CoursesDestination { destination }
+    }
+
+    private let tools = [
+        Tool(title: "Lift your GPA", systemImage: "arrow.up.right", tint: .tintMint, destination: .boostGPA),
+        Tool(title: "Your semester", systemImage: "calendar", tint: .tintAmber, destination: .semesterTracker),
+        Tool(title: "What-if", systemImage: "slider.horizontal.3", tint: .tintLavender, destination: .whatIf),
+        Tool(title: "Roadmap", systemImage: "map", tint: .tintPink, destination: .roadmap),
+    ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text(reports.isEmpty
-                         ? "Track your GPA across your whole degree. Pick the option that fits where you are."
-                         : "Your degree at a glance. Tap a card for the details.")
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let report = reports.first {
+                    DegreeResultsCard(report: report, path: $path)
+                        .appearAnimation(order: 0)
+
+                    // The header has no goals button until there's a goal, so this is where the first one starts.
+                    if hasNoGoals {
+                        firstGoalOption.appearAnimation(order: 1)
+                    }
+
+                    DegreeSectionLabel("Tools")
+                        .padding(.top, 8)
+                        .appearAnimation(order: 1)
+
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12) {
+                        ForEach(tools) { tool in toolTile(tool) }
+                    }
+                    .appearAnimation(order: 2)
+                } else {
+                    Text("Track your GPA across your whole degree. Pick the option that fits where you are.")
                         .secondaryTextStyling()
                         .appearAnimation(order: 0)
 
-                    if let report = reports.first {
-                        DegreeResultsCard(report: report, path: $path).appearAnimation(order: 1)
-                    } else {
-                        importOption.appearAnimation(order: 1)
-                    }
+                    importOption.appearAnimation(order: 1)
 
-                    if semesterGoal == nil && courseGoals.isEmpty {
+                    if hasNoGoals {
                         goalOption.appearAnimation(order: 2)
-                    } else {
-                        goalsHeading.appearAnimation(order: 2)
-                        if let semesterGoal {
-                            semesterGoalOption(semesterGoal).appearAnimation(order: 2)
-                        }
-                        if !courseGoals.isEmpty {
-                            courseGoalsOption.appearAnimation(order: 3)
-                        }
                     }
-
-                    // Courses runs behind the tab bar, so let the last card scroll clear of it
-                    Color.clear.frame(height: 140)
                 }
+
+                // Lets the last item scroll clear of the bottom edge
+                Color.clear.frame(height: 120)
             }
-            .scrollIndicators(.hidden)
         }
+        .scrollIndicators(.hidden)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    // MARK: - Tools
+
+    private func toolTile(_ tool: Tool) -> some View {
+        Button {
+            path.append(tool.destination)
+        } label: {
+            VStack(alignment: .leading, spacing: 16) {
+                Image(systemName: tool.systemImage)
+                    .font(.system(size: 17, weight: .bold))
+                    .frame(width: 40, height: 40)
+                    .background(Color.cardSurface, in: Circle())
+                    .overlay(Circle().strokeBorder(Color.inkBorder, lineWidth: Layout.borderWidth))
+                    .accessibilityHidden(true)
+
+                Text(tool.title)
+                    .font(.fredoka(.subheadline, .bold))
+                    .multilineTextAlignment(.leading)
+            }
+            .foregroundStyle(Color.textPrimary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Layout.spaceL)
+            .background(tool.tint, in: RoundedRectangle(cornerRadius: Layout.radiusCard))
+            .overlay(RoundedRectangle(cornerRadius: Layout.radiusCard)
+                .strokeBorder(Color.inkBorder, lineWidth: Layout.borderWidth))
+        }
+        .buttonStyle(.pressable)
     }
 
     // MARK: - Import
@@ -76,6 +123,20 @@ struct DegreePlanView: View {
                                    message: "Get GPA analytics and tips from your UQ studies report.")
                     }
 
+                    Spacer(minLength: 0)
+                    OptionChevron()
+                }
+            }
+        }
+        .buttonStyle(.pressable(scale: 0.98))
+    }
+
+    private var firstGoalOption: some View {
+        NavigationLink(value: CoursesDestination.setGoal) {
+            PlainCard(bgColor: Color.tintMint) {
+                HStack(spacing: 12) {
+                    OptionText(title: "Start with a goal",
+                               message: "Set a target for your semester or courses and track it here.")
                     Spacer(minLength: 0)
                     OptionChevron()
                 }
@@ -107,75 +168,10 @@ struct DegreePlanView: View {
         }
         .buttonStyle(.pressable(scale: 0.98))
     }
-
-    /// "Your goals" with a + to add the kind of goal that hasn't been set yet. Hidden once both are set.
-    private var goalsHeading: some View {
-        HStack {
-            DegreeSectionLabel("Your goals")
-            Spacer(minLength: 0)
-            if semesterGoal == nil || courseGoals.isEmpty {
-                NavigationLink(value: CoursesDestination.setGoal) {
-                    Image(systemName: "plus")
-                        .font(.body.bold())
-                        .foregroundStyle(Color.textPrimary)
-                        .frame(width: 40, height: 40)
-                        .background(Color.cardSurface, in: Circle())
-                        .overlay(Circle().strokeBorder(Color.inkBorder, lineWidth: 2))
-                        .contentShape(Circle())
-                }
-                .buttonStyle(.pressable)
-                .accessibilityLabel("Add a goal")
-            }
-        }
-        .padding(.top, 8)
-    }
-
-    private func semesterGoalOption(_ goal: SemesterGoal) -> some View {
-        GoalOptionCard(destination: .goalContent(.semester),
-                       pill: "Semester goal",
-                       title: "Aiming for \(goal.targetGPA.formatted(.number.precision(.fractionLength(1)))) GPA",
-                       message: goalProgressLine(current: current.liveGPA, target: goal.targetGPA,
-                                                 prefix: String(localized: "Average so far")))
-    }
-
-    private var courseGoalsOption: some View {
-        let onTrack = courseGoals.filter(\.isOnTrackForGoal).count
-        return GoalOptionCard(destination: .goalContent(.course),
-                              pill: "Course goals",
-                              title: courseGoals.count == 1 ? "1 course goal" : "\(courseGoals.count) course goals",
-                              message: String(localized: "\(onTrack) of \(courseGoals.count) on track"))
-    }
-}
-
-/// A goal that's been set: what it's aiming for and how it's going, opening its goal map.
-private struct GoalOptionCard: View {
-    let destination: CoursesDestination
-    let pill: LocalizedStringKey
-    let title: LocalizedStringKey
-    let message: String
-
-    var body: some View {
-        NavigationLink(value: destination) {
-            PlainCard(bgColor: Color.tintMint) {
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        PlainPill(title: pill, horizontalPadding: 12, verticalPadding: 6)
-                            .textCase(.uppercase)
-
-                        OptionText(title: title, message: message)
-                    }
-
-                    Spacer(minLength: 0)
-                    OptionChevron()
-                }
-            }
-        }
-        .buttonStyle(.pressable(scale: 0.98))
-    }
 }
 
 /// An option's bold title with a short explanation underneath.
-private struct OptionText: View {
+struct OptionText: View {
     let title: LocalizedStringKey
     let message: Text
 
@@ -204,7 +200,7 @@ private struct OptionText: View {
 }
 
 /// Trailing chevron showing the card pushes another screen.
-private struct OptionChevron: View {
+struct OptionChevron: View {
     var body: some View {
         Image(systemName: "chevron.right")
             .font(.body.bold())

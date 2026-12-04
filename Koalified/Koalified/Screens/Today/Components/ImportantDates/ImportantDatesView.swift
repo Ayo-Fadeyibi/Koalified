@@ -41,7 +41,7 @@ struct ImportantDatesView: View {
                     ForEach(milestones) { milestone in
                         PlainCard{
                             
-                            Badge(text: "\(milestone.title) · \(daysLabel(daysUntil(milestone.date))) LEFT", colour: Color.label)
+                            Badge(text: "\(milestone.title) · \(daysLabel(daysUntil(milestone.date))) LEFT", colour: Color.eyebrow)
                             
                             Text(milestone.date, format: .dateTime.day().month(.wide))
                                 .primaryTextStyling()

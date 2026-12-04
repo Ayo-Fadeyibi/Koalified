@@ -60,25 +60,6 @@ func mapsWalkingURL(to destination: String) -> URL? {
     return components.url
 }
 
-func greeting (at now: Date = .now) -> String {
-    let hour = Calendar.current.component(.hour, from: now)
-    
-    switch hour{
-    case 5..<12:
-        return "Good morning"
-        
-    case 12..<17:
-        return "Good afternoon"
-        
-    case 17..<22:
-        return "Good evening"
-        
-    default:
-        return "Still up?"
-    }
-    
-}
-
 func daysUntil(_ date: Date, from now: Date = .now) -> Int {
     let calendar = Calendar.current
     return calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: date)).day ?? 0
@@ -111,12 +92,12 @@ func nextMileStone(from list: [Milestone], now date: Date = .now) -> [Milestone]
 func daysLabel(_ days: Int) -> String {
     switch days{
     case 0:
-        return "TODAY"
+        return String(localized: "TODAY")
     case 1:
-        return "1 DAY"
+        return String(localized: "1 DAY")
         
     default:
-        return "\(days) DAYS"
+        return String(localized: "\(days) DAYS")
     }
 }
 

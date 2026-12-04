@@ -20,7 +20,7 @@ func makeAssessmentSnapshot(from assessment: AssessmentItem) -> AssessmentSnapsh
 
 func findUpcomingAssessments(from assessments: [AssessmentItem], now: Date = .now) -> [AssessmentItem] {
     assessments.filter{
-        $0.dueDate.addingTimeInterval(3600) > now && !$0.isDone
+        $0.dueDate.addingTimeInterval(3600) > now && !$0.isDone && !$0.hasResult
     }.sorted {
         $0.dueDate < $1.dueDate
     }

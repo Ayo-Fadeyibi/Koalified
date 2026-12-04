@@ -50,14 +50,42 @@ struct AssessmentWidgetView: View {
     private let maxLargeRows = 3
 
     var body: some View {
-        if let next = entry.next {
+        if family.isLockScreen {
+            AssessmentLockScreenView(entry: entry, family: family)
+        } else if let next = entry.next {
             switch family {
+            case .systemSmall: smallView(next)
             case .systemLarge: largeView(next)
             default: mediumView(next)
             }
         } else {
             emptyStateView
         }
+    }
+
+    // MARK: - Small
+    private func smallView(_ next: AssessmentSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            AssessmentPill(fill: isUrgent(next) ? Color.widgetAmber : Color.widgetMint) {
+                Text(verbatim: daysLabel(max(daysUntil(next.dueDate, from: entry.date), 0)))
+                    .font(fredoka(11, .bold))
+                    .foregroundStyle(Color.textPrimary)
+            }
+
+            Spacer(minLength: 4)
+
+            Text(verbatim: next.title)
+                .font(fredoka(16, .bold))
+                .foregroundStyle(Color.textPrimary)
+                .lineLimit(2)
+            Text(verbatim: "\(next.courseCode) · \(weightText(for: next))")
+                .font(fredoka(12, .medium))
+                .foregroundStyle(Color.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Medium
@@ -277,7 +305,7 @@ struct AssessmentWidgetView: View {
             Spacer(minLength: 8)
 
             Text("Nothing due.")
-                .font(fredoka(24, .bold))
+                .font(fredoka(family == .systemSmall ? 18 : 24, .bold))
                 .foregroundStyle(Color.textPrimary)
 
             Text("No upcoming assessments. Enjoy the quiet.")
@@ -325,11 +353,11 @@ struct AssessmentWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: AssessmentProvider()) { entry in
             AssessmentWidgetView(entry: entry)
-                .containerBackground(for: .widget) { AssessmentWidgetBackground() }
+                .containerBackground(for: .widget) { HomeScreenOnly { AssessmentWidgetBackground() } }
         }
         .configurationDisplayName("Upcoming Assessments")
         .description("See your next assessment's course, title and a live countdown to its due date.")
-        .supportedFamilies([.systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 

@@ -52,9 +52,9 @@ enum WidgetGuideItem: CaseIterable, Identifiable {
     var families: [WidgetFamily] {
         switch self {
         case .courses: [.systemSmall, .systemMedium, .systemLarge]
-        case .assessments: [.systemMedium, .systemLarge]
-        case .nextClass: [.systemMedium]
-        case .todaySchedule: [.systemLarge]
+        case .assessments: [.systemSmall, .systemMedium, .systemLarge]
+        case .nextClass: [.systemSmall, .systemMedium]
+        case .todaySchedule: [.systemMedium, .systemLarge]
         case .importantDates: [.systemSmall, .systemMedium]
         }
     }
@@ -68,6 +68,8 @@ enum WidgetGuideItem: CaseIterable, Identifiable {
             ["Up to four courses in their colours", "Your average mark in each so far"]
         case (.courses, .systemLarge):
             ["Your average in each course", "How much of each course has been marked", "The next assessment due in each course"]
+        case (.assessments, .systemSmall):
+            ["Your next assessment, its course and weight"]
         case (.assessments, .systemMedium):
             ["Your next assessment, its course and weight", "A live countdown that turns amber in the last 24 hours"]
         case (.assessments, .systemLarge):
@@ -94,9 +96,9 @@ enum WidgetGuideItem: CaseIterable, Identifiable {
         case .assessments:
             AssessmentWidgetView(entry: AssessmentProvider().sampleEntry, family: family)
         case .nextClass:
-            NextClassWidgetView(entry: NextClassProvider().sampleEntry)
+            NextClassWidgetView(entry: NextClassProvider().sampleEntry, family: family)
         case .todaySchedule:
-            TodayScheduleWidgetView(entry: TodayScheduleProvider().sampleEntry)
+            TodayScheduleWidgetView(entry: TodayScheduleProvider().sampleEntry, family: family)
         case .importantDates:
             ImportantDatesWidgetView(entry: ImportantDatesProvider().sampleEntry, family: family)
         }

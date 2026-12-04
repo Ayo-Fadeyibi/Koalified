@@ -19,7 +19,7 @@ struct CalendarEmptyView: View {
         
         VStack(alignment: .leading, spacing: 16) {
             
-            CalendarHeader(activeSheet: $activeSheet)
+            AppHeader(onAdd: { activeSheet = .addMenu })
                 .padding(.bottom, 10)
             
             EmptyStateView(

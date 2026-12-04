@@ -18,7 +18,7 @@ struct CalendarTabContent: View {
             // The header and week controls stay put; only the timetable and button below them scroll.
             ZStack(alignment: .bottomTrailing) {
                 VStack(alignment: .leading, spacing: 16) {
-                    CalendarHeader(activeSheet: $activeSheet)
+                    AppHeader(onAdd: { activeSheet = .addMenu })
                         .padding(.bottom, 10)
 
                     // Week controls are fixed; the grid and the button scroll beneath them.

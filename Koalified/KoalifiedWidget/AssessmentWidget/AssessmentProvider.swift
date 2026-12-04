@@ -22,7 +22,13 @@ struct AssessmentProvider: TimelineProvider{
     }
     
     func getSnapshot(in context: Context, completion: @escaping (AssessmentEntry) -> Void) {
-        completion(sampleEntry)
+        // The gallery shows a sample; a placed widget shows the real assessments straight away.
+        if context.isPreview {
+            completion(sampleEntry)
+        } else {
+            completion(AssessmentEntry(date: .now, upcoming: findUpcomingAssessments(from: loadAssessmentItems())
+                .map(makeAssessmentSnapshot)))
+        }
     }
     
     func getTimeline(in context: Context, completion: @escaping (Timeline<AssessmentEntry>) -> Void) {
@@ -34,11 +40,17 @@ struct AssessmentProvider: TimelineProvider{
 
         
         var moments: [Date] = [now]
-        for assessment in upcoming {
-            // Flip to "due now" at the due date, then drop it an hour later
+        for assessment in upcoming.prefix(12) {
+            // Turn urgent a day before, flip to "due now" at the due date, then drop it an hour later
+            let urgent = assessment.dueDate.addingTimeInterval(-86400)
+            if urgent > now { moments.append(urgent) }
             if assessment.dueDate > now { moments.append(assessment.dueDate) }
             let dropOff = assessment.dueDate.addingTimeInterval(3600)
             if dropOff > now { moments.append(dropOff) }
+        }
+        let calendarNow = Calendar.current
+        if let midnight = calendarNow.date(byAdding: .day, value: 1, to: calendarNow.startOfDay(for: now)) {
+            moments.append(midnight)
         }
         moments = Array(Set(moments)).sorted()
 

@@ -27,18 +27,6 @@
             "value" : "%1$@ %2$@、%3$@〜%4$@、%5$@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%@ %@，%@ 至 %@，%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%@ %@，%@ 至 %@，%@"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -49,6 +37,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@ %@, %@ đến %@, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %@，%@ 至 %@，%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %@，%@ 至 %@，%@"
           }
         }
       }
@@ -61,16 +61,16 @@
             "value" : "%1$@ %2$@, pass/fail, due %3$@"
           }
         },
-        "zh-Hans" : {
+        "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@ %@，合格/不合格，截止 %@"
+            "value" : "%@ %@, पास/फ़ेल, देय %@"
           }
         },
-        "zh-Hant" : {
+        "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@ %@，通過/不通過，截止 %@"
+            "value" : "%@ %@, lulus/tidak lulus, tenggat %@"
           }
         },
         "ja" : {
@@ -91,16 +91,16 @@
             "value" : "%@ %@, đạt/không đạt, hạn %@"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@ %@, lulus/tidak lulus, tenggat %@"
+            "value" : "%@ %@，合格/不合格，截止 %@"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%@ %@, पास/फ़ेल, देय %@"
+            "value" : "%@ %@，通過/不通過，截止 %@"
           }
         }
       }
@@ -131,18 +131,6 @@
             "value" : "%1$@ %2$@、比重%3$@、期限%4$@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%@ %@，占 %@，截止 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%@ %@，佔 %@，截止 %@"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -154,21 +142,33 @@
             "state" : "machine_translated",
             "value" : "%@ %@, chiếm %@, hạn %@"
           }
-        }
-      }
-    },
-    "%@ marked" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "已评分 %@"
+            "value" : "%@ %@，占 %@，截止 %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "已評分 %@"
+            "value" : "%@ %@，佔 %@，截止 %@"
+          }
+        }
+      }
+    },
+    "%@ marked" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ दर्ज"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ dinilai"
           }
         },
         "ja" : {
@@ -189,79 +189,32 @@
             "value" : "Đã chấm %@"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%@ dinilai"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%@ दर्ज"
-          }
-        }
-      }
-    },
-    "%lld" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld"
-          }
-        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%lld"
+            "value" : "已评分 %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%lld"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "%lld"
+            "value" : "已評分 %@"
           }
         }
       }
     },
     "%lld courses this semester" : {
       "localizations" : {
-        "zh-Hans" : {
+        "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "本学期 %lld 门课程"
+            "value" : "इस सेमेस्टर में %lld कोर्स"
           }
         },
-        "zh-Hant" : {
+        "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "本學期 %lld 門課程"
+            "value" : "%lld mata kuliah semester ini"
           }
         },
         "ja" : {
@@ -282,16 +235,154 @@
             "value" : "%lld môn học trong học kỳ này"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "%lld mata kuliah semester ini"
+            "value" : "本学期 %lld 门课程"
           }
         },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "本學期 %lld 門課程"
+          }
+        }
+      }
+    },
+    "%lld DAYS" : {
+      "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "इस सेमेस्टर में %lld कोर्स"
+            "value" : "%lld दिन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld HARI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld NGÀY"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld 天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld 天"
+          }
+        }
+      }
+    },
+    "+%lld more · %@ %@ at %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "+%lld और · %@ %@, %@ बजे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "+%lld lagi · %@ %@ pukul %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ほか%lld件 · %@ %@ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "+%lld개 더 · %@ %@ %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "+%lld nữa · %@ %@ lúc %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "另有 %lld 节 · %@ %@ %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "另有 %lld 節 · %@ %@ %@"
+          }
+        }
+      }
+    },
+    "1 DAY" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 दिन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 HARI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 NGÀY"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 天"
           }
         }
       }
@@ -316,18 +407,6 @@
             "value" : "ひと息つける時間"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "喘口气的时间"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "喘口氣的時間"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -339,21 +418,33 @@
             "state" : "machine_translated",
             "value" : "MỘT CHÚT THỜI GIAN THẢNH THƠI"
           }
-        }
-      }
-    },
-    "Add or import them in Koalified." : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "在 Koalified 中添加或导入。"
+            "value" : "喘口气的时间"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "在 Koalified 中新增或匯入。"
+            "value" : "喘口氣的時間"
+          }
+        }
+      }
+    },
+    "Add or import them in Koalified." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "इन्हें Koalified में जोड़ें या इंपोर्ट करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tambahkan atau impor di Koalified."
           }
         },
         "ja" : {
@@ -374,16 +465,16 @@
             "value" : "Thêm hoặc nhập chúng trong Koalified."
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tambahkan atau impor di Koalified."
+            "value" : "在 Koalified 中添加或导入。"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "इन्हें Koalified में जोड़ें या इंपोर्ट करें।"
+            "value" : "在 Koalified 中新增或匯入。"
           }
         }
       }
@@ -408,18 +499,6 @@
             "value" : "その後"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "之后"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "之後"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -430,6 +509,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "SAU ĐÓ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "之后"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "之後"
           }
         }
       }
@@ -454,18 +545,6 @@
             "value" : "すべて完了"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "全部完成"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "全部完成"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -477,51 +556,17 @@
             "state" : "machine_translated",
             "value" : "ĐÃ XONG HẾT"
           }
-        }
-      }
-    },
-    "All done for today." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "आज के लिए सब हो गया।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Semua selesai untuk hari ini."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今日の予定はすべて終了。"
-          }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "今天的课都上完了。"
+            "value" : "全部完成"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "今天都結束了。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "오늘 일정은 모두 끝났어요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hôm nay đã xong hết."
+            "value" : "全部完成"
           }
         }
       }
@@ -546,18 +591,6 @@
             "value" : "すべて終了！"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "全部完成！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "全部完成！"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -568,6 +601,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Xong hết rồi!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "全部完成！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "全部完成！"
           }
         }
       }
@@ -592,18 +637,6 @@
             "value" : "応用授業"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "应用课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "應用課"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -615,21 +648,33 @@
             "state" : "machine_translated",
             "value" : "Buổi học ứng dụng"
           }
-        }
-      }
-    },
-    "Avg %@" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "平均 %@"
+            "value" : "应用课"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "平均 %@"
+            "value" : "應用課"
+          }
+        }
+      }
+    },
+    "Avg %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "औसत %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rata-rata %@"
           }
         },
         "ja" : {
@@ -650,16 +695,16 @@
             "value" : "TB %@"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Rata-rata %@"
+            "value" : "平均 %@"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "औसत %@"
+            "value" : "平均 %@"
           }
         }
       }
@@ -684,18 +729,6 @@
             "value" : "授業"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "课堂"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "課堂"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -707,51 +740,17 @@
             "state" : "machine_translated",
             "value" : "Buổi học"
           }
-        }
-      }
-    },
-    "Classes wrapped. Get some rest." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "कक्षाएँ ख़त्म हो गईं। अब थोड़ा आराम करें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Kelas selesai. Saatnya beristirahat."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "授業は終わりました。ゆっくり休みましょう。"
-          }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "课程结束了，休息一下吧。"
+            "value" : "课堂"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "課程結束了，好好休息吧。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "수업이 끝났어요. 푹 쉬세요."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Các buổi học đã kết thúc. Nghỉ ngơi nhé."
+            "value" : "課堂"
           }
         }
       }
@@ -776,18 +775,6 @@
             "value" : "臨床実習"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "临床教学"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "臨床教學"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -798,6 +785,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Lâm sàng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "临床教学"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "臨床教學"
           }
         }
       }
@@ -822,18 +821,6 @@
             "value" : "コンピュータ実習"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "计算机课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "電腦課"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -844,6 +831,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tin học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "计算机课"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "電腦課"
           }
         }
       }
@@ -868,18 +867,6 @@
             "value" : "個別相談"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "答疑"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "課業諮詢"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -890,6 +877,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tư vấn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "答疑"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "課業諮詢"
           }
         }
       }
@@ -914,18 +913,6 @@
             "value" : "履修確定日や休暇など、学期の重要な日までのカウントダウン。"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "距离学期统计日、假期及其他学期节点的倒计时。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "距離學期統計日、假期及其他學期節點的倒數計時。"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -937,52 +924,17 @@
             "state" : "machine_translated",
             "value" : "Đếm ngược đến ngày chốt đăng ký, kỳ nghỉ và các mốc khác trong học kỳ."
           }
-        }
-      }
-    },
-    "courses" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "कोर्स"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "mata kuliah"
-          }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "门课程"
+            "value" : "距离学期统计日、假期及其他学期节点的倒计时。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "門課程"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "科目"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "과목"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "môn học"
+            "value" : "距離學期統計日、假期及其他學期節點的倒數計時。"
           }
         }
       }
@@ -1007,18 +959,6 @@
             "value" : "科目"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "课程"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "課程"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1030,11 +970,7 @@
             "state" : "machine_translated",
             "value" : "Môn học"
           }
-        }
-      }
-    },
-    "COURSES" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1045,6 +981,22 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "課程"
+          }
+        }
+      }
+    },
+    "COURSES" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "कोर्स"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MATA KULIAH"
           }
         },
         "ja" : {
@@ -1065,16 +1017,16 @@
             "value" : "MÔN HỌC"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "MATA KULIAH"
+            "value" : "课程"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "कोर्स"
+            "value" : "課程"
           }
         }
       }
@@ -1099,18 +1051,6 @@
             "value" : "終了"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "完成"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "完成"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1121,6 +1061,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "XONG"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "完成"
           }
         }
       }
@@ -1145,18 +1097,6 @@
             "value" : "期限まで%@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "截止 · %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "截止 · %@"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1167,6 +1107,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "HẠN · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "截止 · %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "截止 · %@"
           }
         }
       }
@@ -1191,18 +1143,6 @@
             "value" : "期限 %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "截止 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "截止 %@"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1213,6 +1153,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Hạn %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "截止 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "截止 %@"
           }
         }
       }
@@ -1237,18 +1189,6 @@
             "value" : "期限到来"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "现已截止"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "現已截止"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1259,6 +1199,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "ĐẾN HẠN NGAY"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "现已截止"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "現已截止"
           }
         }
       }
@@ -1283,18 +1235,6 @@
             "value" : "イベント"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "活动"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "活動"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1305,6 +1245,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sự kiện"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "活动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "活動"
           }
         }
       }
@@ -1329,18 +1281,6 @@
             "value" : "試験"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "考试"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "考試"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1352,21 +1292,33 @@
             "state" : "machine_translated",
             "value" : "Kỳ thi"
           }
-        }
-      }
-    },
-    "Fail" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "不合格"
+            "value" : "考试"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "不通過"
+            "value" : "考試"
+          }
+        }
+      }
+    },
+    "Fail" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "फ़ेल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidak Lulus"
           }
         },
         "ja" : {
@@ -1387,16 +1339,16 @@
             "value" : "Không đạt"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tidak Lulus"
+            "value" : "不合格"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "फ़ेल"
+            "value" : "不通過"
           }
         }
       }
@@ -1421,6 +1373,18 @@
             "value" : "フィールドワーク"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "현장 실습"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Thực địa"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1432,17 +1396,51 @@
             "state" : "machine_translated",
             "value" : "實地考察"
           }
+        }
+      }
+    },
+    "Import it in Koalified." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "इसे Koalified में इंपोर्ट करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Impor di Koalified."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Koalified で読み込んでください。"
+          }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "현장 실습"
+            "value" : "Koalified에서 가져오세요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Thực địa"
+            "value" : "Hãy nhập trong Koalified."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "请在 Koalified 中导入。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "請在 Koalified 中匯入。"
           }
         }
       }
@@ -1467,18 +1465,6 @@
             "value" : "重要な日程"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "重要日期"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "重要日期"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1489,6 +1475,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Các ngày quan trọng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "重要日期"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "重要日期"
           }
         }
       }
@@ -1513,18 +1511,6 @@
             "value" : "進行中 · 現在"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "进行中 · 现在"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "進行中 · 現在"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1535,6 +1521,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "ĐANG DIỄN RA · BÂY GIỜ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "进行中 · 现在"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "進行中 · 現在"
           }
         }
       }
@@ -1559,18 +1557,6 @@
             "value" : "講義"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "讲座课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "講課"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1581,6 +1567,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Bài giảng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "讲座课"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "講課"
           }
         }
       }
@@ -1605,18 +1603,6 @@
             "value" : "次"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "下一个"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "下一個"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1627,6 +1613,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "TIẾP THEO"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "下一个"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "下一個"
           }
         }
       }
@@ -1651,18 +1649,6 @@
             "value" : "次 · あと%@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "下一个 · %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "下一個 · %@"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1673,6 +1659,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "TIẾP THEO · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "下一个 · %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "下一個 · %@"
           }
         }
       }
@@ -1697,18 +1695,6 @@
             "value" : "次の授業"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "下一节课堂"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "下一節課堂"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -1719,6 +1705,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Buổi học tiếp theo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "下一节课堂"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "下一節課堂"
           }
         }
       }
@@ -1731,16 +1729,16 @@
             "value" : "Next: %1$@ · %2$@"
           }
         },
-        "zh-Hans" : {
+        "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "下一个：%@ · %@"
+            "value" : "अगला: %@ · %@"
           }
         },
-        "zh-Hant" : {
+        "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "下一個：%@ · %@"
+            "value" : "Berikutnya: %@ · %@"
           }
         },
         "ja" : {
@@ -1761,16 +1759,16 @@
             "value" : "Tiếp theo: %@ · %@"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Berikutnya: %@ · %@"
+            "value" : "下一个：%@ · %@"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "अगला: %@ · %@"
+            "value" : "下一個：%@ · %@"
           }
         }
       }
@@ -1787,18 +1785,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tidak ada kelas hari ini"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今天没有课堂"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今天沒有課堂"
           }
         },
         "ja" : {
@@ -1818,21 +1804,33 @@
             "state" : "machine_translated",
             "value" : "Hôm nay không có buổi học"
           }
-        }
-      }
-    },
-    "No courses yet." : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "还没有课程。"
+            "value" : "今天没有课堂"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "還沒有課程。"
+            "value" : "今天沒有課堂"
+          }
+        }
+      }
+    },
+    "No courses yet." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "अभी कोई कोर्स नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Belum ada mata kuliah."
           }
         },
         "ja" : {
@@ -1853,32 +1851,32 @@
             "value" : "Chưa có môn học."
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Belum ada mata kuliah."
+            "value" : "还没有课程。"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "अभी कोई कोर्स नहीं।"
+            "value" : "還沒有課程。"
           }
         }
       }
     },
     "No marks yet" : {
       "localizations" : {
-        "zh-Hans" : {
+        "hi" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "还没有成绩"
+            "value" : "अभी कोई मार्क्स नहीं"
           }
         },
-        "zh-Hant" : {
+        "id" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "還沒有成績"
+            "value" : "Belum ada nilai"
           }
         },
         "ja" : {
@@ -1899,16 +1897,16 @@
             "value" : "Chưa có điểm"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Belum ada nilai"
+            "value" : "还没有成绩"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "अभी कोई मार्क्स नहीं"
+            "value" : "還沒有成績"
           }
         }
       }
@@ -1925,18 +1923,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tidak ada lagi momen penting semester ini."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "本学期没有剩余的节点。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "本學期沒有剩餘的節點。"
           }
         },
         "ja" : {
@@ -1956,6 +1942,110 @@
             "state" : "machine_translated",
             "value" : "Học kỳ này không còn mốc nào."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "本学期没有剩余的节点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "本學期沒有剩餘的節點。"
+          }
+        }
+      }
+    },
+    "No more classes on your timetable." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "आपकी समय-सारणी में और कोई कक्षा नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidak ada kelas lagi di jadwalmu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "時間割にこれ以上の授業はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "시간표에 남은 수업이 없어요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Không còn buổi học nào trong thời khóa biểu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "课程表上没有更多课堂了。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "課表上沒有更多課堂了。"
+          }
+        }
+      }
+    },
+    "No timetable yet" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "अभी कोई समय-सारणी नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Belum ada jadwal kuliah"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "時間割はまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "아직 시간표가 없어요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Chưa có thời khóa biểu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "还没有课程表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "還沒有課表"
+          }
         }
       }
     },
@@ -1971,18 +2061,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tidak ada penilaian mendatang. Nikmati waktu santaimu."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "没有即将到来的考核项目，享受安静时光吧。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "沒有即將到來的考核項目，享受安靜時光吧。"
           }
         },
         "ja" : {
@@ -2002,21 +2080,79 @@
             "state" : "machine_translated",
             "value" : "Không có bài đánh giá sắp tới. Hãy tận hưởng sự yên tĩnh."
           }
-        }
-      }
-    },
-    "Nothing due" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "没有待办截止"
+            "value" : "没有即将到来的考核项目，享受安静时光吧。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "沒有待辦截止"
+            "value" : "沒有即將到來的考核項目，享受安靜時光吧。"
+          }
+        }
+      }
+    },
+    "Nothing coming up" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "आगे कुछ नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidak ada yang akan datang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "予定はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "예정된 일정 없음"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Không có gì sắp tới"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "没有即将到来的课堂"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "沒有即將到來的課堂"
+          }
+        }
+      }
+    },
+    "Nothing due" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "कुछ देय नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidak ada tenggat"
           }
         },
         "ja" : {
@@ -2037,16 +2173,16 @@
             "value" : "Không có hạn nào"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Tidak ada tenggat"
+            "value" : "没有待办截止"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "कुछ देय नहीं"
+            "value" : "沒有待辦截止"
           }
         }
       }
@@ -2063,18 +2199,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tidak ada tenggat."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "没有截止项目。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "沒有截止項目。"
           }
         },
         "ja" : {
@@ -2094,6 +2218,18 @@
             "state" : "machine_translated",
             "value" : "Không có hạn nào."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "没有截止项目。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "沒有截止項目。"
+          }
         }
       }
     },
@@ -2109,18 +2245,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tidak ada lagi yang akan datang."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "之后没有其他安排。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "之後沒有其他安排。"
           }
         },
         "ja" : {
@@ -2139,6 +2263,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Không còn gì khác sắp tới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "之后没有其他安排。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "之後沒有其他安排。"
           }
         }
       }
@@ -2163,18 +2299,6 @@
             "value" : "現在"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "现在"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "現在"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -2185,6 +2309,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "BÂY GIỜ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "现在"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "現在"
           }
         }
       }
@@ -2201,18 +2337,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Buka penilaian"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "打开考核项目"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "開啟考核項目"
           }
         },
         "ja" : {
@@ -2232,6 +2356,18 @@
             "state" : "machine_translated",
             "value" : "Mở bài đánh giá"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "打开考核项目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "開啟考核項目"
+          }
         }
       }
     },
@@ -2247,18 +2383,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Buka detail kelas"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "打开课堂详情"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "開啟課堂詳情"
           }
         },
         "ja" : {
@@ -2278,21 +2402,33 @@
             "state" : "machine_translated",
             "value" : "Mở chi tiết buổi học"
           }
-        }
-      }
-    },
-    "Pass" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "合格"
+            "value" : "打开课堂详情"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "通過"
+            "value" : "開啟課堂詳情"
+          }
+        }
+      }
+    },
+    "Pass" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "पास"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lulus"
           }
         },
         "ja" : {
@@ -2313,16 +2449,16 @@
             "value" : "Đạt"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lulus"
+            "value" : "合格"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "पास"
+            "value" : "通過"
           }
         }
       }
@@ -2339,18 +2475,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "PASS"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "合格"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "通過"
           }
         },
         "ja" : {
@@ -2370,21 +2494,33 @@
             "state" : "machine_translated",
             "value" : "ĐẠT"
           }
-        }
-      }
-    },
-    "Pass/fail" : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "合格/不合格"
+            "value" : "合格"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "通過/不通過"
+            "value" : "通過"
+          }
+        }
+      }
+    },
+    "Pass/fail" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "पास/फ़ेल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lulus/tidak lulus"
           }
         },
         "ja" : {
@@ -2405,16 +2541,16 @@
             "value" : "Đạt/Không đạt"
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lulus/tidak lulus"
+            "value" : "合格/不合格"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "पास/फ़ेल"
+            "value" : "通過/不通過"
           }
         }
       }
@@ -2431,18 +2567,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Magang"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "实习"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "實習"
           }
         },
         "ja" : {
@@ -2462,6 +2586,18 @@
             "state" : "machine_translated",
             "value" : "Thực tập"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "实习"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "實習"
+          }
         }
       }
     },
@@ -2477,18 +2613,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Praktikum"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "实验课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "實驗課"
           }
         },
         "ja" : {
@@ -2508,6 +2632,18 @@
             "state" : "machine_translated",
             "value" : "Thực hành"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "实验课"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "實驗課"
+          }
         }
       }
     },
@@ -2523,18 +2659,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Rekaman"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "已记录"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "已記錄"
           }
         },
         "ja" : {
@@ -2554,21 +2678,33 @@
             "state" : "machine_translated",
             "value" : "Đã ghi"
           }
-        }
-      }
-    },
-    "See this semester's courses, your average so far and what's due next." : {
-      "localizations" : {
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "查看本学期的课程、你目前的平均分以及接下来的截止项目。"
+            "value" : "已记录"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "查看本學期的課程、你目前的平均分數以及接下來的截止項目。"
+            "value" : "已記錄"
+          }
+        }
+      }
+    },
+    "See this semester's courses, your average so far and what's due next." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "इस सेमेस्टर के कोर्स, अब तक का औसत और आगे क्या देय है, देखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lihat mata kuliah semester ini, rata-rata sejauh ini, dan tenggat berikutnya."
           }
         },
         "ja" : {
@@ -2589,16 +2725,16 @@
             "value" : "Xem các môn học của học kỳ này, điểm trung bình đến nay và việc đến hạn tiếp theo."
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Lihat mata kuliah semester ini, rata-rata sejauh ini, dan tenggat berikutnya."
+            "value" : "查看本学期的课程、你目前的平均分以及接下来的截止项目。"
           }
         },
-        "hi" : {
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "इस सेमेस्टर के कोर्स, अब तक का औसत और आगे क्या देय है, देखें।"
+            "value" : "查看本學期的課程、你目前的平均分數以及接下來的截止項目。"
           }
         }
       }
@@ -2615,18 +2751,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Lihat mata kuliah, judul, dan hitung mundur langsung menuju tenggat penilaian berikutnya."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "查看你下一项考核项目的课程、标题以及距离截止的实时倒计时。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "查看你下一項考核項目的課程、標題以及距離截止的即時倒數計時。"
           }
         },
         "ja" : {
@@ -2646,6 +2770,18 @@
             "state" : "machine_translated",
             "value" : "Xem môn học, tiêu đề và đồng hồ đếm ngược trực tiếp đến hạn của bài đánh giá tiếp theo."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "查看你下一项考核项目的课程、标题以及距离截止的实时倒计时。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "查看你下一項考核項目的課程、標題以及距離截止的即時倒數計時。"
+          }
         }
       }
     },
@@ -2661,18 +2797,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "MOMEN PENTING SEMESTER"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "学期节点"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "學期節點"
           }
         },
         "ja" : {
@@ -2692,6 +2816,18 @@
             "state" : "machine_translated",
             "value" : "CÁC MỐC HỌC KỲ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "学期节点"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "學期節點"
+          }
         }
       }
     },
@@ -2707,18 +2843,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Seminar"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "研讨课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "研討課"
           }
         },
         "ja" : {
@@ -2738,6 +2862,18 @@
             "state" : "machine_translated",
             "value" : "Hội thảo chuyên đề"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "研讨课"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "研討課"
+          }
         }
       }
     },
@@ -2753,18 +2889,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Studio"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "工作室课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "工作室課"
           }
         },
         "ja" : {
@@ -2784,6 +2908,18 @@
             "state" : "machine_translated",
             "value" : "Studio"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "工作室课"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "工作室課"
+          }
         }
       }
     },
@@ -2799,18 +2935,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Simposium"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "专题研讨会"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "專題研討會"
           }
         },
         "ja" : {
@@ -2830,6 +2954,64 @@
             "state" : "machine_translated",
             "value" : "Hội thảo"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "专题研讨会"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "專題研討會"
+          }
+        }
+      }
+    },
+    "TODAY" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "आज"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "HARI INI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "오늘"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "HÔM NAY"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今天"
+          }
         }
       }
     },
@@ -2845,18 +3027,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Jadwal hari ini"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今日课表"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今日課表"
           }
         },
         "ja" : {
@@ -2876,6 +3046,18 @@
             "state" : "machine_translated",
             "value" : "Lịch hôm nay"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今日课表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今日課表"
+          }
         }
       }
     },
@@ -2891,18 +3073,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "JADWAL HARI INI"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今日课表"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "今日課表"
           }
         },
         "ja" : {
@@ -2922,6 +3092,64 @@
             "state" : "machine_translated",
             "value" : "LỊCH HÔM NAY"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今日课表"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "今日課表"
+          }
+        }
+      }
+    },
+    "Tomorrow" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "कल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Besok"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "明日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "내일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ngày mai"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "明天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "明天"
+          }
         }
       }
     },
@@ -2937,18 +3165,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tutorial"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "辅导课"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "輔導課"
           }
         },
         "ja" : {
@@ -2968,6 +3184,18 @@
             "state" : "machine_translated",
             "value" : "Buổi thảo luận"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "辅导课"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "輔導課"
+          }
         }
       }
     },
@@ -2983,18 +3211,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Penilaian Mendatang"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "即将到来的考核项目"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "即將到來的考核項目"
           }
         },
         "ja" : {
@@ -3014,6 +3230,18 @@
             "state" : "machine_translated",
             "value" : "Bài đánh giá sắp tới"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "即将到来的考核项目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "即將到來的考核項目"
+          }
         }
       }
     },
@@ -3029,18 +3257,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "PENILAIAN MENDATANG"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "即将到来的考核项目"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "即將到來的考核項目"
           }
         },
         "ja" : {
@@ -3060,6 +3276,18 @@
             "state" : "machine_translated",
             "value" : "BÀI ĐÁNH GIÁ SẮP TỚI"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "即将到来的考核项目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "即將到來的考核項目"
+          }
         }
       }
     },
@@ -3072,18 +3300,6 @@
           }
         },
         "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "UQ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "UQ"
-          }
-        },
-        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "UQ"
@@ -3102,6 +3318,18 @@
           }
         },
         "vi" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "UQ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "UQ"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "UQ"
@@ -3123,18 +3351,6 @@
             "value" : "Lokakarya"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "工作坊"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "工作坊"
-          }
-        },
         "ja" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3152,6 +3368,18 @@
             "state" : "machine_translated",
             "value" : "Buổi thực hành"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "工作坊"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "工作坊"
+          }
         }
       }
     },
@@ -3167,18 +3395,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kelasmu hari ini, termasuk yang sedang berlangsung dan yang berikutnya."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "你今天的课堂，包括正在进行和接下来的课堂。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "你今天的課堂，包括正在進行和接下來的課堂。"
           }
         },
         "ja" : {
@@ -3198,6 +3414,18 @@
             "state" : "machine_translated",
             "value" : "Các buổi học hôm nay của bạn, gồm buổi đang diễn ra và buổi sắp tới."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "你今天的课堂，包括正在进行和接下来的课堂。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "你今天的課堂，包括正在進行和接下來的課堂。"
+          }
         }
       }
     },
@@ -3213,18 +3441,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Kelas berikutnya, lokasinya, dan kapan dimulai."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "你的下一节课堂、地点和开始时间。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "你的下一節課堂、地點和開始時間。"
           }
         },
         "ja" : {
@@ -3244,6 +3460,18 @@
             "state" : "machine_translated",
             "value" : "Buổi học tiếp theo của bạn, ở đâu và khi nào bắt đầu."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "你的下一节课堂、地点和开始时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "你的下一節課堂、地點和開始時間。"
+          }
         }
       }
     },
@@ -3259,18 +3487,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Jadwalmu benar-benar kosong."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "你的日程完全空闲。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "你的行程完全空閒。"
           }
         },
         "ja" : {
@@ -3289,6 +3505,18 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Lịch của bạn hoàn toàn trống."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "你的日程完全空闲。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "你的行程完全空閒。"
           }
         }
       }
