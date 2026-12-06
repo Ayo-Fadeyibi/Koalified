@@ -27,6 +27,8 @@ final class ImportSession {
     private(set) var selected: Set<String> = []
     // A `LocalizedStringKey` so the messages below are added to the string catalog and translated.
     var errorMessage: LocalizedStringKey?
+    /// True once an import has removed the sample data.
+    private(set) var replacedSampleData = false
 
     // Semesters that have both a term and a year. Others wait for the "Other courses" update.
     var importable: [DetectedSemester] {
@@ -138,6 +140,11 @@ final class ImportSession {
     // Imports every ticked semester, then refreshes reminders and widgets. On failure it sets `errorMessage` and returns nil.
     func runImport(into context: ModelContext) -> ImportResult? {
         var total = ImportResult()
+        // Real classes replace the sample ones, so they can't be merged into a made-up course.
+        if DemoData.isLoaded {
+            DemoData.remove(from: context)
+            replacedSampleData = true
+        }
         do {
             for semester in importable where selected.contains(semester.id) {
                 let r = try importEvents(events(in: semester, from: parsedEvents), into: context)

@@ -77,6 +77,31 @@ struct ProfileRow: View {
     }
 }
 
+/// Looks like `ProfileRow` but runs an action instead of pushing a screen.
+struct ProfileActionRow: View {
+    let title: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Text(title)
+                    .font(.fredoka(.body, .semibold))
+                    .foregroundStyle(Color.textPrimary)
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.textSecondary)
+            }
+            .padding()
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable(scale: 0.98))
+    }
+}
+
 #Preview {
     NavigationStack {
         Card {

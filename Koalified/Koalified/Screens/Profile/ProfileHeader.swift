@@ -11,7 +11,7 @@ struct ProfileHeader: View {
     var body: some View {
         HStack(spacing: 4) {
             VStack(alignment: .leading) {
-                Text("Profile")
+                Text("Settings")
                     .primaryTextStyling()
                 
                 Text("Account and settings · Koalified")

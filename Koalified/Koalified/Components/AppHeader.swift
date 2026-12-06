@@ -28,12 +28,14 @@ struct AppHeader: View {
             }
             .buttonStyle(.pressable)
             .accessibilityLabel(Text("Degree plan"))
+            .tourTarget(.degreePlan)
 
             NavigationLink(value: HeaderDestination.wallet) {
                 GlassIconLabel(image: "credit-card")
             }
             .buttonStyle(.pressable)
             .accessibilityLabel(Text("Assessment wallet"))
+            .tourTarget(.wallet)
 
             if let onAdd {
                 Button(action: onAdd) {
@@ -46,11 +48,13 @@ struct AppHeader: View {
                 }
                 .buttonStyle(.pressable)
                 .accessibilityLabel(Text(addLabel))
+                .tourTarget(.add)
             }
 
             Spacer()
 
             ProfileAvatarButton()
+                .tourTarget(.profile)
         }
         // The degree plan has its own navigation, so it covers the screen instead of being pushed.
         .fullScreenCover(isPresented: $showDegreePlan) {

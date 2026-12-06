@@ -24,6 +24,7 @@ struct ImportLinkSheet: View {
     private enum Route: Hashable { case chooseSemester, review, noClasses, done(ImportResult), celebrate }
 
     @State private var session = ImportSession()
+    @AppStorage(RootView.tabsResetKey) private var tabsReset = 0
     @State private var path: [Route] = []
     @State private var showPicker = false
     @State private var showError = false
@@ -78,6 +79,11 @@ struct ImportLinkSheet: View {
             }
         }
         .tint(Color.accent)
+        // If sample data was swapped out, rebuild the tabs once the sheet has gone, so no screen
+        // underneath is left showing a deleted course.
+        .onDisappear {
+            if session.replacedSampleData { tabsReset += 1 }
+        }
         .loadingOverlay(isPresented: isLoadingLink, message: "Fetching your timetable…")
         .overlay {
             // Pushed screens get an opaque background from the NavigationStack, which hides the border

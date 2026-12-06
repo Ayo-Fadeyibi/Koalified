@@ -7,6 +7,7 @@ import SwiftData
 struct TodayView: View {
     @State private var activeSheet: ActiveSheet?
 
+    @Environment(\.modelContext) private var context
     @Query private var courses: [Course]
 
     @Binding var selectedTab: AppTab
@@ -16,11 +17,14 @@ struct TodayView: View {
             ZStack(alignment: .bottomTrailing) {
                 VStack(alignment: .leading, spacing: 16) {
                     AppHeader(onAdd: { activeSheet = .addMenu })
+                        .environment(\.reportsTourTargets, true)
                     TodayGreeting()
+                    SampleDataBanner()
                     
                     if courses.isEmpty{
                         TodayEmptyView(onImport: {activeSheet = .importTimetable},
-                                       onAddManually: {activeSheet = .addClass})
+                                       onAddManually: {activeSheet = .addClass},
+                                       onTrySample: { DemoData.load(into: context) })
                     } else {
                         TodayContentView(selectedTab: $selectedTab)
                     }

@@ -14,6 +14,7 @@ enum OnboardingStep: Hashable {
 struct OnboardingFlow: View {
     @State private var step: OnboardingStep = .welcome
     @AppStorage("hasOnboarded") private var hasOnboarded = false
+    @AppStorage(RootView.tourPendingKey) private var tourPending = false
 
     var body: some View {
         Group {
@@ -39,8 +40,9 @@ struct OnboardingFlow: View {
         .animation(.easeInOut(duration: 0.3), value: step)
     }
 
-    // Marks onboarding as complete. RootView will then show the main tabs.
+    // Marks onboarding as complete. RootView will then show the main tabs, with the tour over them.
     private func finish() {
+        tourPending = true
         hasOnboarded = true
     }
 }

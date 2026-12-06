@@ -15,8 +15,19 @@ struct TodayEmptyView: View {
     let onImport: () -> Void
     /// Called when the user taps "Add a class manually".
     let onAddManually: () -> Void
+    /// Called when the user taps "Try with sample data".
+    let onTrySample: () -> Void
 
     var body: some View {
+        // Scrolls so the cards and the sample data button still fit on smaller phones.
+        ScrollView {
+            emptyState
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private var emptyState: some View {
         EmptyStateView(
             header1: "Welcome to your semester",
             title1: "Your day starts here.",
@@ -27,12 +38,15 @@ struct TodayEmptyView: View {
             primaryAction1: onImport,
             secondaryTitle: "Add a class manually",
             secondaryAction: onAddManually
-        ).containerStyling()
+        ) {
+            SecondaryButton(title: "Try with sample data", message: "No UQ login needed", action: onTrySample)
+        }
+        .containerStyling()
     }
 }
 
 #Preview {
-    TodayEmptyView(onImport: {}, onAddManually: {})
+    TodayEmptyView(onImport: {}, onAddManually: {}, onTrySample: {})
         .padding(16)
         .background(Color.screenBackground)
 }

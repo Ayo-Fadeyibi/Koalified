@@ -45,8 +45,6 @@ struct UserDetailsContent: View {
                     .padding(.bottom, 20)
 
                 VStack(alignment: .leading) {
-        
-                    SecondaryButton(title: "Student card photo", message: "Private copy of your real card") { showCardPhoto = true }
 
                     PlainCard(bgColor: Color.tintAmber) {
                         Text("Only you can see this. It is stored on this phone and never uploaded.")

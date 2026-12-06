@@ -11,6 +11,7 @@ import SwiftData
 struct ProfileContentView: View {
     
     @State private var showImport = false
+    @AppStorage(RootView.tourPendingKey) private var tourPending = false
 
     private var destination1 = [ProfileDestination.notifications, .language, .privacySecurity]
     private var destination2 = [ProfileDestination.removeLink, ProfileDestination.deleteData]
@@ -24,6 +25,7 @@ struct ProfileContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 
+                SampleDataBanner()
                 
                 NavigationLink(value: ProfileDestination.userDetails) {
                     HStack {
@@ -99,10 +101,10 @@ struct ProfileContentView: View {
                 PlainCard {
                     ForEach(destination3, id: \.self) { destination in
                         ProfileRow(destination: destination)
-                        if destination != destination3.last {
-                            Divider().padding(.horizontal, 14).overlay(Color.textSecondary)
-                        }
+                        Divider().padding(.horizontal, 14).overlay(Color.textSecondary)
                     }
+                    // RootView closes Settings and starts the tour on Today.
+                    ProfileActionRow(title: "Take the tour") { tourPending = true }
                 }.padding(.bottom, 20)
                 
             }
